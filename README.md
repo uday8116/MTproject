@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 7, 7b and 7c done, Phase 8 next)._
+_Last updated: 1 December 2026 (Phases 1 to 7, 7b, 7c and 7d done, Phase 8 next)._
 
 ## Chosen novelty: Idea A
 
@@ -242,6 +242,21 @@ python scripts/download_rarebench.py
 python scripts/run_rarebench.py
 ```
 
+## Phase 7d: Why RAMEDIS is weak (done)
+
+Full document: [docs/phase7d-generalization.md](docs/phase7d-generalization.md)
+
+- **Cause:** only 17% of RAMEDIS patients have a disease with real training patients; for the rest the learned model
+  is no better than the plain baseline (top-5 22% vs 37%). Also: RareBench has no excluded symptoms (removing them from
+  our own validation costs 4.5 points top-1).
+- Five fixes tried (RAMEDIS split once into dev and held-out halves; rule fixed in advance). Several help RareBench
+  (RAMEDIS held-out top-5 30% to 39%) but all lower our own validation MRR (0.444 to 0.32 to 0.43), so **none was adopted**:
+  a real generalization versus in-distribution trade-off. Our test split was not used.
+
+```bash
+python scripts/run_generalization.py
+```
+
 ## Phase 8: Paper and thesis (weeks 15 to 16+, planned)
 
 - Thesis chapters and a paper draft from the results tables.
@@ -317,6 +332,7 @@ scripts/
   explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
   run_phase5.py        worked examples and sanity checks (Phase 5)
   run_phase6.py        explanation-quality evaluation on validation patients (Phase 6)
+  run_generalization.py  RAMEDIS diagnosis and generalization variants (Phase 7d)
   run_rarebench.py     outside check on RareBench (Phase 7c); download_rarebench.py fetches the data
   run_phase7b.py       accuracy improvement: new features, ablation steps, second test use (Phase 7b)
   run_phase7.py        model fixes, ablations, error analysis, final test run (Phase 7)
@@ -342,6 +358,7 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 | `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `phase7d_*.csv` | Phase 7d: RAMEDIS diagnosis and the generalization variants |
 | `rarebench_*.csv` | Outside check on RareBench (Phase 7c) |
 | `phase7b_*.csv` | Phase 7b results: steps A to H on validation, tuning, error summary, the second test use (`phase7b_test_metrics.csv`) |
 | `phase6_*_final.csv` | Phase 6 checks repeated with the Phase 7b model |

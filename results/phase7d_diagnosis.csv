@@ -1,0 +1,4 @@
+question,n,phase7b_top1,phase7b_top5,baseline_top1,compared_with,baseline_top5
+RAMEDIS dev: disease has real training patients,48,0.3542,0.625,0.2292,plain Phase 3 baseline,0.4167
+RAMEDIS dev: disease has no real training patients,264,0.0758,0.2235,0.0985,plain Phase 3 baseline,0.3674
+our validation patients with their excluded symptoms removed,1037,0.3134,0.486,0.3578,"same model, excluded symptoms present (normal validation)",0.5603
