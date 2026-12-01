@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 7 done, Phase 8 next)._
+_Last updated: 1 December 2026 (Phases 1 to 7 and 7b done, Phase 8 next)._
 
 ## Chosen novelty: Idea A
 
@@ -208,6 +208,25 @@ python scripts/run_phase7.py --stage test     # the single test-split run (refus
 streamlit run app/demo.py                     # demo (research prototype, not for diagnosis)
 ```
 
+## Phase 7b: Accuracy improvement (done)
+
+Full document: [docs/phase7b-accuracy-improvement.md](docs/phase7b-accuracy-improvement.md)
+
+- Tried on validation papers: wider candidate pool (200), 3 new symptom-coverage features, a disease prior,
+  settings tuned by paper-grouped cross-validation, and averaging 5 models. **Only the new coverage features
+  (and the wider pool) helped**: validation top-1 29.3% to 35.8%, MRR 0.381 to 0.444. The disease prior,
+  tuning and averaging gave nothing.
+- **Second use of the test split** (the first was Phase 7): top-1 **35.9% to 40.6%**, top-5 **46.7% to 50.5%**
+  (paired gain +4.7 points, interval +2.7 to +7.1). Both old and new numbers are reported. Do not run it a third time.
+- Explanations still add up exactly (error 3.6e-15) and the Phase 6 checks give the same picture.
+
+```bash
+python scripts/run_phase7b.py --stage val      # steps A to F (validation only)
+python scripts/run_phase7b.py --stage val2     # tuning and averaging without the prior (validation only)
+python scripts/run_phase7b.py --stage test     # second test use (refuses to run twice)
+python scripts/run_phase6.py --final           # explanation checks on the new model
+```
+
 ## Phase 8: Paper and thesis (weeks 15 to 16+, planned)
 
 - Thesis chapters and a paper draft from the results tables.
@@ -249,7 +268,12 @@ python scripts/run_phase7.py --stage val
 python scripts/run_phase7.py --stage test
 streamlit run app/demo.py
 
-# 9. Run the tests (should print "31 passed")
+# 9. Phase 7b: accuracy improvement (validation first, then the second test use)
+python scripts/run_phase7b.py --stage val
+python scripts/run_phase7b.py --stage val2
+python scripts/run_phase7b.py --stage test
+
+# 10. Run the tests (should print "33 passed")
 pytest -q
 ```
 
@@ -259,7 +283,7 @@ the versions used are written to `results/data_summary.csv`.
 ## Repository layout
 
 ```
-docs/                  Phase 1 to 7 documents (Markdown)
+docs/                  Phase 1 to 7b documents (Markdown)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
@@ -278,10 +302,11 @@ scripts/
   explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
   run_phase5.py        worked examples and sanity checks (Phase 5)
   run_phase6.py        explanation-quality evaluation on validation patients (Phase 6)
+  run_phase7b.py       accuracy improvement: new features, ablation steps, second test use (Phase 7b)
   run_phase7.py        model fixes, ablations, error analysis, final test run (Phase 7)
 app/demo.py            Streamlit demo
   show_one_case.py     print one patient's symptoms and top-5 diseases
-tests/                 31 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py, test_phase6.py)
+tests/                 33 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py, test_phase6.py)
 models/lgbm_ranker.txt trained LightGBM re-ranker (Phase 4)
 results/               Phase 3 and 4 outputs (cleaning log, data summary, split, baseline and model results)
 prototypes/            Phase 2 feasibility script
@@ -301,6 +326,8 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 | `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `phase7b_*.csv` | Phase 7b results: steps A to H on validation, tuning, error summary, the second test use (`phase7b_test_metrics.csv`) |
+| `phase6_*_final.csv` | Phase 6 checks repeated with the Phase 7b model |
 | `phase7_*.csv` | Phase 7 results: model versions, ablations, error analysis, the final test run (`phase7_test_metrics.csv`) |
 | `phase6_*.csv` | Phase 6 results: faithfulness, Shapley vs others, opposing-symptom check, stability, missing symptoms, shuffled-model check, TreeSHAP features; `phase6_per_patient.csv` has one row per patient |
 | `phase5_sanity.csv`, `phase5_sanity_summary.csv` | adding-up, exact-vs-sampled and timing checks on 100 validation patients |

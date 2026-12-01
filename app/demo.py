@@ -15,7 +15,7 @@ from rarexai.explain import render_text  # noqa: E402
 st.set_page_config(page_title="Rare disease explainer", layout="wide")
 st.title("Explainable rare disease suggestions")
 st.warning("Research prototype. It is not a medical device and must not be used to diagnose anyone. "
-           "On unseen patients the correct disease is ranked first only about 3 times in 10.")
+           "On unseen patients the correct disease is ranked first only about 4 times in 10.")
 
 
 @st.cache_resource(show_spinner="Loading ontology, disease knowledge and model ...")

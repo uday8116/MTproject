@@ -1,0 +1,4 @@
+step,top1,top1_ci,top5,top5_ci,top10,MRR,top1_vs_phase4,MRR_vs_phase4
+final features (single model),0.3578,0.294-0.451,0.5603,0.443-0.639,0.6133,0.4441,+0.065 (+0.010 to +0.100),+0.063 (+0.016 to +0.094)
+without disease prior (single model),0.3578,0.294-0.451,0.5603,0.443-0.639,0.6133,0.4441,+0.065 (+0.010 to +0.100),+0.063 (+0.016 to +0.094)
+without new coverage features (single model),0.3124,0.247-0.422,0.4957,0.407-0.623,0.5593,0.3944,+0.019 (+0.003 to +0.048),+0.013 (-0.002 to +0.046)

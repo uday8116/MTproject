@@ -1,0 +1,3 @@
+measure,note,n_patients,mean,ci_low,ci_high
+opp_shapley_rise,share of patients where removing Shapley's most-opposing symptom RAISES the score,501,0.9181636726546906,0.8877965328467153,0.9420903650324381
+opp_random_rise,"same, for a randomly chosen symptom",501,0.2986909577719444,0.28428402206709286,0.335912136764245

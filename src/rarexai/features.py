@@ -62,15 +62,29 @@ FEATURE_NAMES = [
 ]
 
 
+# Phase 8 (accuracy) features. Only produced when PairFeaturizer(extra=True).
+EXTRA_FEATURE_NAMES = [
+    "log_profile_size",      # log(1 + number of symptoms the disease lists)
+    "weighted_coverage",     # share of the disease's symptoms (weighted by frequency) the patient has
+    "covered_fraction",      # share of the disease's symptoms the patient has (unweighted)
+    "log_prior_cases",       # log(1 + patients with this disease in the TRAINING papers, own paper left out)
+]
+
+
 class PairFeaturizer:
     """Computes FEATURE_NAMES for (patient, disease) pairs."""
 
-    def __init__(self, kb: KnowledgeBase, fix_zero: bool = False, shrink: bool = False):
+    def __init__(self, kb: KnowledgeBase, fix_zero: bool = False, shrink: bool = False,
+                 extra: bool = False, prior: dict[str, dict[str, int]] | None = None):
         """fix_zero: ignore annotation rows with frequency 0 (e.g. "0/15"): the symptom was
         NOT seen. shrink: pull small-sample fractions toward 50% (see shrink_fraction).
         Both default to off, which is exactly the Phase 4 behaviour."""
         self.kb = kb
         self.fix_zero, self.shrink = fix_zero, shrink
+        # extra=True adds EXTRA_FEATURE_NAMES after the 14 Phase 4 features.
+        # prior: disease -> {paper id -> number of patients}, from TRAINING papers only.
+        self.extra, self.prior = extra, prior or {}
+        self.prior_total = {d: sum(v.values()) for d, v in self.prior.items()}
         self.onto = kb.onto
         self.ic = {t: float(kb.ic[i]) for t, i in kb.term_index.items()}
         # disease -> list of (term, frequency or None, reference)
@@ -137,7 +151,7 @@ class PairFeaturizer:
         return any(p in observed for p in self.onto.parents.get(term, []))
 
     # ------------------------------------------------------------------
-    def features(self, observed: list[str], excluded: list[str], disease: str,
+    def _base_features(self, observed: list[str], excluded: list[str], disease: str,
                  hide_reference: str | None = None, retrieval_rank: float = 1.0,
                  patient_closure: set[str] | None = None) -> np.ndarray:
         prof = self.profile(disease, hide_reference)
@@ -190,6 +204,33 @@ class PairFeaturizer:
             max(fwd), min(fwd), coverage, missing_vf,
             conflict_n, conflict_w, n_obs, len(excluded),
         ], dtype=np.float32)
+
+
+
+def _features_with_extra(self, observed, excluded, disease, hide_reference=None, retrieval_rank=1.0,
+                         patient_closure=None) -> np.ndarray:
+    base = self._base_features(observed, excluded, disease, hide_reference, retrieval_rank, patient_closure)
+    if not self.extra:
+        return base
+    prior = self.prior_total.get(disease, 0) - (self.prior.get(disease, {}).get(hide_reference, 0)
+                                                  if hide_reference is not None else 0)
+    prof = self.profile(disease, hide_reference)
+    if not prof or not observed:
+        return np.concatenate([base, np.array([math.log1p(len(prof)), 0.0, 0.0, math.log1p(prior)], dtype=np.float32)])
+    closure = patient_closure if patient_closure is not None else self._closure(observed)
+    num = den = 0.0
+    n_cov = 0
+    for term, freq in prof.items():
+        w = UNKNOWN_FREQUENCY if freq is None else max(freq, 0.01)
+        den += w
+        if self.covered(term, observed, closure):
+            num += w
+            n_cov += 1
+    return np.concatenate([base, np.array([math.log1p(len(prof)), num / den, n_cov / len(prof),
+                                           math.log1p(prior)], dtype=np.float32)])
+
+
+PairFeaturizer.features = _features_with_extra
 
 
 def candidates(kb: KnowledgeBase, observed: list[str], k: int,

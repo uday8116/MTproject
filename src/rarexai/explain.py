@@ -217,7 +217,9 @@ class Explainer:
 
     # -- scoring -----------------------------------------------------------
     def _predict(self, rows: list[np.ndarray]) -> np.ndarray:
-        return self.booster.predict(np.vstack(rows), num_threads=1)
+        x = np.vstack(rows)
+        n = self.booster.num_feature() if hasattr(self.booster, "num_feature") else x.shape[1]
+        return self.booster.predict(x[:, :n], num_threads=1)   # older models use only the first 14 features
 
     def _closure(self, terms: list[str]) -> set[str]:
         out: set[str] = set()

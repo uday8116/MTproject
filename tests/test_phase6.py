@@ -110,3 +110,44 @@ def test_demo_helpers_and_missing_order(tmp_path):
     for d in ex.explain(["HP:0000006"], [], n=2).diseases:
         freqs = [m.frequency for m in d.missing]
         assert freqs == sorted(freqs, reverse=True)
+
+
+# ---- Phase 7b: accuracy features and the model average ---------------------
+def test_extra_features_and_prior_leave_own_paper_out(tmp_path):
+    from rarexai.features import EXTRA_FEATURE_NAMES, FEATURE_NAMES, PairFeaturizer
+    _, ex = build(tmp_path)
+    kb = ex.kb
+    plain = PairFeaturizer(kb)
+    fz = PairFeaturizer(kb, extra=True, prior={"OMIM:1": {"PMID:7": 2, "PMID:8": 1}})
+    a = plain.features(["HP:0000003"], [], "OMIM:1")
+    b = fz.features(["HP:0000003"], [], "OMIM:1")
+    assert len(a) == len(FEATURE_NAMES) and len(b) == len(FEATURE_NAMES) + len(EXTRA_FEATURE_NAMES)
+    assert np.allclose(a, b[:len(a)])                                  # the first 14 are unchanged
+    prior_col = len(FEATURE_NAMES) + EXTRA_FEATURE_NAMES.index("log_prior_cases")
+    assert b[prior_col] == pytest.approx(np.log1p(3))
+    hidden = fz.features(["HP:0000003"], [], "OMIM:1", hide_reference="PMID:7")
+    assert hidden[prior_col] == pytest.approx(np.log1p(1))             # patients of the hidden paper are not counted
+    assert 0 <= b[len(FEATURE_NAMES) + 1] <= 1 and 0 <= b[len(FEATURE_NAMES) + 2] <= 1
+
+
+def test_ensemble_explanations_still_add_up(tmp_path):
+    from rarexai.rerank import EnsembleBooster
+
+    class Fwd:
+        def predict(self, x, num_threads=1, **kw):
+            return np.asarray(x)[:, 0]
+
+    class Rev:
+        def predict(self, x, num_threads=1, **kw):
+            return 2 * np.asarray(x)[:, 1]
+
+        def num_feature(self):
+            return 14
+
+    _, ex = build(tmp_path)
+    ens = EnsembleBooster([Fwd(), Rev()])
+    ens.boosters[0].num_feature = lambda: 14
+    ex.booster = ens
+    res = ex.explain(["HP:0000003", "HP:0000004", "HP:0000006"], [], n=2)
+    for d in res.diseases:
+        assert d.score_without_symptoms + sum(c.value for c in d.supporting + d.opposing) == pytest.approx(d.score)

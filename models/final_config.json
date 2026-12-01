@@ -1,0 +1,30 @@
+{
+ "step": "C",
+ "k": 200,
+ "best_params": {
+  "num_leaves": 63,
+  "min_child_samples": 50,
+  "colsample_bytree": 0.8
+ },
+ "features": [
+  "fwd_ic",
+  "rev_ic",
+  "sym_ic",
+  "retrieval_rank_log",
+  "frac_exact",
+  "frac_well_matched",
+  "max_match_ic",
+  "min_match_ic",
+  "coverage_frequent",
+  "n_missing_very_frequent",
+  "excluded_conflict_n",
+  "excluded_conflict_weight",
+  "n_patient_terms",
+  "n_excluded_terms",
+  "log_profile_size",
+  "weighted_coverage",
+  "covered_fraction"
+ ],
+ "n_models": 1,
+ "extra": true
+}

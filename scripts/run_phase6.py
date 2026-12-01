@@ -73,11 +73,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="only the first N patients (smoke test)")
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--final", action="store_true", help="explain the Phase 7b model; files get the suffix _final")
     a = ap.parse_args()
 
     onto = Ontology(ROOT / "data" / "hp.obo")
     kb = KnowledgeBase(load_annotations(ROOT / "data" / "phenotype.hpoa", onto), onto)
-    _EX = Explainer(kb, PairFeaturizer(kb), lgb.Booster(model_file=str(ROOT / "models" / "lgbm_ranker.txt")))
+    if a.final:
+        from rarexai.demo_core import load_explainer
+        _EX = load_explainer()[0]
+    else:
+        _EX = Explainer(kb, PairFeaturizer(kb), lgb.Booster(model_file=str(ROOT / "models" / "lgbm_ranker.txt")))
+    SUF = "_final" if a.final else ""
     cases = pd.read_csv(RES / "cases_clean.csv").set_index("case_id")
     val = pd.read_csv(RES / "phase4_val_ranks.csv")[["case_id", "LightGBM, real train patients"]]
     split = pd.read_csv(RES / "publication_split.csv")
@@ -102,7 +108,7 @@ def main():
                 print(f"  {k}/{len(jobs)} patients, {time.time() - t0:.0f} s", flush=True)
     df = pd.DataFrame(out).sort_values("case_id").reset_index(drop=True)
     df = df.merge(val.rename(columns={"LightGBM, real train patients": "phase4_rank"}), on="case_id")
-    df.to_csv(RES / "phase6_per_patient.csv", index=False)
+    df.to_csv(RES / f"phase6_per_patient{SUF}.csv", index=False)
     print(f"done in {time.time() - t0:.0f} s; slowest patient {df.seconds.max():.0f} s")
 
     # ---- Q1 faithfulness and Q3 plausibility
@@ -118,7 +124,7 @@ def main():
                 faith.append({"measure": lab, "k": k, "method": m, "mean": mean, "ci_low": lo, "ci_high": hi,
                               "minus_random": d, "minus_random_low": dlo, "minus_random_high": dhi})
     faith = pd.DataFrame(faith)
-    faith.to_csv(RES / "phase6_faithfulness.csv", index=False)
+    faith.to_csv(RES / f"phase6_faithfulness{SUF}.csv", index=False)
 
     # shapley versus each other method, paired
     pair = []
@@ -127,14 +133,14 @@ def main():
             for m in [x for x in names if x != "shapley"]:
                 d, lo, hi = paired_mean_diff(df[f"shapley__{kind}{k}"], df[f"{m}__{kind}{k}"], df["pmid"])
                 pair.append({"measure": kind, "k": k, "shapley_minus": m, "diff": d, "ci_low": lo, "ci_high": hi})
-    pd.DataFrame(pair).to_csv(RES / "phase6_shapley_vs_others.csv", index=False)
+    pd.DataFrame(pair).to_csv(RES / f"phase6_shapley_vs_others{SUF}.csv", index=False)
 
     # ---- Q2 opposing
     opp = df[df.opp_applicable == 1]
     q2 = table(opp, ["opp_shapley_rise", "opp_random_rise"], lambda c: c)
     q2.insert(1, "note", ["share of patients where removing Shapley's most-opposing symptom RAISES the score",
                           "same, for a randomly chosen symptom"])
-    q2.to_csv(RES / "phase6_opposing.csv", index=False)
+    q2.to_csv(RES / f"phase6_opposing{SUF}.csv", index=False)
 
     # ---- Q4 stability
     stab = []
@@ -148,7 +154,7 @@ def main():
                        (f"{m}__pert_same_top", "drop one random symptom: same strongest symptom")):
             mean, lo, hi = bootstrap_mean(df[c], df["pmid"])
             stab.append({"measure": lab, "method": m, "n_patients": int(df[c].notna().sum()), "mean": mean, "ci_low": lo, "ci_high": hi})
-    pd.DataFrame(stab).to_csv(RES / "phase6_stability.csv", index=False)
+    pd.DataFrame(stab).to_csv(RES / f"phase6_stability{SUF}.csv", index=False)
 
     # ---- Q5 missing symptoms
     mc = df[df.miss_pool.notna()] if "miss_pool" in df else df.iloc[0:0]
@@ -164,7 +170,7 @@ def main():
                 d, lo, hi = paired_mean_diff(mc[f"miss_{kind}_gain"], mc[f"miss_{kind}_{m}"], mc["pmid"])
                 rows.append({"measure": {"p5": "precision@5", "hit5": "at least one hit in top 5"}[kind],
                              "ranking": f"score gain minus {m}", "n_patients": len(mc), "mean": d, "ci_low": lo, "ci_high": hi})
-        pd.DataFrame(rows).to_csv(RES / "phase6_missing.csv", index=False)
+        pd.DataFrame(rows).to_csv(RES / f"phase6_missing{SUF}.csv", index=False)
 
     # ---- Q6 sanity: shuffled-label model, and Q7 TreeSHAP, on a fixed subset of small patients
     sub = df[(df.n_symptoms <= 8)].head(150)
@@ -175,7 +181,7 @@ def main():
     shuffled = LightGBMRanker(seed=0, n_estimators=200).fit(pairs)
     ex2 = Explainer(kb, _EX.fz, shuffled.model.booster_)
     import shap
-    tree = shap.TreeExplainer(_EX.booster)
+    tree = None if a.final else shap.TreeExplainer(_EX.booster)   # TreeSHAP needs a single tree model
     sanity, feats = [], []
     for _, r in sub.iterrows():
         obs, exc = parse(cases.loc[r.case_id])
@@ -188,17 +194,21 @@ def main():
         sanity.append({"case_id": r.case_id, "spearman_real_vs_shuffled": _safe_spearman(p1, p2),
                        "same_top": int(np.argmax(p1) == np.argmax(p2)),
                        "chance_same_top": 1 / len(obs)})
-        x = feature_row(_EX, obs, exc, d_idx, r.pmid)
-        sv = tree.shap_values(x.reshape(1, -1))[0]
-        feats.append({"case_id": r.case_id, **{f: float(s) for f, s in zip(FEATURE_NAMES, sv)}})
+        if tree is not None:
+            x = feature_row(_EX, obs, exc, d_idx, r.pmid)
+            sv = tree.shap_values(x.reshape(1, -1))[0]
+            feats.append({"case_id": r.case_id, **{f: float(s) for f, s in zip(FEATURE_NAMES, sv)}})
     s = pd.DataFrame(sanity)
-    s.to_csv(RES / "phase6_sanity_shuffled_model.csv", index=False)
+    s.to_csv(RES / f"phase6_sanity_shuffled_model{SUF}.csv", index=False)
+    if not feats:
+        print(s[["spearman_real_vs_shuffled", "same_top", "chance_same_top"]].mean())
+        return
     f = pd.DataFrame(feats)
     imp = (f.drop(columns="case_id").abs().mean().sort_values(ascending=False)
            .rename("mean_abs_treeshap").reset_index().rename(columns={"index": "feature"}))
     imp["share_of_patients_where_it_is_the_largest"] = [
         float((f.drop(columns="case_id").abs().idxmax(axis=1) == n).mean()) for n in imp["feature"]]
-    imp.to_csv(RES / "phase6_treeshap_features.csv", index=False)
+    imp.to_csv(RES / f"phase6_treeshap_features{SUF}.csv", index=False)
     print(s[["spearman_real_vs_shuffled", "same_top", "chance_same_top"]].mean())
     print(faith[faith.k == 1].round(3).to_string(index=False))
 

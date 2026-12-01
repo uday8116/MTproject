@@ -131,3 +131,29 @@ class LightGBMRanker:
         return (pd.DataFrame({"feature": FEATURE_NAMES, "gain": gain})
                 .assign(share=lambda d: d.gain / d.gain.sum())
                 .sort_values("gain", ascending=False))
+
+
+class EnsembleBooster:
+    """Average of several LightGBM boosters. Has the same predict() as one booster, so the
+    explanation code (Shapley over the model score) works unchanged and still adds up."""
+
+    def __init__(self, boosters):
+        self.boosters = list(boosters)
+
+    def num_feature(self) -> int:
+        return self.boosters[0].num_feature()
+
+    def predict(self, x, num_threads: int = 1, **kw) -> np.ndarray:
+        return np.mean([b.predict(x, num_threads=num_threads, **kw) for b in self.boosters], axis=0)
+
+    def save(self, folder) -> None:
+        from pathlib import Path
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        for i, b in enumerate(self.boosters):
+            b.save_model(str(Path(folder) / f"model_{i}.txt"))
+
+    @classmethod
+    def load(cls, folder) -> "EnsembleBooster":
+        import lightgbm as lgb
+        from pathlib import Path
+        return cls([lgb.Booster(model_file=str(p)) for p in sorted(Path(folder).glob("model_*.txt"))])

@@ -21,24 +21,37 @@ def parse_term_ids(text: str, names: dict[str, str]) -> tuple[list[str], list[st
     return [i for i in dict.fromkeys(ids) if i in names], [i for i in dict.fromkeys(ids) if i not in names]
 
 
+def load_prior() -> dict:
+    """disease -> {paper -> number of patients} from the TRAINING papers (used by the disease-prior feature)."""
+    import pandas as pd
+    cases = pd.read_csv(ROOT / "results" / "cases_clean.csv")
+    split = pd.read_csv(ROOT / "results" / "publication_split.csv")
+    cases = cases.merge(split[["pmid", "split"]], on="pmid")
+    cases = cases[cases.split == "train"]
+    return {d: g.groupby("pmid").size().to_dict() for d, g in cases.groupby("disease_id")}
+
+
 def load_explainer():
-    """Heavy objects, built once: ontology, knowledge base, final model (falls back to the Phase 4 model)."""
+    """Heavy objects, built once: ontology, knowledge base, final model.
+
+    Uses the Phase 7b model (models/final_config.json) when present, else the Phase 4 model.
+    """
+    import json
+
     import lightgbm as lgb
 
     from .explain import Explainer
     from .features import PairFeaturizer
     from .load import Ontology, load_annotations
+    from .rerank import EnsembleBooster
     from .retrieve import KnowledgeBase
 
     onto = Ontology(ROOT / "data" / "hp.obo")
     kb = KnowledgeBase(load_annotations(ROOT / "data" / "phenotype.hpoa", onto), onto)
-    final = ROOT / "models" / "lgbm_ranker_final.txt"
-    choice = ROOT / "results" / "phase7_final_choice.txt"
-    fix_zero = shrink = False
-    if final.exists() and choice.exists():
-        lines = choice.read_text().splitlines()
-        fix_zero, shrink = lines[1].endswith("True"), lines[2].endswith("True")
-        model = final
-    else:
-        model = ROOT / "models" / "lgbm_ranker.txt"
-    return Explainer(kb, PairFeaturizer(kb, fix_zero, shrink), lgb.Booster(model_file=str(model))), onto
+    cfg_path = ROOT / "models" / "final_config.json"
+    if cfg_path.exists():
+        cfg = json.loads(cfg_path.read_text())
+        fz = PairFeaturizer(kb, extra=cfg["extra"], prior=load_prior() if cfg["extra"] else None)
+        booster = EnsembleBooster.load(ROOT / "models" / "final_ensemble")
+        return Explainer(kb, fz, booster, k=cfg["k"]), onto
+    return Explainer(kb, PairFeaturizer(kb), lgb.Booster(model_file=str(ROOT / "models" / "lgbm_ranker.txt"))), onto
