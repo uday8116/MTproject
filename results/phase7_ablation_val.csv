@@ -1,0 +1,9 @@
+model,n,top1,top1_ci,top5,top5_ci,top10,MRR,kind,MRR_minus_final,diff_ci
+final model (all 14 features),1037,0.2932,0.236-0.392,0.4976,0.408-0.603,0.5468,0.381,reference,,
+no reverse-match features,1037,0.2285,0.142-0.366,0.4031,0.286-0.586,0.4764,0.3075,ablation,-0.0735,-0.127 to +0.006
+no excluded-symptom features,1037,0.2729,0.227-0.330,0.4619,0.375-0.512,0.5352,0.3629,ablation,-0.0181,-0.070 to +0.015
+no retrieval rank,1037,0.2854,0.234-0.380,0.4986,0.413-0.600,0.5622,0.3766,ablation,-0.0044,-0.018 to +0.004
+no match-shape features,1037,0.2768,0.228-0.360,0.4552,0.372-0.576,0.5236,0.3594,ablation,-0.0217,-0.037 to -0.009
+forward match only,1037,0.1022,0.052-0.179,0.3076,0.243-0.408,0.3848,0.2039,ablation,-0.1771,-0.217 to -0.122
+"final model, training seed 1",1037,0.3067,0.249-0.403,0.4986,0.411-0.604,0.5487,0.388,seed,,
+"final model, training seed 2",1037,0.3057,0.251-0.397,0.4841,0.398-0.593,0.5506,0.3852,seed,,

@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 6 done, Phase 7 next)._
+_Last updated: 1 December 2026 (Phases 1 to 7 done, Phase 8 next)._
 
 ## Chosen novelty: Idea A
 
@@ -32,8 +32,8 @@ so we adopt it and cite it; it is not claimed as our contribution.
 | 4 | Baseline models (two-way matching + LightGBM re-ranker) | 4 to 6 | ✅ Done |
 | 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ✅ Done |
 | 6 | Explanation evaluation | 10 to 12 | ✅ Done |
-| 7 | Experiments and demo app | 13 to 14 | ⏳ Next |
-| 8 | Paper and thesis | 15 to 16+ | Planned |
+| 7 | Experiments and demo app | 13 to 14 | ✅ Done |
+| 8 | Paper and thesis | 15 to 16+ | ⏳ Next |
 
 ---
 
@@ -188,10 +188,25 @@ against occlusion, solo, a model-free similarity breakdown, symptom rarity and r
 python scripts/run_phase6.py          # about 6 minutes on 4 cores; writes results/phase6_*.csv
 ```
 
-## Phase 7: Experiments and demo (weeks 13 to 14, planned)
+## Phase 7: Experiments and demo (done)
 
-- Full results tables and figures with bootstrap confidence intervals; RareBench as an external test set.
-- M9: Streamlit demo (pick HPO terms, see top-5 diseases with explanations).
+Full document: [docs/phase7-experiments-and-demo.md](docs/phase7-experiments-and-demo.md)
+
+- **Model fixes did not help** (ignore frequency-0 annotations, shrink small-sample frequencies): validation MRR
+  0.378 / 0.369 / 0.365 vs 0.381, not clearly different. By the pre-set rule the final model is the Phase 4 model.
+- **Ablations:** looking in both directions (patient to disease and back) is what matters (forward only: top-1 10%).
+- **Error analysis:** 35% of validation patients are lost before re-ranking (disease never retrieved, or no symptoms
+  left once the paper is hidden).
+- **Final test run (once, 2,073 patients, 373 papers):** LightGBM top-1 **35.9%**, top-5 **46.7%**, vs baseline
+  19.0% / 36.2% (top-1 gain +16.9 points, interval +9.1 to +27.2). Intervals are wide.
+- Missing-symptom list now ordered by frequency (Phase 6: score order no better than random).
+- **RareBench outside check not done:** huggingface.co is blocked in this environment. Instructions in the document.
+
+```bash
+python scripts/run_phase7.py --stage val      # fixes, ablations, error analysis (validation only)
+python scripts/run_phase7.py --stage test     # the single test-split run (refuses to run twice)
+streamlit run app/demo.py                     # demo (research prototype, not for diagnosis)
+```
 
 ## Phase 8: Paper and thesis (weeks 15 to 16+, planned)
 
@@ -229,7 +244,12 @@ python scripts/run_phase5.py
 # 7. Phase 6: evaluate the explanations on validation patients (about 6 minutes)
 python scripts/run_phase6.py
 
-# 8. Run the tests (should print "28 passed")
+# 8. Phase 7: validation experiments, then the one test run, then the demo
+python scripts/run_phase7.py --stage val
+python scripts/run_phase7.py --stage test
+streamlit run app/demo.py
+
+# 9. Run the tests (should print "31 passed")
 pytest -q
 ```
 
@@ -239,7 +259,7 @@ the versions used are written to `results/data_summary.csv`.
 ## Repository layout
 
 ```
-docs/                  Phase 1 to 6 documents (Markdown)
+docs/                  Phase 1 to 7 documents (Markdown)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
@@ -250,6 +270,7 @@ src/rarexai/
   metrics.py           top-k, MRR, bootstrap intervals over papers
   explain.py           M7  Shapley values, HPO-tree matching, missing symptoms, plain-English text
   xeval.py             M8  explanation-quality tests (faithfulness, stability, missing symptoms)
+  demo_core.py         M9  helpers for the demo
 scripts/
   download_data.py     download HPO files and Phenopacket-store
   prepare_data.py      run M1, M2, M4 and write results/ (Phase 3)
@@ -257,8 +278,10 @@ scripts/
   explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
   run_phase5.py        worked examples and sanity checks (Phase 5)
   run_phase6.py        explanation-quality evaluation on validation patients (Phase 6)
+  run_phase7.py        model fixes, ablations, error analysis, final test run (Phase 7)
+app/demo.py            Streamlit demo
   show_one_case.py     print one patient's symptoms and top-5 diseases
-tests/                 28 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py, test_phase6.py)
+tests/                 31 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py, test_phase6.py)
 models/lgbm_ranker.txt trained LightGBM re-ranker (Phase 4)
 results/               Phase 3 and 4 outputs (cleaning log, data summary, split, baseline and model results)
 prototypes/            Phase 2 feasibility script
@@ -278,6 +301,7 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 | `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `phase7_*.csv` | Phase 7 results: model versions, ablations, error analysis, the final test run (`phase7_test_metrics.csv`) |
 | `phase6_*.csv` | Phase 6 results: faithfulness, Shapley vs others, opposing-symptom check, stability, missing symptoms, shuffled-model check, TreeSHAP features; `phase6_per_patient.csv` has one row per patient |
 | `phase5_sanity.csv`, `phase5_sanity_summary.csv` | adding-up, exact-vs-sampled and timing checks on 100 validation patients |
 

@@ -338,7 +338,9 @@ class Explainer:
                                       frequency_text=frequency_words(raw.get(t), self.onto.names),
                                       score_gain=gain,
                                       status="checked and absent" if absent else "not recorded"))
-        return sorted(out, key=lambda x: -x.score_gain)
+        # Phase 6 found the score-change order no better than random, so the list keeps the
+        # plain order: most frequent in the disease first (score_gain stays as extra information).
+        return out
 
 
 # --------------------------------------------------------------------------
@@ -385,10 +387,10 @@ def render_text(result: PatientExplanation, names: dict[str, str], top_n: int = 
             for c in d.unexplained[:max_items]:
                 lines.append(f"     ? {c.name}: {_how(c)}")
         if d.missing:
-            lines.append("   Expected symptoms that are missing (most useful first):")
+            lines.append("   Expected symptoms that are missing (most common in this disease first):")
             for s in d.missing[:max_items]:
                 effect = ("the doctor checked and found it absent" if s.status == "checked and absent"
-                          else f"not recorded; adding it would change the score by {s.score_gain:+.2f}")
+                          else "not recorded")
                 lines.append(f"     * {s.name}: {s.frequency_text}; {effect}")
         lines.append("")
     return "\n".join(lines)

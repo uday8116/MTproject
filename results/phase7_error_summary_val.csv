@@ -1,0 +1,6 @@
+category,patients,median_symptoms,share
+among the 100 candidates but ranked below 5,160,8.0,0.1543
+correct disease in top 5 (not first),212,7.0,0.2044
+"correct, rank 1",304,6.0,0.2932
+disease has no symptoms left once the paper is hidden (cannot be found),145,8.0,0.1398
+"has symptoms, but not among the first 100 candidates",216,5.0,0.2083

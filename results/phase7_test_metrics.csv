@@ -1,0 +1,20 @@
+model,n,top1,top1_ci,top5,top5_ci,top10,MRR,MRR_ci
+Phase 3 baseline (forward IC),2073,0.1896,0.150-0.242,0.3618,0.273-0.455,0.4149,0.2807,
+"Symptom matching, two-way (no learning)",2073,0.1688,0.125-0.222,0.3739,0.288-0.470,0.4264,0.2594,
+Phase 4 LightGBM,2073,0.3589,0.257-0.469,0.4674,0.364-0.573,0.5031,0.4092,
+Final LightGBM (Phase 4 model (as before)),2073,0.3589,0.257-0.469,0.4674,0.364-0.573,0.5031,0.4092,
+"Symptom matching, two-way (no learning)  minus  Phase 3 baseline (forward IC)",2073,-0.0207,-0.066 to +0.028,,,,,
+"Symptom matching, two-way (no learning)  minus  Phase 3 baseline (forward IC)",2073,,,0.0121,-0.014 to +0.037,,,
+"Symptom matching, two-way (no learning)  minus  Phase 3 baseline (forward IC)",2073,,,,,,-0.0213,-0.054 to +0.009
+"Symptom matching, two-way (no learning)  minus  Phase 4 LightGBM",2073,-0.1901,-0.308 to -0.098,,,,,
+"Symptom matching, two-way (no learning)  minus  Phase 4 LightGBM",2073,,,-0.0936,-0.127 to -0.062,,,
+"Symptom matching, two-way (no learning)  minus  Phase 4 LightGBM",2073,,,,,,-0.1498,-0.235 to -0.084
+Phase 4 LightGBM  minus  Phase 3 baseline (forward IC),2073,0.1693,+0.091 to +0.272,,,,,
+Phase 4 LightGBM  minus  Phase 3 baseline (forward IC),2073,,,0.1056,+0.078 to +0.136,,,
+Phase 4 LightGBM  minus  Phase 3 baseline (forward IC),2073,,,,,,0.1285,+0.078 to +0.191
+Final LightGBM (Phase 4 model (as before))  minus  Phase 3 baseline (forward IC),2073,0.1693,+0.091 to +0.272,,,,,
+Final LightGBM (Phase 4 model (as before))  minus  Phase 3 baseline (forward IC),2073,,,0.1056,+0.078 to +0.136,,,
+Final LightGBM (Phase 4 model (as before))  minus  Phase 3 baseline (forward IC),2073,,,,,,0.1285,+0.078 to +0.191
+Final LightGBM (Phase 4 model (as before))  minus  Phase 4 LightGBM,2073,0.0,+0.000 to +0.000,,,,,
+Final LightGBM (Phase 4 model (as before))  minus  Phase 4 LightGBM,2073,,,0.0,+0.000 to +0.000,,,
+Final LightGBM (Phase 4 model (as before))  minus  Phase 4 LightGBM,2073,,,,,,0.0,+0.000 to +0.000

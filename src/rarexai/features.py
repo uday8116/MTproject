@@ -19,6 +19,7 @@ paper are ignored, exactly as in ``KnowledgeBase.score_all``.
 from __future__ import annotations
 
 import math
+import re
 
 import numpy as np
 
@@ -27,6 +28,21 @@ from .retrieve import KnowledgeBase
 UNKNOWN_FREQUENCY = 0.5   # used when phenotype.hpoa gives no frequency
 FREQUENT = 0.5            # "frequent" = seen in at least half of patients
 VERY_FREQUENT = 0.8
+
+_FRACTION = re.compile(r"^\s*(\d+)\s*/\s*(\d+)\s*$")
+
+
+def shrink_fraction(freq: float | None, raw) -> float | None:
+    """Pull a "k of n patients" frequency toward 50%, more when n is small.
+
+    (k + 0.5) / (n + 1): "1/1" becomes 0.75 instead of 1.0, "6/6" becomes 0.93,
+    "30/60" stays 0.50. Frequencies that are not fractions are returned unchanged.
+    """
+    m = _FRACTION.match(raw) if isinstance(raw, str) else None
+    if not m or int(m.group(2)) == 0:
+        return freq
+    return (int(m.group(1)) + 0.5) / (int(m.group(2)) + 1)
+
 
 FEATURE_NAMES = [
     "fwd_ic",               # mean best-match IC, patient -> disease (Phase 3 score)
@@ -49,8 +65,12 @@ FEATURE_NAMES = [
 class PairFeaturizer:
     """Computes FEATURE_NAMES for (patient, disease) pairs."""
 
-    def __init__(self, kb: KnowledgeBase):
+    def __init__(self, kb: KnowledgeBase, fix_zero: bool = False, shrink: bool = False):
+        """fix_zero: ignore annotation rows with frequency 0 (e.g. "0/15"): the symptom was
+        NOT seen. shrink: pull small-sample fractions toward 50% (see shrink_fraction).
+        Both default to off, which is exactly the Phase 4 behaviour."""
         self.kb = kb
+        self.fix_zero, self.shrink = fix_zero, shrink
         self.onto = kb.onto
         self.ic = {t: float(kb.ic[i]) for t, i in kb.term_index.items()}
         # disease -> list of (term, frequency or None, reference)
@@ -60,9 +80,17 @@ class PairFeaturizer:
         for d, g in kb.annotations.groupby("disease_id"):
             freqs = g[freq_col].tolist() if freq_col else [None] * len(g)
             raw = g["frequency_raw"].tolist() if "frequency_raw" in g else [None] * len(g)
-            self.raw_rows[d] = [None if isinstance(x, float) and math.isnan(x) else x for x in raw]
-            self.rows[d] = [(t, None if f is None or (isinstance(f, float) and math.isnan(f)) else float(f), r)
-                            for t, f, r in zip(g["hpo_id"], freqs, g["reference"])]
+            raw = [None if isinstance(x, float) and math.isnan(x) else x for x in raw]
+            rows = []
+            for t, f, r, x in zip(g["hpo_id"], freqs, g["reference"], raw):
+                f = None if f is None or (isinstance(f, float) and math.isnan(f)) else float(f)
+                if fix_zero and f is not None and f == 0.0:
+                    continue
+                if shrink and f is not None:
+                    f = shrink_fraction(f, x)
+                rows.append((t, f, r, x))
+            self.rows[d] = [(t, f, r) for t, f, r, _ in rows]
+            self.raw_rows[d] = [x for *_, x in rows]
 
     # ------------------------------------------------------------------
     def profile(self, disease: str, hide_reference: str | None = None) -> dict[str, float | None]:

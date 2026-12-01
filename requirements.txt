@@ -4,3 +4,4 @@ scipy>=1.11
 pytest>=8.0
 lightgbm>=4.0
 shap>=0.46
+streamlit>=1.40

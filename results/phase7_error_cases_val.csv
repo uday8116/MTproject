@@ -1,0 +1,1038 @@
+case_id,pmid,rank,category,n_symptoms,n_excluded
+PMID_19836009_Family_B_II_2,PMID:19836009,2.0,correct disease in top 5 (not first),6,3
+PMID_19836009_Family_B_II_4,PMID:19836009,2.0,correct disease in top 5 (not first),5,4
+PMID_19836009_Family_E_II_3,PMID:19836009,2.0,correct disease in top 5 (not first),6,3
+PMID_19836009_Family_E_II_6,PMID:19836009,2.0,correct disease in top 5 (not first),6,3
+PMID_35962790_Family_A_Individual_1_II_1,PMID:35962790,12330.0,disease has no symptoms left once the paper is hidden (cannot be found),18,8
+PMID_35962790_Family_A_Individual_2_II_4,PMID:35962790,12096.0,disease has no symptoms left once the paper is hidden (cannot be found),15,11
+PMID_35962790_Family_B_Individual_3_II_6,PMID:35962790,12549.5,disease has no symptoms left once the paper is hidden (cannot be found),17,6
+PMID_35962790_Family_C_Individual_4_II_1,PMID:35962790,11749.5,disease has no symptoms left once the paper is hidden (cannot be found),9,18
+PMID_35962790_Family_D_Individual_5_II_2,PMID:35962790,11900.0,disease has no symptoms left once the paper is hidden (cannot be found),14,13
+PMID_30622101_patient,PMID:30622101,1.0,"correct, rank 1",18,9
+PMID_32256298_Case_Report,PMID:32256298,1.0,"correct, rank 1",15,30
+PMID_39359946_Patient_1,PMID:39359946,1.0,"correct, rank 1",14,33
+PMID_39359946_Patient_2,PMID:39359946,1.0,"correct, rank 1",15,31
+PMID_23246288_CCF03121_01_001DG,PMID:23246288,8010.5,disease has no symptoms left once the paper is hidden (cannot be found),2,3
+PMID_23246288_CCF04333_01_001LM,PMID:23246288,10373.0,disease has no symptoms left once the paper is hidden (cannot be found),3,2
+PMID_36751037_Family_A_individual_1,PMID:36751037,293.0,"has symptoms, but not among the first 100 candidates",22,1
+PMID_36751037_Family_B_individual_2,PMID:36751037,33.0,among the 100 candidates but ranked below 5,11,4
+PMID_36751037_Family_B_individual_3,PMID:36751037,81.0,among the 100 candidates but ranked below 5,8,4
+PMID_36751037_Family_B_individual_4,PMID:36751037,2506.5,"has symptoms, but not among the first 100 candidates",4,5
+PMID_36751037_Family_C_individual_5,PMID:36751037,183.0,"has symptoms, but not among the first 100 candidates",9,4
+PMID_36751037_Family_D_individual_6,PMID:36751037,90.0,among the 100 candidates but ranked below 5,3,7
+PMID_36751037_Family_D_individual_7,PMID:36751037,49.0,among the 100 candidates but ranked below 5,5,7
+PMID_36751037_Family_D_individual_8,PMID:36751037,89.0,among the 100 candidates but ranked below 5,4,6
+PMID_36751037_Family_E_individual_9,PMID:36751037,31.0,among the 100 candidates but ranked below 5,5,6
+PMID_36751037_Family_F_individual_10,PMID:36751037,1366.0,"has symptoms, but not among the first 100 candidates",31,5
+PMID_36751037_Family_G_individual_11,PMID:36751037,229.0,"has symptoms, but not among the first 100 candidates",21,2
+PMID_36751037_Family_H_individual_12,PMID:36751037,525.0,"has symptoms, but not among the first 100 candidates",15,3
+PMID_36751037_Family_I_individual_13,PMID:36751037,142.5,"has symptoms, but not among the first 100 candidates",2,7
+PMID_36751037_Family_J_Patient_14,PMID:36751037,19.0,among the 100 candidates but ranked below 5,2,0
+PMID_36751037_Family_K_Patient_15,PMID:36751037,1985.5,"has symptoms, but not among the first 100 candidates",7,2
+PMID_36751037_Family_L_Patient_16,PMID:36751037,338.0,"has symptoms, but not among the first 100 candidates",8,2
+PMID_8005589_patient_A,PMID:8005589,6891.0,"has symptoms, but not among the first 100 candidates",3,0
+PMID_8005589_patient_B,PMID:8005589,4631.5,"has symptoms, but not among the first 100 candidates",5,0
+PMID_36446582_Alves_2019,PMID:36446582,12.0,among the 100 candidates but ranked below 5,9,2
+PMID_36446582_Behnert_2018,PMID:36446582,1.0,"correct, rank 1",11,11
+PMID_36446582_Bianchi_2018,PMID:36446582,1.0,"correct, rank 1",13,9
+PMID_36446582_Bucerzan2020,PMID:36446582,13.0,among the 100 candidates but ranked below 5,17,5
+PMID_36446582_Crippa2015_P1,PMID:36446582,1.0,"correct, rank 1",14,4
+PMID_36446582_Crippa2015_P2,PMID:36446582,1.0,"correct, rank 1",12,4
+PMID_36446582_Crippa2015_P3,PMID:36446582,1.0,"correct, rank 1",9,1
+PMID_36446582_Cucco_2020_Patient_B,PMID:36446582,2.0,correct disease in top 5 (not first),10,7
+PMID_36446582_DeBernardi2018,PMID:36446582,1.0,"correct, rank 1",15,6
+PMID_36446582_Gnazzo_2020_P1,PMID:36446582,4.0,correct disease in top 5 (not first),9,0
+PMID_36446582_Gnazzo_2020_P10,PMID:36446582,9.0,among the 100 candidates but ranked below 5,8,8
+PMID_36446582_Gnazzo_2020_P11,PMID:36446582,2.0,correct disease in top 5 (not first),9,1
+PMID_36446582_Gnazzo_2020_P12,PMID:36446582,2.0,correct disease in top 5 (not first),8,3
+PMID_36446582_Gnazzo_2020_P13,PMID:36446582,2.0,correct disease in top 5 (not first),9,2
+PMID_36446582_Gnazzo_2020_P14,PMID:36446582,26.0,among the 100 candidates but ranked below 5,6,9
+PMID_36446582_Gnazzo_2020_P15,PMID:36446582,9.0,among the 100 candidates but ranked below 5,8,3
+PMID_36446582_Gnazzo_2020_P16,PMID:36446582,9.0,among the 100 candidates but ranked below 5,10,6
+PMID_36446582_Gnazzo_2020_P17,PMID:36446582,12.0,among the 100 candidates but ranked below 5,4,8
+PMID_36446582_Gnazzo_2020_P18,PMID:36446582,9.0,among the 100 candidates but ranked below 5,9,7
+PMID_36446582_Gnazzo_2020_P19,PMID:36446582,7.0,among the 100 candidates but ranked below 5,8,2
+PMID_36446582_Gnazzo_2020_P2,PMID:36446582,16.0,among the 100 candidates but ranked below 5,7,7
+PMID_36446582_Gnazzo_2020_P20,PMID:36446582,10.0,among the 100 candidates but ranked below 5,9,7
+PMID_36446582_Gnazzo_2020_P21,PMID:36446582,9.0,among the 100 candidates but ranked below 5,11,5
+PMID_36446582_Gnazzo_2020_P22,PMID:36446582,3.0,correct disease in top 5 (not first),7,3
+PMID_36446582_Gnazzo_2020_P23,PMID:36446582,2.0,correct disease in top 5 (not first),6,9
+PMID_36446582_Gnazzo_2020_P24,PMID:36446582,11.0,among the 100 candidates but ranked below 5,9,7
+PMID_36446582_Gnazzo_2020_P25,PMID:36446582,11.0,among the 100 candidates but ranked below 5,9,6
+PMID_36446582_Gnazzo_2020_P26,PMID:36446582,2.0,correct disease in top 5 (not first),11,0
+PMID_36446582_Gnazzo_2020_P27,PMID:36446582,10.0,among the 100 candidates but ranked below 5,7,8
+PMID_36446582_Gnazzo_2020_P28,PMID:36446582,26.0,among the 100 candidates but ranked below 5,9,7
+PMID_36446582_Gnazzo_2020_P29,PMID:36446582,11.0,among the 100 candidates but ranked below 5,5,8
+PMID_36446582_Gnazzo_2020_P3,PMID:36446582,213.5,"has symptoms, but not among the first 100 candidates",6,8
+PMID_36446582_Gnazzo_2020_P30,PMID:36446582,13.0,among the 100 candidates but ranked below 5,8,7
+PMID_36446582_Gnazzo_2020_P31,PMID:36446582,3.0,correct disease in top 5 (not first),4,3
+PMID_36446582_Gnazzo_2020_P4,PMID:36446582,16.0,among the 100 candidates but ranked below 5,7,7
+PMID_36446582_Gnazzo_2020_P5,PMID:36446582,8.0,among the 100 candidates but ranked below 5,10,5
+PMID_36446582_Gnazzo_2020_P6,PMID:36446582,125.0,"has symptoms, but not among the first 100 candidates",7,8
+PMID_36446582_Gnazzo_2020_P7,PMID:36446582,2.0,correct disease in top 5 (not first),11,0
+PMID_36446582_Gnazzo_2020_P8,PMID:36446582,20.0,among the 100 candidates but ranked below 5,6,8
+PMID_36446582_Gnazzo_2020_P9,PMID:36446582,3.0,correct disease in top 5 (not first),8,2
+PMID_36446582_Goldenberg2016_P1,PMID:36446582,926.0,"has symptoms, but not among the first 100 candidates",4,1
+PMID_36446582_Goldenberg2016_P10,PMID:36446582,7.0,among the 100 candidates but ranked below 5,4,3
+PMID_36446582_Goldenberg2016_P11,PMID:36446582,23.0,among the 100 candidates but ranked below 5,6,1
+PMID_36446582_Goldenberg2016_P12,PMID:36446582,24.0,among the 100 candidates but ranked below 5,3,1
+PMID_36446582_Goldenberg2016_P13,PMID:36446582,587.0,"has symptoms, but not among the first 100 candidates",2,1
+PMID_36446582_Goldenberg2016_P14,PMID:36446582,2.0,correct disease in top 5 (not first),7,0
+PMID_36446582_Goldenberg2016_P15,PMID:36446582,2696.5,"has symptoms, but not among the first 100 candidates",2,4
+PMID_36446582_Goldenberg2016_P16,PMID:36446582,2696.5,"has symptoms, but not among the first 100 candidates",2,3
+PMID_36446582_Goldenberg2016_P17,PMID:36446582,995.0,"has symptoms, but not among the first 100 candidates",5,2
+PMID_36446582_Goldenberg2016_P18,PMID:36446582,1153.0,"has symptoms, but not among the first 100 candidates",5,1
+PMID_36446582_Goldenberg2016_P19,PMID:36446582,10.0,among the 100 candidates but ranked below 5,5,1
+PMID_36446582_Goldenberg2016_P2,PMID:36446582,1.0,"correct, rank 1",2,1
+PMID_36446582_Goldenberg2016_P20,PMID:36446582,1.0,"correct, rank 1",3,1
+PMID_36446582_Goldenberg2016_P21,PMID:36446582,21.0,among the 100 candidates but ranked below 5,5,2
+PMID_36446582_Goldenberg2016_P22,PMID:36446582,2.0,correct disease in top 5 (not first),5,2
+PMID_36446582_Goldenberg2016_P23,PMID:36446582,146.0,"has symptoms, but not among the first 100 candidates",4,2
+PMID_36446582_Goldenberg2016_P24,PMID:36446582,5.0,correct disease in top 5 (not first),5,2
+PMID_36446582_Goldenberg2016_P25,PMID:36446582,1320.0,"has symptoms, but not among the first 100 candidates",5,3
+PMID_36446582_Goldenberg2016_P26,PMID:36446582,1925.5,"has symptoms, but not among the first 100 candidates",4,1
+PMID_36446582_Goldenberg2016_P27,PMID:36446582,2.0,correct disease in top 5 (not first),5,2
+PMID_36446582_Goldenberg2016_P28,PMID:36446582,2551.0,"has symptoms, but not among the first 100 candidates",4,3
+PMID_36446582_Goldenberg2016_P29,PMID:36446582,1255.5,"has symptoms, but not among the first 100 candidates",3,2
+PMID_36446582_Goldenberg2016_P3,PMID:36446582,1494.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_36446582_Goldenberg2016_P30,PMID:36446582,1535.5,"has symptoms, but not among the first 100 candidates",4,3
+PMID_36446582_Goldenberg2016_P31,PMID:36446582,140.0,"has symptoms, but not among the first 100 candidates",4,2
+PMID_36446582_Goldenberg2016_P32,PMID:36446582,21.0,among the 100 candidates but ranked below 5,5,2
+PMID_36446582_Goldenberg2016_P33,PMID:36446582,928.0,"has symptoms, but not among the first 100 candidates",6,2
+PMID_36446582_Goldenberg2016_P34,PMID:36446582,2.0,correct disease in top 5 (not first),8,0
+PMID_36446582_Goldenberg2016_P35,PMID:36446582,463.0,"has symptoms, but not among the first 100 candidates",4,3
+PMID_36446582_Goldenberg2016_P36,PMID:36446582,437.5,"has symptoms, but not among the first 100 candidates",2,1
+PMID_36446582_Goldenberg2016_P38,PMID:36446582,1.0,"correct, rank 1",2,1
+PMID_36446582_Goldenberg2016_P39,PMID:36446582,265.5,"has symptoms, but not among the first 100 candidates",3,3
+PMID_36446582_Goldenberg2016_P4,PMID:36446582,934.0,"has symptoms, but not among the first 100 candidates",4,1
+PMID_36446582_Goldenberg2016_P5,PMID:36446582,1150.0,"has symptoms, but not among the first 100 candidates",4,3
+PMID_36446582_Goldenberg2016_P6,PMID:36446582,9.0,among the 100 candidates but ranked below 5,7,2
+PMID_36446582_Goldenberg2016_P7,PMID:36446582,3.0,correct disease in top 5 (not first),6,2
+PMID_36446582_Goldenberg2016_P8,PMID:36446582,5.0,correct disease in top 5 (not first),5,2
+PMID_36446582_Goldenberg2016_P9,PMID:36446582,1535.5,"has symptoms, but not among the first 100 candidates",4,3
+PMID_36446582_Isrie_2012_P1,PMID:36446582,133.0,"has symptoms, but not among the first 100 candidates",10,2
+PMID_36446582_Isrie_2012_P2,PMID:36446582,3.0,correct disease in top 5 (not first),9,3
+PMID_36446582_Jin_Kim_2020_P1,PMID:36446582,1.0,"correct, rank 1",10,0
+PMID_36446582_Jin_Kim_2020_P2,PMID:36446582,1.0,"correct, rank 1",9,1
+PMID_36446582_KBG1,PMID:36446582,111.0,"has symptoms, but not among the first 100 candidates",14,10
+PMID_36446582_KBG10A,PMID:36446582,5.0,correct disease in top 5 (not first),14,22
+PMID_36446582_KBG10B,PMID:36446582,108.0,"has symptoms, but not among the first 100 candidates",17,19
+PMID_36446582_KBG11,PMID:36446582,4.0,correct disease in top 5 (not first),12,25
+PMID_36446582_KBG12,PMID:36446582,5.0,correct disease in top 5 (not first),13,24
+PMID_36446582_KBG13,PMID:36446582,7.0,among the 100 candidates but ranked below 5,13,22
+PMID_36446582_KBG14,PMID:36446582,12.0,among the 100 candidates but ranked below 5,13,26
+PMID_36446582_KBG15,PMID:36446582,3.0,correct disease in top 5 (not first),12,25
+PMID_36446582_KBG16,PMID:36446582,33.0,among the 100 candidates but ranked below 5,18,21
+PMID_36446582_KBG17,PMID:36446582,27.0,among the 100 candidates but ranked below 5,20,21
+PMID_36446582_KBG18,PMID:36446582,4.0,correct disease in top 5 (not first),10,29
+PMID_36446582_KBG19,PMID:36446582,11.0,among the 100 candidates but ranked below 5,11,9
+PMID_36446582_KBG2,PMID:36446582,276.0,"has symptoms, but not among the first 100 candidates",10,13
+PMID_36446582_KBG20,PMID:36446582,3.0,correct disease in top 5 (not first),13,19
+PMID_36446582_KBG21,PMID:36446582,7.0,among the 100 candidates but ranked below 5,29,10
+PMID_36446582_KBG22,PMID:36446582,4.0,correct disease in top 5 (not first),4,7
+PMID_36446582_KBG23,PMID:36446582,1.0,"correct, rank 1",18,22
+PMID_36446582_KBG24,PMID:36446582,20.0,among the 100 candidates but ranked below 5,10,7
+PMID_36446582_KBG25,PMID:36446582,30.0,among the 100 candidates but ranked below 5,9,31
+PMID_36446582_KBG26,PMID:36446582,7.0,among the 100 candidates but ranked below 5,9,28
+PMID_36446582_KBG27,PMID:36446582,51.0,among the 100 candidates but ranked below 5,16,22
+PMID_36446582_KBG28,PMID:36446582,166.0,"has symptoms, but not among the first 100 candidates",12,26
+PMID_36446582_KBG29,PMID:36446582,2.0,correct disease in top 5 (not first),10,23
+PMID_36446582_KBG3,PMID:36446582,8.0,among the 100 candidates but ranked below 5,5,16
+PMID_36446582_KBG30,PMID:36446582,998.5,"has symptoms, but not among the first 100 candidates",8,33
+PMID_36446582_KBG31A,PMID:36446582,2.0,correct disease in top 5 (not first),16,20
+PMID_36446582_KBG31B,PMID:36446582,1895.0,"has symptoms, but not among the first 100 candidates",8,23
+PMID_36446582_KBG32,PMID:36446582,4.0,correct disease in top 5 (not first),13,20
+PMID_36446582_KBG33,PMID:36446582,4.0,correct disease in top 5 (not first),15,25
+PMID_36446582_KBG34,PMID:36446582,1.0,"correct, rank 1",15,22
+PMID_36446582_KBG35,PMID:36446582,3.0,correct disease in top 5 (not first),4,32
+PMID_36446582_KBG36,PMID:36446582,15.0,among the 100 candidates but ranked below 5,18,19
+PMID_36446582_KBG37,PMID:36446582,3.0,correct disease in top 5 (not first),14,25
+PMID_36446582_KBG38,PMID:36446582,2.0,correct disease in top 5 (not first),17,22
+PMID_36446582_KBG39,PMID:36446582,296.0,"has symptoms, but not among the first 100 candidates",8,16
+PMID_36446582_KBG4,PMID:36446582,16.0,among the 100 candidates but ranked below 5,11,25
+PMID_36446582_KBG40,PMID:36446582,7.0,among the 100 candidates but ranked below 5,10,18
+PMID_36446582_KBG41,PMID:36446582,8.0,among the 100 candidates but ranked below 5,6,19
+PMID_36446582_KBG42,PMID:36446582,3.0,correct disease in top 5 (not first),13,15
+PMID_36446582_KBG43,PMID:36446582,16.0,among the 100 candidates but ranked below 5,8,13
+PMID_36446582_KBG44,PMID:36446582,3.0,correct disease in top 5 (not first),17,22
+PMID_36446582_KBG45,PMID:36446582,9.0,among the 100 candidates but ranked below 5,9,30
+PMID_36446582_KBG46,PMID:36446582,492.0,"has symptoms, but not among the first 100 candidates",8,31
+PMID_36446582_KBG47,PMID:36446582,563.0,"has symptoms, but not among the first 100 candidates",11,26
+PMID_36446582_KBG48,PMID:36446582,10.0,among the 100 candidates but ranked below 5,16,19
+PMID_36446582_KBG49,PMID:36446582,2.0,correct disease in top 5 (not first),7,1
+PMID_36446582_KBG5,PMID:36446582,6.0,among the 100 candidates but ranked below 5,8,22
+PMID_36446582_KBG50,PMID:36446582,1.0,"correct, rank 1",18,18
+PMID_36446582_KBG51,PMID:36446582,6.0,among the 100 candidates but ranked below 5,12,17
+PMID_36446582_KBG52,PMID:36446582,6.0,among the 100 candidates but ranked below 5,15,20
+PMID_36446582_KBG53,PMID:36446582,506.5,"has symptoms, but not among the first 100 candidates",7,19
+PMID_36446582_KBG54,PMID:36446582,106.5,"has symptoms, but not among the first 100 candidates",4,19
+PMID_36446582_KBG55,PMID:36446582,262.0,"has symptoms, but not among the first 100 candidates",9,8
+PMID_36446582_KBG56,PMID:36446582,8.0,among the 100 candidates but ranked below 5,8,4
+PMID_36446582_KBG57,PMID:36446582,54.0,among the 100 candidates but ranked below 5,9,20
+PMID_36446582_KBG58,PMID:36446582,11.0,among the 100 candidates but ranked below 5,11,15
+PMID_36446582_KBG59,PMID:36446582,3.0,correct disease in top 5 (not first),14,26
+PMID_36446582_KBG6,PMID:36446582,1.0,"correct, rank 1",19,22
+PMID_36446582_KBG62,PMID:36446582,16.0,among the 100 candidates but ranked below 5,11,29
+PMID_36446582_KBG63,PMID:36446582,2.0,correct disease in top 5 (not first),14,18
+PMID_36446582_KBG64,PMID:36446582,22.0,among the 100 candidates but ranked below 5,10,19
+PMID_36446582_KBG65,PMID:36446582,1.0,"correct, rank 1",12,28
+PMID_36446582_KBG66,PMID:36446582,154.0,"has symptoms, but not among the first 100 candidates",12,10
+PMID_36446582_KBG7,PMID:36446582,13.0,among the 100 candidates but ranked below 5,14,16
+PMID_36446582_KBG8A,PMID:36446582,7.0,among the 100 candidates but ranked below 5,20,19
+PMID_36446582_KBG8B,PMID:36446582,398.0,"has symptoms, but not among the first 100 candidates",10,28
+PMID_36446582_KBG9,PMID:36446582,4.0,correct disease in top 5 (not first),6,23
+PMID_36446582_Khalifa_2013_P1A,PMID:36446582,3.0,correct disease in top 5 (not first),17,10
+PMID_36446582_Khalifa_2013_P1B,PMID:36446582,5.0,correct disease in top 5 (not first),3,15
+PMID_36446582_Kim_2015_P1,PMID:36446582,3.0,correct disease in top 5 (not first),14,8
+PMID_36446582_Kim_2015_P2,PMID:36446582,1.0,"correct, rank 1",16,2
+PMID_36446582_Kim_2015_P3,PMID:36446582,1.0,"correct, rank 1",11,7
+PMID_36446582_Kleyner_2016,PMID:36446582,1.0,"correct, rank 1",13,5
+PMID_36446582_Kutkowska_Kazmierczak2021_P1,PMID:36446582,72.5,"has symptoms, but not among the first 100 candidates",2,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P10,PMID:36446582,2.0,correct disease in top 5 (not first),7,1
+PMID_36446582_Kutkowska_Kazmierczak2021_P11,PMID:36446582,424.0,"has symptoms, but not among the first 100 candidates",6,0
+PMID_36446582_Kutkowska_Kazmierczak2021_P12,PMID:36446582,7.0,among the 100 candidates but ranked below 5,5,1
+PMID_36446582_Kutkowska_Kazmierczak2021_P13,PMID:36446582,2.0,correct disease in top 5 (not first),6,1
+PMID_36446582_Kutkowska_Kazmierczak2021_P14,PMID:36446582,21.0,among the 100 candidates but ranked below 5,4,1
+PMID_36446582_Kutkowska_Kazmierczak2021_P16,PMID:36446582,2696.5,"has symptoms, but not among the first 100 candidates",2,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P17,PMID:36446582,1234.5,"has symptoms, but not among the first 100 candidates",3,5
+PMID_36446582_Kutkowska_Kazmierczak2021_P18,PMID:36446582,727.5,"has symptoms, but not among the first 100 candidates",1,4
+PMID_36446582_Kutkowska_Kazmierczak2021_P19,PMID:36446582,881.5,"has symptoms, but not among the first 100 candidates",4,2
+PMID_36446582_Kutkowska_Kazmierczak2021_P2,PMID:36446582,12.0,among the 100 candidates but ranked below 5,4,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P20,PMID:36446582,1121.5,"has symptoms, but not among the first 100 candidates",1,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P21,PMID:36446582,12.0,among the 100 candidates but ranked below 5,5,0
+PMID_36446582_Kutkowska_Kazmierczak2021_P22,PMID:36446582,1234.5,"has symptoms, but not among the first 100 candidates",3,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P23,PMID:36446582,4.0,correct disease in top 5 (not first),7,0
+PMID_36446582_Kutkowska_Kazmierczak2021_P3,PMID:36446582,7.0,among the 100 candidates but ranked below 5,3,2
+PMID_36446582_Kutkowska_Kazmierczak2021_P4,PMID:36446582,2.0,correct disease in top 5 (not first),6,1
+PMID_36446582_Kutkowska_Kazmierczak2021_P5,PMID:36446582,180.0,"has symptoms, but not among the first 100 candidates",5,4
+PMID_36446582_Kutkowska_Kazmierczak2021_P6,PMID:36446582,11.0,among the 100 candidates but ranked below 5,6,2
+PMID_36446582_Kutkowska_Kazmierczak2021_P7,PMID:36446582,12.0,among the 100 candidates but ranked below 5,4,2
+PMID_36446582_Kutkowska_Kazmierczak2021_P8,PMID:36446582,3.0,correct disease in top 5 (not first),5,3
+PMID_36446582_Kutkowska_Kazmierczak2021_P9,PMID:36446582,5.0,correct disease in top 5 (not first),5,2
+PMID_36446582_Libianto2019,PMID:36446582,2.0,correct disease in top 5 (not first),8,4
+PMID_36446582_Lim2014,PMID:36446582,1.0,"correct, rank 1",12,3
+PMID_36446582_Low2017,PMID:36446582,2.0,correct disease in top 5 (not first),13,4
+PMID_36446582_Low_2016_30_28,PMID:36446582,195.5,"has symptoms, but not among the first 100 candidates",6,6
+PMID_36446582_Low_2016_31_29,PMID:36446582,20.0,among the 100 candidates but ranked below 5,3,9
+PMID_36446582_Low_2016_32_30,PMID:36446582,8.0,among the 100 candidates but ranked below 5,1,9
+PMID_36446582_Low_2016_33_31,PMID:36446582,19.0,among the 100 candidates but ranked below 5,2,7
+PMID_36446582_Low_2016_34_32,PMID:36446582,39.0,among the 100 candidates but ranked below 5,4,6
+PMID_36446582_Low_2016_P10_18,PMID:36446582,1.0,"correct, rank 1",4,7
+PMID_36446582_Low_2016_P11_20,PMID:36446582,111.0,"has symptoms, but not among the first 100 candidates",7,7
+PMID_36446582_Low_2016_P12_13,PMID:36446582,32.0,among the 100 candidates but ranked below 5,2,8
+PMID_36446582_Low_2016_P13_27,PMID:36446582,1.0,"correct, rank 1",5,5
+PMID_36446582_Low_2016_P14_2,PMID:36446582,31.0,among the 100 candidates but ranked below 5,3,6
+PMID_36446582_Low_2016_P15_3,PMID:36446582,1793.5,"has symptoms, but not among the first 100 candidates",1,8
+PMID_36446582_Low_2016_P16_9,PMID:36446582,47.0,among the 100 candidates but ranked below 5,3,9
+PMID_36446582_Low_2016_P17_10,PMID:36446582,25.0,among the 100 candidates but ranked below 5,3,7
+PMID_36446582_Low_2016_P18_12,PMID:36446582,11.0,among the 100 candidates but ranked below 5,4,7
+PMID_36446582_Low_2016_P1_19,PMID:36446582,10.0,among the 100 candidates but ranked below 5,2,9
+PMID_36446582_Low_2016_P20_14,PMID:36446582,19.0,among the 100 candidates but ranked below 5,3,7
+PMID_36446582_Low_2016_P21_15,PMID:36446582,1223.5,"has symptoms, but not among the first 100 candidates",2,8
+PMID_36446582_Low_2016_P22_16,PMID:36446582,3457.0,"has symptoms, but not among the first 100 candidates",7,2
+PMID_36446582_Low_2016_P23_17,PMID:36446582,2.0,correct disease in top 5 (not first),3,8
+PMID_36446582_Low_2016_P24_21,PMID:36446582,3.0,correct disease in top 5 (not first),2,9
+PMID_36446582_Low_2016_P26_23,PMID:36446582,19.0,among the 100 candidates but ranked below 5,6,6
+PMID_36446582_Low_2016_P27_24,PMID:36446582,8.0,among the 100 candidates but ranked below 5,4,6
+PMID_36446582_Low_2016_P28_25,PMID:36446582,12.0,among the 100 candidates but ranked below 5,3,7
+PMID_36446582_Low_2016_P29_27,PMID:36446582,2.0,correct disease in top 5 (not first),4,5
+PMID_36446582_Low_2016_P2_26,PMID:36446582,4013.5,"has symptoms, but not among the first 100 candidates",2,8
+PMID_36446582_Low_2016_P3_4,PMID:36446582,99.0,"has symptoms, but not among the first 100 candidates",2,8
+PMID_36446582_Low_2016_P4_5,PMID:36446582,3.0,correct disease in top 5 (not first),3,8
+PMID_36446582_Low_2016_P5_6,PMID:36446582,3.0,correct disease in top 5 (not first),3,8
+PMID_36446582_Low_2016_P6_7,PMID:36446582,4.0,correct disease in top 5 (not first),2,8
+PMID_36446582_Low_2016_P7_8,PMID:36446582,4.0,correct disease in top 5 (not first),2,8
+PMID_36446582_Low_2016_P8_33,PMID:36446582,506.5,"has symptoms, but not among the first 100 candidates",1,10
+PMID_36446582_Low_2016_P9_1,PMID:36446582,31.0,among the 100 candidates but ranked below 5,4,7
+PMID_36446582_Mattei2021,PMID:36446582,10.0,among the 100 candidates but ranked below 5,10,7
+PMID_36446582_Miyatake_2013,PMID:36446582,1.0,"correct, rank 1",14,5
+PMID_36446582_Miyatake_2017_P1,PMID:36446582,1.0,"correct, rank 1",8,6
+PMID_36446582_Miyatake_2017_P2,PMID:36446582,1.0,"correct, rank 1",12,2
+PMID_36446582_Miyatake_2017_P3,PMID:36446582,1778.0,"has symptoms, but not among the first 100 candidates",12,5
+PMID_36446582_Murray_2017_P10_7_1,PMID:36446582,1.0,"correct, rank 1",10,3
+PMID_36446582_Murray_2017_P11_8_1,PMID:36446582,2.0,correct disease in top 5 (not first),8,1
+PMID_36446582_Murray_2017_P12_9_1,PMID:36446582,1.0,"correct, rank 1",10,1
+PMID_36446582_Murray_2017_P13_11_1,PMID:36446582,146.0,"has symptoms, but not among the first 100 candidates",11,2
+PMID_36446582_Murray_2017_P16_13_1,PMID:36446582,2.0,correct disease in top 5 (not first),10,2
+PMID_36446582_Murray_2017_P1_1_1,PMID:36446582,1.0,"correct, rank 1",10,3
+PMID_36446582_Murray_2017_P2_1_2,PMID:36446582,406.0,"has symptoms, but not among the first 100 candidates",11,8
+PMID_36446582_Murray_2017_P3_1_3,PMID:36446582,2.0,correct disease in top 5 (not first),8,3
+PMID_36446582_Murray_2017_P4_2_1,PMID:36446582,2.0,correct disease in top 5 (not first),8,3
+PMID_36446582_Murray_2017_P5_3_1,PMID:36446582,2.0,correct disease in top 5 (not first),13,6
+PMID_36446582_Murray_2017_P6_3_2,PMID:36446582,1.0,"correct, rank 1",7,4
+PMID_36446582_Murray_2017_P7_3_3,PMID:36446582,454.0,"has symptoms, but not among the first 100 candidates",7,8
+PMID_36446582_Murray_2017_P8_4_1,PMID:36446582,8.0,among the 100 candidates but ranked below 5,12,0
+PMID_36446582_Murray_2017_P9_5_1,PMID:36446582,2.0,correct disease in top 5 (not first),16,7
+PMID_36446582_Novara_2017_P1,PMID:36446582,1.0,"correct, rank 1",12,7
+PMID_36446582_Novara_2017_P10,PMID:36446582,991.5,"has symptoms, but not among the first 100 candidates",1,0
+PMID_36446582_Novara_2017_P11,PMID:36446582,9.0,among the 100 candidates but ranked below 5,11,2
+PMID_36446582_Novara_2017_P12,PMID:36446582,8.0,among the 100 candidates but ranked below 5,3,5
+PMID_36446582_Novara_2017_P2,PMID:36446582,2104.0,"has symptoms, but not among the first 100 candidates",5,8
+PMID_36446582_Novara_2017_P3,PMID:36446582,23.0,among the 100 candidates but ranked below 5,4,9
+PMID_36446582_Novara_2017_P4,PMID:36446582,18.0,among the 100 candidates but ranked below 5,7,4
+PMID_36446582_Novara_2017_P5,PMID:36446582,262.0,"has symptoms, but not among the first 100 candidates",8,4
+PMID_36446582_Novara_2017_P7,PMID:36446582,16.0,among the 100 candidates but ranked below 5,3,5
+PMID_36446582_Novara_2017_P8,PMID:36446582,1604.0,"has symptoms, but not among the first 100 candidates",4,7
+PMID_36446582_Novara_2017_P9,PMID:36446582,2912.0,"has symptoms, but not among the first 100 candidates",3,5
+PMID_36446582_Ockeloen2015_P1,PMID:36446582,1.0,"correct, rank 1",5,2
+PMID_36446582_Ockeloen2015_P10,PMID:36446582,1.0,"correct, rank 1",4,0
+PMID_36446582_Ockeloen2015_P11,PMID:36446582,3.0,correct disease in top 5 (not first),7,0
+PMID_36446582_Ockeloen2015_P12,PMID:36446582,6.0,among the 100 candidates but ranked below 5,5,1
+PMID_36446582_Ockeloen2015_P13,PMID:36446582,1.0,"correct, rank 1",4,0
+PMID_36446582_Ockeloen2015_P14,PMID:36446582,8.0,among the 100 candidates but ranked below 5,4,2
+PMID_36446582_Ockeloen2015_P15,PMID:36446582,1.0,"correct, rank 1",4,1
+PMID_36446582_Ockeloen2015_P16,PMID:36446582,1.0,"correct, rank 1",5,1
+PMID_36446582_Ockeloen2015_P17,PMID:36446582,4.0,correct disease in top 5 (not first),6,0
+PMID_36446582_Ockeloen2015_P18,PMID:36446582,1.0,"correct, rank 1",4,1
+PMID_36446582_Ockeloen2015_P19,PMID:36446582,8.0,among the 100 candidates but ranked below 5,3,0
+PMID_36446582_Ockeloen2015_P2,PMID:36446582,2.0,correct disease in top 5 (not first),6,1
+PMID_36446582_Ockeloen2015_P20,PMID:36446582,2.0,correct disease in top 5 (not first),3,2
+PMID_36446582_Ockeloen2015_P3,PMID:36446582,6.0,among the 100 candidates but ranked below 5,4,1
+PMID_36446582_Ockeloen2015_P4,PMID:36446582,4.0,correct disease in top 5 (not first),7,1
+PMID_36446582_Ockeloen2015_P5,PMID:36446582,1.0,"correct, rank 1",4,0
+PMID_36446582_Ockeloen2015_P6,PMID:36446582,1.0,"correct, rank 1",5,1
+PMID_36446582_Ockeloen2015_P7,PMID:36446582,1.0,"correct, rank 1",4,0
+PMID_36446582_Ockeloen2015_P8,PMID:36446582,5.0,correct disease in top 5 (not first),5,1
+PMID_36446582_Ockeloen2015_P9,PMID:36446582,1.0,"correct, rank 1",6,1
+PMID_36446582_Palumbo_2016,PMID:36446582,708.5,"has symptoms, but not among the first 100 candidates",7,12
+PMID_36446582_Parenti2016_P1,PMID:36446582,8.0,among the 100 candidates but ranked below 5,13,8
+PMID_36446582_Parenti2016_P2,PMID:36446582,1.0,"correct, rank 1",10,4
+PMID_36446582_Parenti2021_P1,PMID:36446582,9.0,among the 100 candidates but ranked below 5,9,14
+PMID_36446582_Parenti2021_P10,PMID:36446582,6.0,among the 100 candidates but ranked below 5,8,17
+PMID_36446582_Parenti2021_P11,PMID:36446582,11.0,among the 100 candidates but ranked below 5,13,12
+PMID_36446582_Parenti2021_P12,PMID:36446582,4.0,correct disease in top 5 (not first),14,9
+PMID_36446582_Parenti2021_P13,PMID:36446582,17.0,among the 100 candidates but ranked below 5,12,10
+PMID_36446582_Parenti2021_P14,PMID:36446582,171.5,"has symptoms, but not among the first 100 candidates",9,15
+PMID_36446582_Parenti2021_P15,PMID:36446582,4.0,correct disease in top 5 (not first),11,15
+PMID_36446582_Parenti2021_P16,PMID:36446582,13.0,among the 100 candidates but ranked below 5,10,12
+PMID_36446582_Parenti2021_P17,PMID:36446582,3.0,correct disease in top 5 (not first),9,16
+PMID_36446582_Parenti2021_P18,PMID:36446582,4.0,correct disease in top 5 (not first),10,12
+PMID_36446582_Parenti2021_P19,PMID:36446582,1.0,"correct, rank 1",11,13
+PMID_36446582_Parenti2021_P2,PMID:36446582,21.0,among the 100 candidates but ranked below 5,11,14
+PMID_36446582_Parenti2021_P20,PMID:36446582,14.0,among the 100 candidates but ranked below 5,9,16
+PMID_36446582_Parenti2021_P21,PMID:36446582,3.0,correct disease in top 5 (not first),14,11
+PMID_36446582_Parenti2021_P22,PMID:36446582,3.0,correct disease in top 5 (not first),13,11
+PMID_36446582_Parenti2021_P23,PMID:36446582,5.0,correct disease in top 5 (not first),7,11
+PMID_36446582_Parenti2021_P3,PMID:36446582,3.0,correct disease in top 5 (not first),12,12
+PMID_36446582_Parenti2021_P4,PMID:36446582,1.0,"correct, rank 1",8,10
+PMID_36446582_Parenti2021_P5,PMID:36446582,10.0,among the 100 candidates but ranked below 5,12,13
+PMID_36446582_Parenti2021_P6,PMID:36446582,3.0,correct disease in top 5 (not first),11,14
+PMID_36446582_Parenti2021_P7,PMID:36446582,13.0,among the 100 candidates but ranked below 5,7,18
+PMID_36446582_Parenti2021_P8,PMID:36446582,3.0,correct disease in top 5 (not first),10,16
+PMID_36446582_Parenti2021_P9,PMID:36446582,1.0,"correct, rank 1",13,12
+PMID_36446582_Rentas2021_P1,PMID:36446582,1136.5,"has symptoms, but not among the first 100 candidates",6,6
+PMID_36446582_Reuter2020,PMID:36446582,3328.0,"has symptoms, but not among the first 100 candidates",2,4
+PMID_36446582_Sacharow_2012_P1,PMID:36446582,140.0,"has symptoms, but not among the first 100 candidates",12,8
+PMID_36446582_Sacharow_2012_P2,PMID:36446582,1.0,"correct, rank 1",3,0
+PMID_36446582_Sayed_2020_P1,PMID:36446582,2.0,correct disease in top 5 (not first),16,1
+PMID_36446582_Sayed_2020_P2,PMID:36446582,1.0,"correct, rank 1",8,2
+PMID_36446582_Scarano_2013_P1,PMID:36446582,1.0,"correct, rank 1",9,7
+PMID_36446582_Scarano_2013_P10,PMID:36446582,1.0,"correct, rank 1",7,10
+PMID_36446582_Scarano_2013_P11,PMID:36446582,1.0,"correct, rank 1",8,10
+PMID_36446582_Scarano_2013_P12,PMID:36446582,1.0,"correct, rank 1",6,10
+PMID_36446582_Scarano_2013_P2,PMID:36446582,1.0,"correct, rank 1",6,10
+PMID_36446582_Scarano_2013_P3,PMID:36446582,1.0,"correct, rank 1",8,9
+PMID_36446582_Scarano_2013_P4,PMID:36446582,2.0,correct disease in top 5 (not first),7,7
+PMID_36446582_Scarano_2013_P5,PMID:36446582,1.0,"correct, rank 1",8,8
+PMID_36446582_Scarano_2013_P6,PMID:36446582,1.0,"correct, rank 1",9,9
+PMID_36446582_Scarano_2013_P7,PMID:36446582,1.0,"correct, rank 1",8,9
+PMID_36446582_Scarano_2013_P8,PMID:36446582,2.0,correct disease in top 5 (not first),6,9
+PMID_36446582_Scarano_2013_P9,PMID:36446582,4.0,correct disease in top 5 (not first),6,7
+PMID_36446582_Sirmaci2011_P1_F1_previously_published_Tekin_2004,PMID:36446582,1.0,"correct, rank 1",13,0
+PMID_36446582_Sirmaci2011_P2,PMID:36446582,1.0,"correct, rank 1",11,0
+PMID_36446582_Sirmaci2011_P2_F1_previously_published_Tekin_2004,PMID:36446582,2.0,correct disease in top 5 (not first),15,0
+PMID_36446582_Sirmaci2011_P3,PMID:36446582,1.0,"correct, rank 1",12,0
+PMID_36446582_Sirmaci2011_P3_F1_previously_published_Tekin_2004,PMID:36446582,1.0,"correct, rank 1",12,0
+PMID_36446582_Sirmaci2011_P4_previously_published_Brancati_2004,PMID:36446582,1.0,"correct, rank 1",10,1
+PMID_36446582_Sirmaci2011_P5,PMID:36446582,1.0,"correct, rank 1",12,0
+PMID_36446582_Spengler_2013,PMID:36446582,4.0,correct disease in top 5 (not first),8,7
+PMID_36446582_Srivastava_2017_P1,PMID:36446582,4.0,correct disease in top 5 (not first),12,2
+PMID_36446582_VanDongen2019_P1,PMID:36446582,3628.0,"has symptoms, but not among the first 100 candidates",2,0
+PMID_36446582_VanDongen2019_P12,PMID:36446582,1732.5,"has symptoms, but not among the first 100 candidates",3,0
+PMID_36446582_VanDongen2019_P13,PMID:36446582,501.0,"has symptoms, but not among the first 100 candidates",3,0
+PMID_36446582_VanDongen2019_P3,PMID:36446582,2010.0,"has symptoms, but not among the first 100 candidates",2,0
+PMID_36446582_VanDongen2019_P4,PMID:36446582,727.5,"has symptoms, but not among the first 100 candidates",1,0
+PMID_36446582_VanDongen2019_P8,PMID:36446582,2960.0,"has symptoms, but not among the first 100 candidates",3,5
+PMID_36446582_VanDongen2019_P9,PMID:36446582,727.5,"has symptoms, but not among the first 100 candidates",1,1
+PMID_36446582_Walz2015_PA,PMID:36446582,1.0,"correct, rank 1",7,1
+PMID_36446582_Walz2015_PB,PMID:36446582,1.0,"correct, rank 1",7,2
+PMID_36446582_Walz2015_PC,PMID:36446582,1.0,"correct, rank 1",5,3
+PMID_36446582_Walz2015_PD,PMID:36446582,1.0,"correct, rank 1",5,3
+PMID_36446582_Walz2015_PE,PMID:36446582,1.0,"correct, rank 1",6,1
+PMID_36446582_Walz2015_Pf,PMID:36446582,1.0,"correct, rank 1",6,2
+PMID_36446582_Willemsen2010_P1,PMID:36446582,255.0,"has symptoms, but not among the first 100 candidates",7,7
+PMID_36446582_Willemsen2010_P2,PMID:36446582,177.0,"has symptoms, but not among the first 100 candidates",4,7
+PMID_36446582_Willemsen2010_P3,PMID:36446582,912.0,"has symptoms, but not among the first 100 candidates",11,5
+PMID_36446582_Willemsen2010_P4,PMID:36446582,36.0,among the 100 candidates but ranked below 5,3,4
+PMID_36446582_Youngs2011,PMID:36446582,113.0,"has symptoms, but not among the first 100 candidates",11,1
+PMID_29644084_patient,PMID:29644084,1462.0,"has symptoms, but not among the first 100 candidates",12,1
+PMID_20310007_40_year_old_man,PMID:20310007,1.0,"correct, rank 1",14,2
+PMID_20853184_NAPO_6,PMID:20853184,1.0,"correct, rank 1",11,1
+PMID_20853184_NAPO_7,PMID:20853184,2.0,correct disease in top 5 (not first),4,7
+PMID_33862550_patient,PMID:33862550,520.0,"has symptoms, but not among the first 100 candidates",4,16
+PMID_37907725_Patient_III_1,PMID:37907725,11553.0,disease has no symptoms left once the paper is hidden (cannot be found),3,20
+PMID_37907725_Patient_III_10,PMID:37907725,11902.5,disease has no symptoms left once the paper is hidden (cannot be found),6,11
+PMID_37907725_Patient_III_12,PMID:37907725,11902.5,disease has no symptoms left once the paper is hidden (cannot be found),7,10
+PMID_37907725_Patient_III_2,PMID:37907725,11902.5,disease has no symptoms left once the paper is hidden (cannot be found),7,8
+PMID_37907725_Patient_III_4,PMID:37907725,11902.5,disease has no symptoms left once the paper is hidden (cannot be found),10,12
+PMID_37907725_Patient_III_8,PMID:37907725,11553.0,disease has no symptoms left once the paper is hidden (cannot be found),7,9
+PMID_37907725_Patient_II_2,PMID:37907725,11923.0,disease has no symptoms left once the paper is hidden (cannot be found),7,9
+PMID_37907725_Patient_II_3,PMID:37907725,11923.0,disease has no symptoms left once the paper is hidden (cannot be found),8,9
+PMID_41133935_Individual_1,PMID:41133935,173.0,"has symptoms, but not among the first 100 candidates",6,12
+PMID_41133935_Individual_2,PMID:41133935,194.0,"has symptoms, but not among the first 100 candidates",7,9
+PMID_41133935_Individual_3,PMID:41133935,373.0,"has symptoms, but not among the first 100 candidates",15,9
+PMID_41133935_Individual_4,PMID:41133935,893.0,"has symptoms, but not among the first 100 candidates",11,7
+PMID_41133935_Individual_5,PMID:41133935,33.0,among the 100 candidates but ranked below 5,10,9
+PMID_41133935_Individual_6,PMID:41133935,24.0,among the 100 candidates but ranked below 5,9,14
+PMID_15654695_Patient_1,PMID:15654695,187.0,"has symptoms, but not among the first 100 candidates",7,2
+PMID_15654695_Patient_2,PMID:15654695,169.0,"has symptoms, but not among the first 100 candidates",6,2
+PMID_15654695_Patient_3,PMID:15654695,496.5,"has symptoms, but not among the first 100 candidates",5,2
+PMID_18456719_Patient_2,PMID:18456719,4.0,correct disease in top 5 (not first),29,6
+PMID_18456719_Patient_7,PMID:18456719,2.0,correct disease in top 5 (not first),28,17
+PMID_29678961_proband,PMID:29678961,1.0,"correct, rank 1",9,0
+PMID_36006710_Patient_1,PMID:36006710,11548.0,disease has no symptoms left once the paper is hidden (cannot be found),13,6
+PMID_36006710_Patient_2,PMID:36006710,9846.0,disease has no symptoms left once the paper is hidden (cannot be found),6,12
+PMID_36006710_Patient_3,PMID:36006710,9608.5,disease has no symptoms left once the paper is hidden (cannot be found),5,14
+PMID_39480921_Patient_10,PMID:39480921,12300.5,disease has no symptoms left once the paper is hidden (cannot be found),11,4
+PMID_39480921_Patient_11,PMID:39480921,11590.0,disease has no symptoms left once the paper is hidden (cannot be found),8,3
+PMID_39480921_Patient_12,PMID:39480921,12309.0,disease has no symptoms left once the paper is hidden (cannot be found),22,3
+PMID_39480921_Patient_9,PMID:39480921,11954.0,disease has no symptoms left once the paper is hidden (cannot be found),12,4
+PMID_28061825_proband,PMID:28061825,1.0,"correct, rank 1",9,3
+PMID_31001818_individual_10_MCGM_2,PMID:31001818,1.0,"correct, rank 1",8,16
+PMID_31001818_individual_1_DDD_SMH279310,PMID:31001818,1.0,"correct, rank 1",10,14
+PMID_31001818_individual_2_DDD_DUB293181,PMID:31001818,1.0,"correct, rank 1",10,14
+PMID_31001818_individual_3_DDD_OXF273385,PMID:31001818,1.0,"correct, rank 1",3,16
+PMID_31001818_individual_4_DDD_NGS276528,PMID:31001818,1.0,"correct, rank 1",7,13
+PMID_31001818_individual_5_DDD_CAM272076,PMID:31001818,1.0,"correct, rank 1",11,13
+PMID_31001818_individual_6_DDD_GSH279161,PMID:31001818,1.0,"correct, rank 1",7,13
+PMID_31001818_individual_7_DDD_NIG283714,PMID:31001818,1.0,"correct, rank 1",10,11
+PMID_31001818_individual_8_DDD_NWT305513,PMID:31001818,117.0,"has symptoms, but not among the first 100 candidates",8,9
+PMID_31001818_individual_9_MCGM_1,PMID:31001818,1.0,"correct, rank 1",9,15
+PMID_31721432_patient_10,PMID:31721432,1.0,"correct, rank 1",6,15
+PMID_31721432_patient_12,PMID:31721432,121.0,"has symptoms, but not among the first 100 candidates",4,17
+PMID_31721432_patient_15,PMID:31721432,1.0,"correct, rank 1",8,13
+PMID_31721432_patient_16,PMID:31721432,1.0,"correct, rank 1",7,14
+PMID_31721432_patient_20,PMID:31721432,1.0,"correct, rank 1",4,17
+PMID_31721432_patient_23,PMID:31721432,1.0,"correct, rank 1",4,17
+PMID_31721432_patient_25,PMID:31721432,1.0,"correct, rank 1",4,17
+PMID_31721432_patient_4,PMID:31721432,1.0,"correct, rank 1",7,14
+PMID_31721432_patient_8,PMID:31721432,2.0,correct disease in top 5 (not first),4,14
+PMID_27067446_IV1,PMID:27067446,1.0,"correct, rank 1",16,6
+PMID_27067446_IV3,PMID:27067446,1.0,"correct, rank 1",12,9
+PMID_19302947_girl,PMID:19302947,1.0,"correct, rank 1",7,28
+PMID_33895390_Case_report,PMID:33895390,1.0,"correct, rank 1",9,10
+PMID_37711075_Family_1_BAB13337,PMID:37711075,11954.5,disease has no symptoms left once the paper is hidden (cannot be found),12,14
+PMID_37711075_Family_1_BAB13340,PMID:37711075,12339.5,disease has no symptoms left once the paper is hidden (cannot be found),22,7
+PMID_37711075_Family_2_MR176_0,PMID:37711075,11487.5,disease has no symptoms left once the paper is hidden (cannot be found),6,9
+PMID_37711075_Family_2_R176_01,PMID:37711075,12069.0,disease has no symptoms left once the paper is hidden (cannot be found),11,9
+PMID_17331980_patient,PMID:17331980,1.0,"correct, rank 1",8,32
+PMID_33912663_Sister,PMID:33912663,719.0,"has symptoms, but not among the first 100 candidates",9,0
+PMID_33912663_son,PMID:33912663,1052.0,"has symptoms, but not among the first 100 candidates",12,0
+PMID_8923000_Family_A_proband,PMID:8923000,16.0,among the 100 candidates but ranked below 5,6,1
+PMID_16075202_propositus,PMID:16075202,1.0,"correct, rank 1",11,9
+PMID_33529166_P1,PMID:33529166,9608.5,disease has no symptoms left once the paper is hidden (cannot be found),4,6
+PMID_33529166_P2,PMID:33529166,9608.5,disease has no symptoms left once the paper is hidden (cannot be found),7,3
+PMID_33529166_P3,PMID:33529166,9608.5,disease has no symptoms left once the paper is hidden (cannot be found),7,3
+PMID_33529166_P4,PMID:33529166,9608.5,disease has no symptoms left once the paper is hidden (cannot be found),6,3
+PMID_33529166_P5,PMID:33529166,8521.5,disease has no symptoms left once the paper is hidden (cannot be found),3,5
+PMID_37468577_proband,PMID:37468577,12398.0,disease has no symptoms left once the paper is hidden (cannot be found),21,1
+PMID_37467750_Individual_1,PMID:37467750,3481.0,"has symptoms, but not among the first 100 candidates",12,5
+PMID_37467750_Individual_10,PMID:37467750,1439.0,"has symptoms, but not among the first 100 candidates",1,10
+PMID_37467750_Individual_11,PMID:37467750,1439.0,"has symptoms, but not among the first 100 candidates",1,8
+PMID_37467750_Individual_12,PMID:37467750,2460.5,"has symptoms, but not among the first 100 candidates",6,7
+PMID_37467750_Individual_13,PMID:37467750,1240.5,"has symptoms, but not among the first 100 candidates",5,8
+PMID_37467750_Individual_14,PMID:37467750,3398.5,"has symptoms, but not among the first 100 candidates",4,5
+PMID_37467750_Individual_2,PMID:37467750,1967.5,"has symptoms, but not among the first 100 candidates",4,9
+PMID_37467750_Individual_3,PMID:37467750,3199.5,"has symptoms, but not among the first 100 candidates",8,8
+PMID_37467750_Individual_4,PMID:37467750,1439.0,"has symptoms, but not among the first 100 candidates",1,8
+PMID_37467750_Individual_5,PMID:37467750,4445.0,"has symptoms, but not among the first 100 candidates",3,7
+PMID_37467750_Individual_6,PMID:37467750,2166.0,"has symptoms, but not among the first 100 candidates",9,7
+PMID_37467750_Individual_7,PMID:37467750,1144.0,"has symptoms, but not among the first 100 candidates",3,10
+PMID_37467750_Individual_8,PMID:37467750,1765.0,"has symptoms, but not among the first 100 candidates",4,9
+PMID_37467750_Individual_9,PMID:37467750,1765.0,"has symptoms, but not among the first 100 candidates",4,9
+PMID_40146200_Family1_IV_1_P1,PMID:40146200,2.5,correct disease in top 5 (not first),1,0
+PMID_40146200_Family1_IV_2_P2,PMID:40146200,1.0,"correct, rank 1",2,2
+PMID_40146200_Family1_IV_4_P3,PMID:40146200,2.0,correct disease in top 5 (not first),7,2
+PMID_40146200_Family2_IV_5_P4,PMID:40146200,2.0,correct disease in top 5 (not first),3,1
+PMID_40146200_Family2_IV_7_P5,PMID:40146200,2.5,correct disease in top 5 (not first),8,1
+PMID_40146200_Family3_IV_4_P8,PMID:40146200,2.5,correct disease in top 5 (not first),8,1
+PMID_40146200_P10,PMID:40146200,2.0,correct disease in top 5 (not first),7,2
+PMID_40146200_P11,PMID:40146200,2.0,correct disease in top 5 (not first),7,2
+PMID_40146200_P9,PMID:40146200,2.0,correct disease in top 5 (not first),7,2
+PMID_35137569_proband,PMID:35137569,351.0,"has symptoms, but not among the first 100 candidates",11,1
+PMID_26922654_Patient_1,PMID:26922654,771.0,"has symptoms, but not among the first 100 candidates",19,15
+PMID_26922654_Patient_2,PMID:26922654,5.0,correct disease in top 5 (not first),18,4
+PMID_38083972_patient,PMID:38083972,1426.0,"has symptoms, but not among the first 100 candidates",7,11
+PMID_12446365_BM,PMID:12446365,1.0,"correct, rank 1",3,12
+PMID_12446365_JL,PMID:12446365,1.0,"correct, rank 1",6,9
+PMID_12446365_OP,PMID:12446365,1.0,"correct, rank 1",6,9
+PMID_12446365_RWT,PMID:12446365,1.0,"correct, rank 1",5,10
+PMID_12446365_VW,PMID:12446365,1.0,"correct, rank 1",5,10
+PMID_24613577_16_year_old_girl,PMID:24613577,1.0,"correct, rank 1",12,5
+PMID_31774634_XH601,PMID:31774634,1.0,"correct, rank 1",9,8
+PMID_7493032_Putnam_1995_p260,PMID:7493032,1.0,"correct, rank 1",5,8
+PMID_7493032_Putnam_1995_p262,PMID:7493032,1.0,"correct, rank 1",4,9
+PMID_9106527_Putnam_1997_Patient_P319,PMID:9106527,1.0,"correct, rank 1",10,7
+PMID_31442532_P1,PMID:31442532,24.0,among the 100 candidates but ranked below 5,3,0
+PMID_31442532_P2,PMID:31442532,14.0,among the 100 candidates but ranked below 5,8,0
+PMID_23546041_Patient_1,PMID:23546041,60.0,among the 100 candidates but ranked below 5,16,4
+PMID_23546041_Patient_2,PMID:23546041,60.0,among the 100 candidates but ranked below 5,13,6
+PMID_40557693_Case_Description,PMID:40557693,1.0,"correct, rank 1",14,1
+PMID_20839288_Case_2,PMID:20839288,4.0,correct disease in top 5 (not first),6,4
+PMID_20685856_Family_1_index,PMID:20685856,358.0,"has symptoms, but not among the first 100 candidates",21,3
+PMID_20685856_Family_2_index,PMID:20685856,234.0,"has symptoms, but not among the first 100 candidates",12,6
+PMID_20685856_Family_3_index,PMID:20685856,715.0,"has symptoms, but not among the first 100 candidates",12,8
+PMID_25802881_B68,PMID:25802881,5.0,correct disease in top 5 (not first),3,4
+PMID_25802881_M10,PMID:25802881,23.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_M16,PMID:25802881,3.0,correct disease in top 5 (not first),1,6
+PMID_25802881_M20,PMID:25802881,9.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_M21,PMID:25802881,3.0,correct disease in top 5 (not first),1,6
+PMID_25802881_M22,PMID:25802881,83.0,"has symptoms, but not among the first 100 candidates",2,5
+PMID_25802881_M23,PMID:25802881,83.0,"has symptoms, but not among the first 100 candidates",2,5
+PMID_25802881_M31,PMID:25802881,12.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_M35,PMID:25802881,9.0,among the 100 candidates but ranked below 5,2,5
+PMID_25802881_M39,PMID:25802881,17.0,among the 100 candidates but ranked below 5,4,3
+PMID_25802881_M52,PMID:25802881,83.0,"has symptoms, but not among the first 100 candidates",2,5
+PMID_25802881_M56,PMID:25802881,118.5,"has symptoms, but not among the first 100 candidates",1,6
+PMID_25802881_M61,PMID:25802881,118.5,"has symptoms, but not among the first 100 candidates",1,6
+PMID_25802881_M64,PMID:25802881,12.0,among the 100 candidates but ranked below 5,2,5
+PMID_25802881_M66,PMID:25802881,12.0,among the 100 candidates but ranked below 5,2,5
+PMID_25802881_M73,PMID:25802881,3.0,correct disease in top 5 (not first),1,6
+PMID_25802881_M74,PMID:25802881,11.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_M81,PMID:25802881,83.0,"has symptoms, but not among the first 100 candidates",2,5
+PMID_25802881_P1,PMID:25802881,1.0,"correct, rank 1",8,2
+PMID_25802881_P10,PMID:25802881,5.0,correct disease in top 5 (not first),2,7
+PMID_25802881_P11,PMID:25802881,1.0,"correct, rank 1",6,3
+PMID_25802881_P12,PMID:25802881,1.0,"correct, rank 1",4,5
+PMID_25802881_P13,PMID:25802881,1.0,"correct, rank 1",4,4
+PMID_25802881_P14,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P15,PMID:25802881,6.0,among the 100 candidates but ranked below 5,3,5
+PMID_25802881_P16,PMID:25802881,4.0,correct disease in top 5 (not first),6,3
+PMID_25802881_P17,PMID:25802881,2.0,correct disease in top 5 (not first),2,4
+PMID_25802881_P18,PMID:25802881,1.0,"correct, rank 1",6,4
+PMID_25802881_P19,PMID:25802881,4.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P2,PMID:25802881,4.0,correct disease in top 5 (not first),2,7
+PMID_25802881_P20,PMID:25802881,1.0,"correct, rank 1",2,4
+PMID_25802881_P21,PMID:25802881,2.0,correct disease in top 5 (not first),5,4
+PMID_25802881_P22,PMID:25802881,1.0,"correct, rank 1",3,6
+PMID_25802881_P23,PMID:25802881,1.0,"correct, rank 1",5,4
+PMID_25802881_P24,PMID:25802881,8725.5,"has symptoms, but not among the first 100 candidates",1,3
+PMID_25802881_P26,PMID:25802881,1.0,"correct, rank 1",7,3
+PMID_25802881_P27,PMID:25802881,4.0,correct disease in top 5 (not first),5,5
+PMID_25802881_P28,PMID:25802881,1.0,"correct, rank 1",7,3
+PMID_25802881_P29,PMID:25802881,3.0,correct disease in top 5 (not first),5,3
+PMID_25802881_P3,PMID:25802881,4.0,correct disease in top 5 (not first),2,6
+PMID_25802881_P30,PMID:25802881,4.0,correct disease in top 5 (not first),6,4
+PMID_25802881_P31,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P32,PMID:25802881,4.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P33,PMID:25802881,24.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_P34,PMID:25802881,4.0,correct disease in top 5 (not first),6,3
+PMID_25802881_P35,PMID:25802881,5.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P36,PMID:25802881,5.0,correct disease in top 5 (not first),2,6
+PMID_25802881_P37,PMID:25802881,5.0,correct disease in top 5 (not first),5,4
+PMID_25802881_P38,PMID:25802881,4.0,correct disease in top 5 (not first),5,5
+PMID_25802881_P39,PMID:25802881,1.0,"correct, rank 1",6,4
+PMID_25802881_P4,PMID:25802881,1.0,"correct, rank 1",1,7
+PMID_25802881_P40,PMID:25802881,1.0,"correct, rank 1",3,6
+PMID_25802881_P42,PMID:25802881,1.0,"correct, rank 1",3,6
+PMID_25802881_P43,PMID:25802881,1.0,"correct, rank 1",4,6
+PMID_25802881_P44,PMID:25802881,1.0,"correct, rank 1",5,5
+PMID_25802881_P45,PMID:25802881,1.0,"correct, rank 1",8,2
+PMID_25802881_P46,PMID:25802881,1.0,"correct, rank 1",6,3
+PMID_25802881_P47,PMID:25802881,1.0,"correct, rank 1",6,4
+PMID_25802881_P49,PMID:25802881,4.0,correct disease in top 5 (not first),6,4
+PMID_25802881_P5,PMID:25802881,11.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_P50,PMID:25802881,1.0,"correct, rank 1",5,4
+PMID_25802881_P52,PMID:25802881,1.0,"correct, rank 1",6,4
+PMID_25802881_P53,PMID:25802881,1.0,"correct, rank 1",1,5
+PMID_25802881_P54,PMID:25802881,1.0,"correct, rank 1",7,3
+PMID_25802881_P55,PMID:25802881,1.0,"correct, rank 1",4,6
+PMID_25802881_P56,PMID:25802881,2.0,correct disease in top 5 (not first),3,3
+PMID_25802881_P57,PMID:25802881,4.0,correct disease in top 5 (not first),5,4
+PMID_25802881_P58,PMID:25802881,4.0,correct disease in top 5 (not first),4,6
+PMID_25802881_P59,PMID:25802881,4.0,correct disease in top 5 (not first),5,4
+PMID_25802881_P6,PMID:25802881,1.0,"correct, rank 1",2,7
+PMID_25802881_P60,PMID:25802881,12.0,among the 100 candidates but ranked below 5,2,5
+PMID_25802881_P61,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P62,PMID:25802881,4.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P63,PMID:25802881,12.0,among the 100 candidates but ranked below 5,3,4
+PMID_25802881_P64,PMID:25802881,5.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P65,PMID:25802881,1.0,"correct, rank 1",5,4
+PMID_25802881_P66,PMID:25802881,5.0,correct disease in top 5 (not first),3,5
+PMID_25802881_P67,PMID:25802881,1.0,"correct, rank 1",5,4
+PMID_25802881_P68,PMID:25802881,2.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P69,PMID:25802881,4.0,correct disease in top 5 (not first),4,4
+PMID_25802881_P7,PMID:25802881,1.0,"correct, rank 1",6,4
+PMID_25802881_P70,PMID:25802881,2.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P71,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P72,PMID:25802881,1.0,"correct, rank 1",3,6
+PMID_25802881_P73,PMID:25802881,2.0,correct disease in top 5 (not first),5,5
+PMID_25802881_P74,PMID:25802881,2.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P75,PMID:25802881,2.0,correct disease in top 5 (not first),3,3
+PMID_25802881_P76,PMID:25802881,4.0,correct disease in top 5 (not first),4,4
+PMID_25802881_P77,PMID:25802881,4.0,correct disease in top 5 (not first),4,4
+PMID_25802881_P78,PMID:25802881,3.0,correct disease in top 5 (not first),4,2
+PMID_25802881_P79,PMID:25802881,111.0,"has symptoms, but not among the first 100 candidates",3,6
+PMID_25802881_P8,PMID:25802881,4.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P81,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P82,PMID:25802881,2.0,correct disease in top 5 (not first),5,4
+PMID_25802881_P83,PMID:25802881,1.0,"correct, rank 1",5,5
+PMID_25802881_P84,PMID:25802881,4.0,correct disease in top 5 (not first),4,5
+PMID_25802881_P85,PMID:25802881,5.0,correct disease in top 5 (not first),3,6
+PMID_25802881_P86,PMID:25802881,1.0,"correct, rank 1",3,6
+PMID_25802881_P87,PMID:25802881,5.0,correct disease in top 5 (not first),3,4
+PMID_25802881_P88,PMID:25802881,4.0,correct disease in top 5 (not first),7,3
+PMID_25802881_P9,PMID:25802881,4.0,correct disease in top 5 (not first),4,6
+PMID_25802881_S40,PMID:25802881,2.0,correct disease in top 5 (not first),2,5
+PMID_25802881_S8,PMID:25802881,1.0,"correct, rank 1",3,4
+PMID_26153216_Patient_1,PMID:26153216,16.0,among the 100 candidates but ranked below 5,13,3
+PMID_26153216_Patient_2,PMID:26153216,37.0,among the 100 candidates but ranked below 5,12,2
+PMID_26153216_Patient_3,PMID:26153216,16.0,among the 100 candidates but ranked below 5,25,2
+PMID_31392109_Case_presentation,PMID:31392109,1.0,"correct, rank 1",12,3
+PMID_23063621_individual_IV10,PMID:23063621,1.0,"correct, rank 1",5,2
+PMID_23063621_individual_V2,PMID:23063621,1.0,"correct, rank 1",5,2
+PMID_23063621_individual_V3,PMID:23063621,1.0,"correct, rank 1",3,3
+PMID_26718575_Family_2_patient_III_2,PMID:26718575,1.0,"correct, rank 1",15,2
+PMID_31403083_proband_IV_8,PMID:31403083,2.0,correct disease in top 5 (not first),13,0
+PMID_31403083_proband_s_maternal_uncle_III_15,PMID:31403083,8.0,among the 100 candidates but ranked below 5,11,3
+PMID_31403083_proband_s_mother_III_14,PMID:31403083,1.0,"correct, rank 1",17,3
+PMID_33097959_boy,PMID:33097959,812.0,"has symptoms, but not among the first 100 candidates",6,16
+PMID_33122583_patient,PMID:33122583,48.0,among the 100 candidates but ranked below 5,9,3
+PMID_33855675_girl,PMID:33855675,115.0,"has symptoms, but not among the first 100 candidates",4,15
+PMID_34920454_Family_D_Patient_D1_P6,PMID:34920454,181.0,"has symptoms, but not among the first 100 candidates",5,4
+PMID_34920454_Patient_P1,PMID:34920454,140.0,"has symptoms, but not among the first 100 candidates",7,0
+PMID_29297947_29297947_P1,PMID:29297947,734.0,"has symptoms, but not among the first 100 candidates",18,0
+PMID_29297947_29297947_P2,PMID:29297947,430.0,"has symptoms, but not among the first 100 candidates",15,0
+PMID_39526957_Patient_1,PMID:39526957,12666.5,disease has no symptoms left once the paper is hidden (cannot be found),26,10
+PMID_39526957_Patient_2,PMID:39526957,12693.0,disease has no symptoms left once the paper is hidden (cannot be found),14,20
+PMID_24091540_na,PMID:24091540,1.0,"correct, rank 1",9,6
+PMID_29663667_sibling_II_1,PMID:29663667,320.0,"has symptoms, but not among the first 100 candidates",12,6
+PMID_29663667_sibling_II_2,PMID:29663667,3.0,correct disease in top 5 (not first),8,10
+PMID_35743164_P1,PMID:35743164,3.0,correct disease in top 5 (not first),7,2
+PMID_35743164_P11,PMID:35743164,1.0,"correct, rank 1",6,2
+PMID_35743164_P12,PMID:35743164,1.0,"correct, rank 1",7,2
+PMID_35743164_P15,PMID:35743164,1.0,"correct, rank 1",5,2
+PMID_35743164_P16,PMID:35743164,1.0,"correct, rank 1",5,2
+PMID_35743164_P18,PMID:35743164,1.0,"correct, rank 1",7,2
+PMID_35743164_P19,PMID:35743164,1.0,"correct, rank 1",8,2
+PMID_35743164_P2,PMID:35743164,3.0,correct disease in top 5 (not first),5,2
+PMID_35743164_P7,PMID:35743164,1.0,"correct, rank 1",8,3
+PMID_35743164_Patient_10,PMID:35743164,2.0,correct disease in top 5 (not first),7,3
+PMID_35743164_Patient_6,PMID:35743164,1.0,"correct, rank 1",7,5
+PMID_36233161_MD_041,PMID:36233161,2.0,correct disease in top 5 (not first),6,2
+PMID_36233161_MD_106,PMID:36233161,3.0,correct disease in top 5 (not first),7,1
+PMID_36233161_MD_320,PMID:36233161,4.0,correct disease in top 5 (not first),8,0
+PMID_36302985_Patient_1,PMID:36302985,1.0,"correct, rank 1",25,5
+PMID_36302985_Patient_2,PMID:36302985,44.0,among the 100 candidates but ranked below 5,18,4
+PMID_34655521_Patient_1,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_10,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_11,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_12,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_13,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_14,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_15,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),2,0
+PMID_34655521_Patient_16,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_17,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_2,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_3,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_4,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_5,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_6,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_7,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_8,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_34655521_Patient_9,PMID:34655521,7400.0,disease has no symptoms left once the paper is hidden (cannot be found),3,0
+PMID_18219278_proband,PMID:18219278,1.0,"correct, rank 1",4,3
+PMID_18477167_III_4,PMID:18477167,1.0,"correct, rank 1",3,1
+PMID_19541485_patient,PMID:19541485,1198.0,"has symptoms, but not among the first 100 candidates",8,3
+PMID_37065631_Proposita_I_1,PMID:37065631,1.0,"correct, rank 1",6,4
+PMID_38091523_IV_1,PMID:38091523,11.0,among the 100 candidates but ranked below 5,2,2
+PMID_38091523_IV_2,PMID:38091523,10.5,among the 100 candidates but ranked below 5,3,1
+PMID_36932076_Patient_1,PMID:36932076,211.0,"has symptoms, but not among the first 100 candidates",25,6
+PMID_36932076_Patient_2,PMID:36932076,144.0,"has symptoms, but not among the first 100 candidates",12,19
+PMID_36932076_Patient_3,PMID:36932076,43.0,among the 100 candidates but ranked below 5,17,15
+PMID_38982897_Case_report,PMID:38982897,1.0,"correct, rank 1",3,10
+PMID_28482824_proband,PMID:28482824,2.0,correct disease in top 5 (not first),11,2
+PMID_38622837_Case_presentation,PMID:38622837,17.0,among the 100 candidates but ranked below 5,13,2
+PMID_21300488_girl_II_4,PMID:21300488,5.0,correct disease in top 5 (not first),14,1
+PMID_31000419_III_10,PMID:31000419,1.0,"correct, rank 1",5,0
+PMID_31000419_III_11,PMID:31000419,1.0,"correct, rank 1",6,0
+PMID_22508010_Case_report,PMID:22508010,1.0,"correct, rank 1",16,5
+PMID_28611345_case_report,PMID:28611345,9887.5,"has symptoms, but not among the first 100 candidates",7,4
+PMID_29207168_patient,PMID:29207168,8725.5,"has symptoms, but not among the first 100 candidates",2,0
+PMID_10498624_Case_1_LC,PMID:10498624,1.0,"correct, rank 1",2,9
+PMID_10498624_Case_2_MD,PMID:10498624,1.0,"correct, rank 1",3,9
+PMID_10498624_Case_3_AA,PMID:10498624,1.0,"correct, rank 1",6,7
+PMID_10498624_Case_4_IP,PMID:10498624,1.0,"correct, rank 1",4,6
+PMID_10498624_Case_5_SG,PMID:10498624,1.0,"correct, rank 1",2,7
+PMID_10498624_Case_6_NS,PMID:10498624,1.0,"correct, rank 1",4,4
+PMID_16855267_Patient1,PMID:16855267,9887.0,disease has no symptoms left once the paper is hidden (cannot be found),6,12
+PMID_16855267_Patient2,PMID:16855267,10197.5,disease has no symptoms left once the paper is hidden (cannot be found),10,12
+PMID_16855267_Patient3,PMID:16855267,11660.0,disease has no symptoms left once the paper is hidden (cannot be found),11,7
+PMID_7607663_Patient_0541,PMID:7607663,1.0,"correct, rank 1",4,10
+PMID_7607663_Patient_0542,PMID:7607663,1.0,"correct, rank 1",4,10
+PMID_32747156_patient,PMID:32747156,110.0,"has symptoms, but not among the first 100 candidates",3,9
+PMID_15781812_individual_103,PMID:15781812,1.0,"correct, rank 1",4,6
+PMID_15781812_individual_104,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_120,PMID:15781812,1.0,"correct, rank 1",7,3
+PMID_15781812_individual_123,PMID:15781812,1.0,"correct, rank 1",4,5
+PMID_15781812_individual_127,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_137_3,PMID:15781812,1.0,"correct, rank 1",7,3
+PMID_15781812_individual_137_4,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_138,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_143,PMID:15781812,1.0,"correct, rank 1",5,4
+PMID_15781812_individual_146,PMID:15781812,5865.5,"has symptoms, but not among the first 100 candidates",1,9
+PMID_15781812_individual_147_3,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_147_4,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_148,PMID:15781812,1.0,"correct, rank 1",6,4
+PMID_15781812_individual_167,PMID:15781812,1.0,"correct, rank 1",5,4
+PMID_15781812_individual_174,PMID:15781812,106.5,"has symptoms, but not among the first 100 candidates",3,7
+PMID_15781812_individual_175,PMID:15781812,167.0,"has symptoms, but not among the first 100 candidates",3,7
+PMID_15781812_individual_176,PMID:15781812,1.0,"correct, rank 1",5,5
+PMID_28969374_Family_1_1507278_Pt1,PMID:28969374,139.5,"has symptoms, but not among the first 100 candidates",11,3
+PMID_28969374_Family_2G653001_Pt2,PMID:28969374,2.0,correct disease in top 5 (not first),12,1
+PMID_28969374_Family_2G653002_Pt3,PMID:28969374,2.0,correct disease in top 5 (not first),12,2
+PMID_28969374_Family_3LD_1061_0B_Pt5,PMID:28969374,1.0,"correct, rank 1",8,5
+PMID_28969374_Family_3_LD_1061_0A_Pt4,PMID:28969374,320.5,"has symptoms, but not among the first 100 candidates",11,2
+PMID_25959430_individual_IV_2_family_A,PMID:25959430,7.0,among the 100 candidates but ranked below 5,9,1
+PMID_29385733_Proband_32594,PMID:29385733,48.0,among the 100 candidates but ranked below 5,8,1
+PMID_29385733_Proband_32595,PMID:29385733,48.0,among the 100 candidates but ranked below 5,8,1
+PMID_29385733_Proband_32666,PMID:29385733,1.0,"correct, rank 1",12,2
+PMID_36420349_patient,PMID:36420349,2437.5,"has symptoms, but not among the first 100 candidates",12,0
+PMID_16783569_IV_11,PMID:16783569,11794.5,disease has no symptoms left once the paper is hidden (cannot be found),4,7
+PMID_16783569_IV_3,PMID:16783569,12031.5,disease has no symptoms left once the paper is hidden (cannot be found),5,7
+PMID_16783569_V_1,PMID:16783569,12185.5,disease has no symptoms left once the paper is hidden (cannot be found),10,3
+PMID_27957444_Patient_1_III_VII,PMID:27957444,2.0,correct disease in top 5 (not first),13,4
+PMID_27957444_Patient_2_III_III,PMID:27957444,2.0,correct disease in top 5 (not first),10,4
+PMID_27974811_individual,PMID:27974811,2.0,correct disease in top 5 (not first),15,1
+PMID_34875027_Patient_1,PMID:34875027,1.0,"correct, rank 1",7,34
+PMID_34875027_Patient_2,PMID:34875027,1.0,"correct, rank 1",10,31
+PMID_34875027_Patient_3,PMID:34875027,1.0,"correct, rank 1",10,31
+PMID_24355708_ARCA_05_individual_1,PMID:24355708,12.0,among the 100 candidates but ranked below 5,10,2
+PMID_24355708_ARCA_05_individual_2,PMID:24355708,5.0,correct disease in top 5 (not first),7,5
+PMID_24355708_IHG25190_individual_1,PMID:24355708,2.0,correct disease in top 5 (not first),10,4
+PMID_24355708_IHG25190_individual_2,PMID:24355708,2.0,correct disease in top 5 (not first),9,4
+PMID_24355708_IHG25190_individual_3,PMID:24355708,2.0,correct disease in top 5 (not first),10,4
+PMID_24355708_IHG25190_individual_4,PMID:24355708,2.0,correct disease in top 5 (not first),10,4
+PMID_24355708_IHG25353_individual_1,PMID:24355708,6.0,among the 100 candidates but ranked below 5,6,7
+PMID_24355708_IHG25353_individual_2,PMID:24355708,7.0,among the 100 candidates but ranked below 5,7,6
+PMID_24355708_IHG25357_individual_1,PMID:24355708,2.0,correct disease in top 5 (not first),4,9
+PMID_25694107_case_report,PMID:25694107,1.0,"correct, rank 1",17,0
+PMID_26942287_EE1,PMID:26942287,2.0,correct disease in top 5 (not first),8,2
+PMID_26942287_EE2,PMID:26942287,2.0,correct disease in top 5 (not first),7,2
+PMID_26942287_EE3,PMID:26942287,1.0,"correct, rank 1",8,2
+PMID_26942287_EE4,PMID:26942287,1.0,"correct, rank 1",6,3
+PMID_26942287_EE5,PMID:26942287,142.0,"has symptoms, but not among the first 100 candidates",4,1
+PMID_26942287_EE6,PMID:26942287,12.0,among the 100 candidates but ranked below 5,5,1
+PMID_26942287_EE7,PMID:26942287,1.0,"correct, rank 1",8,2
+PMID_26942287_EE8,PMID:26942287,1.0,"correct, rank 1",9,1
+PMID_26942287_EE9,PMID:26942287,200.0,"has symptoms, but not among the first 100 candidates",2,0
+PMID_26942287_FR1,PMID:26942287,1.0,"correct, rank 1",12,0
+PMID_26942287_FR2,PMID:26942287,125.5,"has symptoms, but not among the first 100 candidates",4,3
+PMID_26942287_FR3,PMID:26942287,11.0,among the 100 candidates but ranked below 5,8,0
+PMID_26942287_FR4,PMID:26942287,3.0,correct disease in top 5 (not first),9,0
+PMID_26942287_FR5,PMID:26942287,124.0,"has symptoms, but not among the first 100 candidates",4,2
+PMID_26942287_FR6,PMID:26942287,2.0,correct disease in top 5 (not first),5,2
+PMID_26942287_UMCN1,PMID:26942287,1.0,"correct, rank 1",9,0
+PMID_26942287_UMCN10,PMID:26942287,1.0,"correct, rank 1",7,2
+PMID_26942287_UMCN2,PMID:26942287,1.0,"correct, rank 1",11,0
+PMID_26942287_UMCN3,PMID:26942287,1.0,"correct, rank 1",9,0
+PMID_26942287_UMCN4,PMID:26942287,4.0,correct disease in top 5 (not first),7,1
+PMID_26942287_UMCN5,PMID:26942287,1.0,"correct, rank 1",8,0
+PMID_26942287_UMCN6,PMID:26942287,2.0,correct disease in top 5 (not first),8,3
+PMID_26942287_UMCN7,PMID:26942287,4.0,correct disease in top 5 (not first),7,1
+PMID_26942287_UMCN8,PMID:26942287,5.0,correct disease in top 5 (not first),8,1
+PMID_26942287_UMCN9,PMID:26942287,1.0,"correct, rank 1",9,2
+PMID_30879264_case_report,PMID:30879264,1.0,"correct, rank 1",32,2
+PMID_36440963_III_2,PMID:36440963,11421.0,disease has no symptoms left once the paper is hidden (cannot be found),3,1
+PMID_36440963_III_3,PMID:36440963,11353.0,disease has no symptoms left once the paper is hidden (cannot be found),2,2
+PMID_36440963_III_4,PMID:36440963,11353.0,disease has no symptoms left once the paper is hidden (cannot be found),2,3
+PMID_36440963_IV_1,PMID:36440963,11421.0,disease has no symptoms left once the paper is hidden (cannot be found),3,2
+PMID_36440963_IV_2,PMID:36440963,11421.0,disease has no symptoms left once the paper is hidden (cannot be found),3,1
+PMID_36440963_IV_3,PMID:36440963,11741.0,disease has no symptoms left once the paper is hidden (cannot be found),4,1
+PMID_36440963_IV_4,PMID:36440963,11421.0,disease has no symptoms left once the paper is hidden (cannot be found),3,1
+PMID_12229880_Case_1,PMID:12229880,2.0,correct disease in top 5 (not first),16,1
+PMID_12229880_Case_2,PMID:12229880,1.0,"correct, rank 1",8,4
+PMID_20577567_Family_1_III_1,PMID:20577567,1.0,"correct, rank 1",2,6
+PMID_20577567_Family_2_III_4,PMID:20577567,1.0,"correct, rank 1",2,6
+PMID_21677813_11_month_old_African_male_infant,PMID:21677813,20.0,among the 100 candidates but ranked below 5,5,0
+PMID_26377839_51_year_old_Hungarian_male_patient,PMID:26377839,1.0,"correct, rank 1",7,1
+PMID_27134041_PD_102_1,PMID:27134041,1.0,"correct, rank 1",17,7
+PMID_27134041_PD_102_2,PMID:27134041,1.0,"correct, rank 1",13,7
+PMID_27753167_proband_II_2,PMID:27753167,1.0,"correct, rank 1",12,2
+PMID_27753167_proband_II_I,PMID:27753167,1.0,"correct, rank 1",19,3
+PMID_29474920_Subject_11,PMID:29474920,1.0,"correct, rank 1",19,9
+PMID_35386260_proband,PMID:35386260,1.0,"correct, rank 1",12,9
+PMID_37384395_F1,PMID:37384395,948.0,"has symptoms, but not among the first 100 candidates",10,18
+PMID_37384395_F2_1,PMID:37384395,8.0,among the 100 candidates but ranked below 5,9,18
+PMID_37384395_F2_2,PMID:37384395,340.0,"has symptoms, but not among the first 100 candidates",12,15
+PMID_37384395_F3,PMID:37384395,130.0,"has symptoms, but not among the first 100 candidates",12,15
+PMID_37619988_affected_fetus,PMID:37619988,2.0,correct disease in top 5 (not first),8,0
+PMID_37843278_proband_II_1,PMID:37843278,11429.0,disease has no symptoms left once the paper is hidden (cannot be found),8,1
+PMID_37843278_younger_brother_II_2,PMID:37843278,11270.0,disease has no symptoms left once the paper is hidden (cannot be found),7,2
+PMID_25233840_Proband,PMID:25233840,2342.0,"has symptoms, but not among the first 100 candidates",15,1
+PMID_37628710_proposita_II_2,PMID:37628710,10519.0,disease has no symptoms left once the paper is hidden (cannot be found),8,0
+PMID_39106866_Individual_1,PMID:39106866,12677.0,disease has no symptoms left once the paper is hidden (cannot be found),29,7
+PMID_39106866_Individual_2,PMID:39106866,12189.0,disease has no symptoms left once the paper is hidden (cannot be found),26,10
+PMID_39106866_Individual_3,PMID:39106866,11853.5,disease has no symptoms left once the paper is hidden (cannot be found),12,9
+PMID_39106866_Individual_4,PMID:39106866,12185.0,disease has no symptoms left once the paper is hidden (cannot be found),11,8
+PMID_39106866_Individual_5,PMID:39106866,12039.0,disease has no symptoms left once the paper is hidden (cannot be found),22,8
+PMID_39106866_Individual_6,PMID:39106866,12001.5,disease has no symptoms left once the paper is hidden (cannot be found),15,10
+PMID_39106866_Individual_7,PMID:39106866,12049.5,disease has no symptoms left once the paper is hidden (cannot be found),15,11
+PMID_39106866_Individual_8,PMID:39106866,12454.5,disease has no symptoms left once the paper is hidden (cannot be found),22,6
+PMID_39106866_Individual_9,PMID:39106866,12421.0,disease has no symptoms left once the paper is hidden (cannot be found),16,7
+PMID_24966961_proband,PMID:24966961,1.0,"correct, rank 1",13,0
+PMID_27259050_III_3,PMID:27259050,1.0,"correct, rank 1",12,0
+PMID_27259050_III_5,PMID:27259050,328.5,"has symptoms, but not among the first 100 candidates",7,1
+PMID_27259050_III_6,PMID:27259050,1.0,"correct, rank 1",8,2
+PMID_27259050_III_8,PMID:27259050,4.0,correct disease in top 5 (not first),8,1
+PMID_32325141_index_patient,PMID:32325141,12496.0,disease has no symptoms left once the paper is hidden (cannot be found),23,1
+PMID_37943617_Patient_1_IV_1,PMID:37943617,12677.5,disease has no symptoms left once the paper is hidden (cannot be found),16,17
+PMID_37943617_Patient_2_IV_2,PMID:37943617,11487.5,disease has no symptoms left once the paper is hidden (cannot be found),3,10
+PMID_37943617_Patient_3_IV_3,PMID:37943617,12826.5,disease has no symptoms left once the paper is hidden (cannot be found),19,13
+PMID_37943617_Patient_4_IV_5,PMID:37943617,12543.5,disease has no symptoms left once the paper is hidden (cannot be found),17,4
+PMID_37943617_Patient_5_IV_6,PMID:37943617,12835.0,disease has no symptoms left once the paper is hidden (cannot be found),21,10
+PMID_31251474_proband,PMID:31251474,4.0,correct disease in top 5 (not first),19,0
+PMID_24852293_Proband_1,PMID:24852293,178.0,"has symptoms, but not among the first 100 candidates",14,15
+PMID_24852293_Proband_2,PMID:24852293,158.0,"has symptoms, but not among the first 100 candidates",8,19
+PMID_27317772_Case_ID_T56,PMID:27317772,2.0,correct disease in top 5 (not first),12,15
+PMID_36777730_Proband,PMID:36777730,480.0,"has symptoms, but not among the first 100 candidates",4,9
+PMID_37833060_Family_A_II_2,PMID:37833060,3496.0,"has symptoms, but not among the first 100 candidates",6,19
+PMID_37833060_Family_A_II_3,PMID:37833060,138.0,"has symptoms, but not among the first 100 candidates",9,16
+PMID_37833060_Family_A_II_8,PMID:37833060,931.0,"has symptoms, but not among the first 100 candidates",5,16
+PMID_37833060_Family_B_B_II_4,PMID:37833060,4241.0,"has symptoms, but not among the first 100 candidates",3,18
+PMID_37833060_Family_B_II_1,PMID:37833060,3532.5,"has symptoms, but not among the first 100 candidates",5,19
+PMID_37833060_Family_B_II_2,PMID:37833060,6432.5,"has symptoms, but not among the first 100 candidates",9,18
+PMID_37833060_Family_C_II_4,PMID:37833060,1824.0,"has symptoms, but not among the first 100 candidates",9,15
+PMID_37833060_Family_D_II_2,PMID:37833060,1574.0,"has symptoms, but not among the first 100 candidates",8,16
+PMID_37833060_Family_E_II_1,PMID:37833060,843.0,"has symptoms, but not among the first 100 candidates",3,19
+PMID_37833060_Family_F_II_1,PMID:37833060,3937.0,"has symptoms, but not among the first 100 candidates",17,14
+PMID_37833060_Family_F_II_3,PMID:37833060,1209.0,"has symptoms, but not among the first 100 candidates",7,17
+PMID_37833060_Family_G_ll_2,PMID:37833060,1639.0,"has symptoms, but not among the first 100 candidates",12,13
+PMID_37833060_Family_H_proband,PMID:37833060,2946.0,"has symptoms, but not among the first 100 candidates",9,16
+PMID_23665959_Patient_1_02020,PMID:23665959,1.0,"correct, rank 1",7,11
+PMID_23665959_Patient_1_02621,PMID:23665959,1.0,"correct, rank 1",10,7
+PMID_26247899_P1_1,PMID:26247899,2.0,correct disease in top 5 (not first),8,18
+PMID_26247899_P2_1,PMID:26247899,4.0,correct disease in top 5 (not first),11,13
+PMID_26247899_P3_1,PMID:26247899,1.0,"correct, rank 1",6,22
+PMID_26247899_P3_2,PMID:26247899,2.0,correct disease in top 5 (not first),7,19
+PMID_29967133_Family_1_III_1,PMID:29967133,1.0,"correct, rank 1",3,9
+PMID_29967133_Family_1_II_1,PMID:29967133,1.0,"correct, rank 1",3,9
+PMID_29967133_Family_2_III_1,PMID:29967133,1.0,"correct, rank 1",6,15
+PMID_29967133_Family_2_II_2,PMID:29967133,2.0,correct disease in top 5 (not first),11,10
+PMID_29967133_Family_3_III_2,PMID:29967133,1.0,"correct, rank 1",8,17
+PMID_29967133_Family_3_II_2,PMID:29967133,2.0,correct disease in top 5 (not first),7,16
+PMID_29967133_Family_3_II_3,PMID:29967133,1.0,"correct, rank 1",5,20
+PMID_29967133_Family_3_IV_2,PMID:29967133,643.5,"has symptoms, but not among the first 100 candidates",1,22
+PMID_29967133_Family_4_III_2,PMID:29967133,1.0,"correct, rank 1",8,11
+PMID_29967133_Family_5_II_5,PMID:29967133,2.0,correct disease in top 5 (not first),5,16
+PMID_32154675_Family_1_Patient_1,PMID:32154675,2.0,correct disease in top 5 (not first),7,14
+PMID_32154675_Family_2_Patient_3,PMID:32154675,129.5,"has symptoms, but not among the first 100 candidates",4,17
+PMID_32154675_Family_2_Patient_5,PMID:32154675,208.0,"has symptoms, but not among the first 100 candidates",2,19
+PMID_32154675_Family_3_Patient_6,PMID:32154675,3.0,correct disease in top 5 (not first),6,10
+PMID_32154675_Family_3_Patient_7,PMID:32154675,3.0,correct disease in top 5 (not first),8,12
+PMID_32154675_Family_3_Patient_8,PMID:32154675,4.0,correct disease in top 5 (not first),5,14
+PMID_32154675_Family_4_Patient_10,PMID:32154675,3.0,correct disease in top 5 (not first),7,12
+PMID_32154675_Family_4_Patient_11,PMID:32154675,940.0,"has symptoms, but not among the first 100 candidates",4,17
+PMID_32154675_Family_4_Patient_9,PMID:32154675,4.0,correct disease in top 5 (not first),4,11
+PMID_32154675_Family_5_Patient_12,PMID:32154675,1.0,"correct, rank 1",8,6
+PMID_32154675_Family_5_Patient_13,PMID:32154675,1.0,"correct, rank 1",2,17
+PMID_32154675_Family_6_Patient_14,PMID:32154675,3.0,correct disease in top 5 (not first),3,19
+PMID_32154675_Family_7_Patient_15,PMID:32154675,1.0,"correct, rank 1",8,13
+PMID_32154675_Family_7_Patient_16,PMID:32154675,1.0,"correct, rank 1",10,11
+PMID_32154675_Family_7_Patient_17,PMID:32154675,1.0,"correct, rank 1",11,10
+PMID_32154675_Family_7_Patient_18,PMID:32154675,5.0,correct disease in top 5 (not first),8,14
+PMID_32154675_Family_7_Patient_19,PMID:32154675,195.0,"has symptoms, but not among the first 100 candidates",6,16
+PMID_32154675_Family_7_Patient_20,PMID:32154675,168.5,"has symptoms, but not among the first 100 candidates",6,10
+PMID_32154675_Family_7_Patient_21,PMID:32154675,8345.0,"has symptoms, but not among the first 100 candidates",1,12
+PMID_32154675_Family_8_Patient_22,PMID:32154675,2.0,correct disease in top 5 (not first),9,12
+PMID_36965478_Individual_1,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),10,2
+PMID_36965478_Individual_10,PMID:36965478,11602.0,disease has no symptoms left once the paper is hidden (cannot be found),6,4
+PMID_36965478_Individual_2,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),9,3
+PMID_36965478_Individual_3,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),10,0
+PMID_36965478_Individual_4,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),10,2
+PMID_36965478_Individual_5,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),7,3
+PMID_36965478_Individual_6,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),12,1
+PMID_36965478_Individual_7,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),11,1
+PMID_36965478_Individual_8,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),10,2
+PMID_36965478_Individual_9,PMID:36965478,11804.0,disease has no symptoms left once the paper is hidden (cannot be found),6,5
+PMID_38423010_individual_A1,PMID:38423010,11540.0,disease has no symptoms left once the paper is hidden (cannot be found),10,6
+PMID_38423010_individual_A2,PMID:38423010,11733.0,disease has no symptoms left once the paper is hidden (cannot be found),7,7
+PMID_38423010_individual_B1,PMID:38423010,11540.0,disease has no symptoms left once the paper is hidden (cannot be found),8,6
+PMID_38423010_individual_C1,PMID:38423010,10661.0,disease has no symptoms left once the paper is hidden (cannot be found),1,7
+PMID_38423010_individual_C2,PMID:38423010,12005.0,disease has no symptoms left once the paper is hidden (cannot be found),7,8
+PMID_38423010_individual_D1,PMID:38423010,11142.0,disease has no symptoms left once the paper is hidden (cannot be found),7,11
+PMID_38423010_individual_E1,PMID:38423010,11954.0,disease has no symptoms left once the paper is hidden (cannot be found),9,9
+PMID_38423010_individual_E2,PMID:38423010,11369.0,disease has no symptoms left once the paper is hidden (cannot be found),7,11
+PMID_38423010_individual_F1,PMID:38423010,10661.0,disease has no symptoms left once the paper is hidden (cannot be found),5,12
+PMID_38157076_patient,PMID:38157076,1134.0,"has symptoms, but not among the first 100 candidates",8,0
+PMID_30236613_patient,PMID:30236613,657.0,"has symptoms, but not among the first 100 candidates",7,0
+PMID_40636265_Case_Presentation,PMID:40636265,4.0,correct disease in top 5 (not first),33,1
+PMID_38655005_Neonate,PMID:38655005,1.0,"correct, rank 1",5,0
+PMID_29382611_proband_II_5,PMID:29382611,1.0,"correct, rank 1",17,2
+PMID_22377713_proband,PMID:22377713,1.0,"correct, rank 1",14,0
+PMID_36165187_patient,PMID:36165187,1.0,"correct, rank 1",9,0
+PMID_38419182_Case_1,PMID:38419182,1.0,"correct, rank 1",9,4
+PMID_38419182_Case_2,PMID:38419182,1.0,"correct, rank 1",8,1
+PMID_39036217_Case_1,PMID:39036217,1.0,"correct, rank 1",14,0
+PMID_29050398_P1,PMID:29050398,1.0,"correct, rank 1",2,19
+PMID_29050398_P15,PMID:29050398,1.0,"correct, rank 1",6,14
+PMID_29050398_P2,PMID:29050398,1.0,"correct, rank 1",4,16
+PMID_29050398_P3,PMID:29050398,1024.0,"has symptoms, but not among the first 100 candidates",2,15
+PMID_29050398_P4,PMID:29050398,1.0,"correct, rank 1",9,11
+PMID_29050398_Patient_10,PMID:29050398,38.0,among the 100 candidates but ranked below 5,10,3
+PMID_29050398_Patient_11,PMID:29050398,19.0,among the 100 candidates but ranked below 5,11,4
+PMID_29050398_Patient_12,PMID:29050398,121.0,"has symptoms, but not among the first 100 candidates",10,3
+PMID_29050398_Patient_13,PMID:29050398,161.0,"has symptoms, but not among the first 100 candidates",10,4
+PMID_29050398_Patient_14,PMID:29050398,28.0,among the 100 candidates but ranked below 5,11,3
+PMID_29050398_Patient_16,PMID:29050398,666.0,"has symptoms, but not among the first 100 candidates",8,4
+PMID_29050398_Patient_17,PMID:29050398,28.0,among the 100 candidates but ranked below 5,9,3
+PMID_29050398_Patient_19,PMID:29050398,511.5,"has symptoms, but not among the first 100 candidates",5,17
+PMID_29050398_Patient_20,PMID:29050398,450.0,"has symptoms, but not among the first 100 candidates",5,5
+PMID_29050398_Patient_5,PMID:29050398,252.0,"has symptoms, but not among the first 100 candidates",7,3
+PMID_29050398_Patient_6,PMID:29050398,125.0,"has symptoms, but not among the first 100 candidates",7,4
+PMID_29050398_Patient_7,PMID:29050398,29.0,among the 100 candidates but ranked below 5,10,3
+PMID_29050398_Patient_8,PMID:29050398,12.0,among the 100 candidates but ranked below 5,10,4
+PMID_29050398_Patient_9,PMID:29050398,39.0,among the 100 candidates but ranked below 5,11,3
+PMID_39073169_Patient_F1_III_3,PMID:39073169,10661.5,disease has no symptoms left once the paper is hidden (cannot be found),8,7
+PMID_39073169_Patient_F1_III_4,PMID:39073169,10661.5,disease has no symptoms left once the paper is hidden (cannot be found),9,9
+PMID_39073169_Patient_F1_III_5,PMID:39073169,10661.5,disease has no symptoms left once the paper is hidden (cannot be found),6,7
+PMID_39073169_Patient_F1_III_7,PMID:39073169,10661.5,disease has no symptoms left once the paper is hidden (cannot be found),7,13
+PMID_39073169_Patient_F1_II_1,PMID:39073169,11714.0,disease has no symptoms left once the paper is hidden (cannot be found),5,4
+PMID_39073169_Patient_F2,PMID:39073169,11369.5,disease has no symptoms left once the paper is hidden (cannot be found),5,9
+PMID_39073169_Patient_F3_III_1,PMID:39073169,11655.5,disease has no symptoms left once the paper is hidden (cannot be found),5,9
+PMID_39073169_Patient_F4,PMID:39073169,11487.5,disease has no symptoms left once the paper is hidden (cannot be found),6,16
+PMID_39073169_Patient_F5,PMID:39073169,11714.0,disease has no symptoms left once the paper is hidden (cannot be found),2,3
+PMID_15200509_Case_report,PMID:15200509,1.0,"correct, rank 1",3,0
+PMID_38592547_affected_individual_II_1,PMID:38592547,12747.0,disease has no symptoms left once the paper is hidden (cannot be found),28,1
+PMID_35321494_Subject_1,PMID:35321494,12364.0,disease has no symptoms left once the paper is hidden (cannot be found),16,4
+PMID_35321494_Subject_2,PMID:35321494,12102.0,disease has no symptoms left once the paper is hidden (cannot be found),9,4
+PMID_35321494_Subject_3,PMID:35321494,12257.5,disease has no symptoms left once the paper is hidden (cannot be found),9,4
+PMID_16917909_370_1,PMID:16917909,1.0,"correct, rank 1",4,10
+PMID_16917909_370_2,PMID:16917909,1.0,"correct, rank 1",4,10
+PMID_16917909_603_1,PMID:16917909,1.0,"correct, rank 1",3,8
+PMID_16917909_619_1,PMID:16917909,1.0,"correct, rank 1",4,9
+PMID_16917909_619_2,PMID:16917909,1.0,"correct, rank 1",6,10
+PMID_16917909_620_1,PMID:16917909,1.0,"correct, rank 1",5,8
+PMID_16917909_620_2,PMID:16917909,1.0,"correct, rank 1",3,11
+PMID_16917909_649_1,PMID:16917909,1.0,"correct, rank 1",5,8
+PMID_16917909_666_1,PMID:16917909,1.0,"correct, rank 1",1,10
+PMID_16917909_666_2,PMID:16917909,1.0,"correct, rank 1",2,9
+PMID_16917909_667_1,PMID:16917909,1.0,"correct, rank 1",2,9
+PMID_16917909_667_2,PMID:16917909,1.0,"correct, rank 1",2,8
+PMID_16917909_667_3,PMID:16917909,1.0,"correct, rank 1",1,8
+PMID_16917909_668_1,PMID:16917909,1.0,"correct, rank 1",1,7
+PMID_16917909_668_2,PMID:16917909,1.0,"correct, rank 1",2,10
+PMID_16917909_706_1,PMID:16917909,1.0,"correct, rank 1",4,8
+PMID_18706711_Patient_II_12,PMID:18706711,1.0,"correct, rank 1",12,9
+PMID_18706711_Patient_II_4_proband,PMID:18706711,1.0,"correct, rank 1",12,9
+PMID_18706711_Patient_II_7,PMID:18706711,1.0,"correct, rank 1",12,9
+PMID_18706711_Patient_I_1,PMID:18706711,3.0,correct disease in top 5 (not first),2,12
+PMID_27026770_II_1,PMID:27026770,1.0,"correct, rank 1",3,7
+PMID_27026770_a_6_year_old_girl,PMID:27026770,1.0,"correct, rank 1",3,10
+PMID_27026770_fetus,PMID:27026770,1.0,"correct, rank 1",6,5
+PMID_27552067_girl,PMID:27552067,1.0,"correct, rank 1",7,4
+PMID_33595912_Patient_1,PMID:33595912,1.0,"correct, rank 1",7,3
+PMID_33595912_Patient_2,PMID:33595912,1.0,"correct, rank 1",6,1
+PMID_24108658_Family_1_Patient_1,PMID:24108658,1.0,"correct, rank 1",7,8
+PMID_24108658_Family_1_Patient_2,PMID:24108658,1.0,"correct, rank 1",9,6
+PMID_24108658_Family_2_Patient_3,PMID:24108658,1.0,"correct, rank 1",10,5
+PMID_39480921_Patient_1,PMID:39480921,10661.0,disease has no symptoms left once the paper is hidden (cannot be found),4,3
+PMID_39480921_Patient_2,PMID:39480921,11142.0,disease has no symptoms left once the paper is hidden (cannot be found),6,0
+PMID_39480921_Patient_3,PMID:39480921,11642.5,disease has no symptoms left once the paper is hidden (cannot be found),6,2
+PMID_39480921_Patient_4,PMID:39480921,11713.5,disease has no symptoms left once the paper is hidden (cannot be found),2,0
+PMID_39480921_Patient_5,PMID:39480921,11443.5,disease has no symptoms left once the paper is hidden (cannot be found),7,3
+PMID_39480921_Patient_6,PMID:39480921,11969.5,disease has no symptoms left once the paper is hidden (cannot be found),14,2
+PMID_39480921_Patient_7,PMID:39480921,9395.0,disease has no symptoms left once the paper is hidden (cannot be found),1,7
+PMID_39480921_Patient_8,PMID:39480921,11713.5,disease has no symptoms left once the paper is hidden (cannot be found),6,1
+PMID_18423521_Patient_1a,PMID:18423521,1.0,"correct, rank 1",5,12
+PMID_18423521_Patient_1b,PMID:18423521,2.0,correct disease in top 5 (not first),8,9
+PMID_18423521_Patient_2,PMID:18423521,4.0,correct disease in top 5 (not first),13,4
+PMID_18423521_Patient_3,PMID:18423521,4.0,correct disease in top 5 (not first),9,8
+PMID_18423521_Patient_4,PMID:18423521,3.0,correct disease in top 5 (not first),12,5
+PMID_18423521_Patient_5,PMID:18423521,4.0,correct disease in top 5 (not first),13,4
+PMID_25163805_proposita,PMID:25163805,6.0,among the 100 candidates but ranked below 5,23,2
+PMID_24220024_7_year_old_Japanese_boy,PMID:24220024,2.0,correct disease in top 5 (not first),10,1
+PMID_24220024_na,PMID:24220024,2.0,correct disease in top 5 (not first),12,13
+PMID_39198650_P1,PMID:39198650,9836.5,disease has no symptoms left once the paper is hidden (cannot be found),3,1
+PMID_39198650_P2,PMID:39198650,9811.5,disease has no symptoms left once the paper is hidden (cannot be found),2,2
+PMID_23378224_Patient_1_family_A,PMID:23378224,115.0,"has symptoms, but not among the first 100 candidates",12,15
+PMID_23378224_Patient_2_family_A,PMID:23378224,22.0,among the 100 candidates but ranked below 5,9,16
+PMID_23378224_Patient_3_family_B,PMID:23378224,406.0,"has symptoms, but not among the first 100 candidates",7,18
+PMID_23378224_Patient_4_family_C,PMID:23378224,231.0,"has symptoms, but not among the first 100 candidates",10,15
+PMID_23378224_Patient_5_family_C,PMID:23378224,120.0,"has symptoms, but not among the first 100 candidates",9,17
+PMID_23378224_Patient_6_family_C,PMID:23378224,622.5,"has symptoms, but not among the first 100 candidates",3,14
+PMID_23378224_Patient_7_family_D,PMID:23378224,37.0,among the 100 candidates but ranked below 5,7,19
+PMID_23378224_Patient_8_family_E,PMID:23378224,337.0,"has symptoms, but not among the first 100 candidates",9,16
+PMID_30372688_patient,PMID:30372688,22.0,among the 100 candidates but ranked below 5,7,2
+PMID_20151160_Patient_1,PMID:20151160,1.0,"correct, rank 1",5,6
+PMID_20151160_Patient_2,PMID:20151160,1.0,"correct, rank 1",4,6
+PMID_20151160_Patient_3_father,PMID:20151160,1.0,"correct, rank 1",5,3
+PMID_28509303_father,PMID:28509303,1.0,"correct, rank 1",4,1
+PMID_28509303_index,PMID:28509303,1.0,"correct, rank 1",8,2
+PMID_28509303_sister,PMID:28509303,1.0,"correct, rank 1",3,2
+PMID_32274456_Family_FGCM_individual_111,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGCM_individual_112,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGCM_individual_113,PMID:32274456,1.0,"correct, rank 1",2,0
+PMID_32274456_Family_FGCM_individual_1141,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,0
+PMID_32274456_Family_FGCM_individual_115,PMID:32274456,1.0,"correct, rank 1",3,0
+PMID_32274456_Family_FGCM_individual_1151,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,1
+PMID_32274456_Family_FGCM_individual_117,PMID:32274456,1.0,"correct, rank 1",2,0
+PMID_32274456_Family_FGCM_individual_118,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGCO_individual_1111,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,1
+PMID_32274456_Family_FGDC_individual_111,PMID:32274456,1.0,"correct, rank 1",2,0
+PMID_32274456_Family_FGDC_individual_112,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGGR_individual_111,PMID:32274456,1.0,"correct, rank 1",3,0
+PMID_32274456_Family_FGGR_individual_114,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGGR_individual_151,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGGR_individual_152,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGGR_individual_311,PMID:32274456,121.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGIT_individual_11,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGIT_individual_12,PMID:32274456,1.0,"correct, rank 1",2,2
+PMID_32274456_Family_FGIT_individual_21,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_32274456_Family_FGIT_individual_22,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGJD_individual_1,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,0
+PMID_32274456_Family_FGJD_individual_11,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGJF_individual_11,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGJF_individual_13,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGJF_individual_3,PMID:32274456,91.0,"has symptoms, but not among the first 100 candidates",1,2
+PMID_32274456_Family_FGJF_individual_32,PMID:32274456,1.0,"correct, rank 1",2,1
+PMID_27648472_Clinical_data,PMID:27648472,1.0,"correct, rank 1",26,1
+PMID_26942284_II_1_from_Family_B,PMID:26942284,11487.5,disease has no symptoms left once the paper is hidden (cannot be found),13,11
+PMID_26942284_II_1_from_Family_C,PMID:26942284,11487.5,disease has no symptoms left once the paper is hidden (cannot be found),9,12
+PMID_26942284_V_2_from_Family_A,PMID:26942284,12019.0,disease has no symptoms left once the paper is hidden (cannot be found),19,2
+PMID_39314582_Case_presentation,PMID:39314582,13.0,among the 100 candidates but ranked below 5,12,0
+PMID_39917307_Proband,PMID:39917307,1.0,"correct, rank 1",7,2
+PMID_25411445_Abdel_Salam_et_al_II_4,PMID:25411445,1.0,"correct, rank 1",12,10
+PMID_25411445_Patient_1,PMID:25411445,1.0,"correct, rank 1",9,16
+PMID_25411445_Patient_2,PMID:25411445,1.0,"correct, rank 1",15,10
+PMID_25411445_Patient_3,PMID:25411445,1.0,"correct, rank 1",6,19
+PMID_25411445_Patient_4,PMID:25411445,1.0,"correct, rank 1",6,19
+PMID_25411445_Patient_5,PMID:25411445,1.0,"correct, rank 1",14,11
+PMID_39507621_patient,PMID:39507621,20.0,among the 100 candidates but ranked below 5,16,0
+PMID_36001342_Patient_III_3,PMID:36001342,1382.5,"has symptoms, but not among the first 100 candidates",4,4
+PMID_36001342_Patient_III_4,PMID:36001342,481.0,"has symptoms, but not among the first 100 candidates",7,2
+PMID_36001342_Patient_III_5,PMID:36001342,1189.5,"has symptoms, but not among the first 100 candidates",4,4
+PMID_36001342_Patient_II_2,PMID:36001342,450.5,"has symptoms, but not among the first 100 candidates",5,3
+PMID_36001342_Patient_II_4,PMID:36001342,1936.5,"has symptoms, but not among the first 100 candidates",1,5
+PMID_36001342_Patient_II_5,PMID:36001342,1936.5,"has symptoms, but not among the first 100 candidates",1,5
+PMID_36001342_Patient_I_2,PMID:36001342,1936.5,"has symptoms, but not among the first 100 candidates",1,5
+PMID_38325380_Patient_1,PMID:38325380,12761.0,disease has no symptoms left once the paper is hidden (cannot be found),28,158
+PMID_38325380_Patient_10,PMID:38325380,12615.5,disease has no symptoms left once the paper is hidden (cannot be found),21,169
+PMID_38325380_Patient_11,PMID:38325380,12706.5,disease has no symptoms left once the paper is hidden (cannot be found),21,150
+PMID_38325380_Patient_12,PMID:38325380,12263.5,disease has no symptoms left once the paper is hidden (cannot be found),21,155
+PMID_38325380_Patient_13,PMID:38325380,12544.0,disease has no symptoms left once the paper is hidden (cannot be found),30,150
+PMID_38325380_Patient_14,PMID:38325380,12390.5,disease has no symptoms left once the paper is hidden (cannot be found),21,166
+PMID_38325380_Patient_15,PMID:38325380,12700.0,disease has no symptoms left once the paper is hidden (cannot be found),24,148
+PMID_38325380_Patient_16,PMID:38325380,12306.0,disease has no symptoms left once the paper is hidden (cannot be found),13,174
+PMID_38325380_Patient_2,PMID:38325380,12577.0,disease has no symptoms left once the paper is hidden (cannot be found),41,150
+PMID_38325380_Patient_3,PMID:38325380,12289.5,disease has no symptoms left once the paper is hidden (cannot be found),25,146
+PMID_38325380_Patient_4,PMID:38325380,12272.5,disease has no symptoms left once the paper is hidden (cannot be found),19,144
+PMID_38325380_Patient_5,PMID:38325380,12703.0,disease has no symptoms left once the paper is hidden (cannot be found),28,141
+PMID_38325380_Patient_6A,PMID:38325380,12631.0,disease has no symptoms left once the paper is hidden (cannot be found),39,143
+PMID_38325380_Patient_6B,PMID:38325380,12736.0,disease has no symptoms left once the paper is hidden (cannot be found),35,156
+PMID_38325380_Patient_6C,PMID:38325380,12322.0,disease has no symptoms left once the paper is hidden (cannot be found),26,146
+PMID_38325380_Patient_7,PMID:38325380,12358.0,disease has no symptoms left once the paper is hidden (cannot be found),22,169
+PMID_38325380_Patient_8,PMID:38325380,12732.0,disease has no symptoms left once the paper is hidden (cannot be found),37,155
+PMID_38325380_Patient_9,PMID:38325380,12684.5,disease has no symptoms left once the paper is hidden (cannot be found),29,159
+PMID_17295247_Individual_III_2,PMID:17295247,1.0,"correct, rank 1",4,2
+PMID_17295247_Individual_III_3,PMID:17295247,1.0,"correct, rank 1",4,2

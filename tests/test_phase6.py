@@ -74,3 +74,39 @@ def test_bootstrap_mean_skips_nan_and_pairs_papers():
     assert mean == pytest.approx(3.0) and lo <= mean <= hi
     d, dlo, dhi = paired_mean_diff([2.0, 4.0], [1.0, 1.0], ["a", "b"], n_boot=200)
     assert d == pytest.approx(2.0) and dlo <= d <= dhi
+
+
+# ---- Phase 7: model-quirk fixes -------------------------------------------
+def test_shrink_fraction():
+    from rarexai.features import shrink_fraction
+    assert shrink_fraction(1.0, "1/1") == pytest.approx(0.75)
+    assert shrink_fraction(1.0, "6/6") == pytest.approx(6.5 / 7)
+    assert shrink_fraction(0.5, "30/60") == pytest.approx(0.5)
+    assert shrink_fraction(0.25, "25%") == 0.25 and shrink_fraction(0.5, None) == 0.5
+
+
+def test_fix_zero_and_shrink_change_profiles_only_when_asked(tmp_path):
+    from rarexai.features import PairFeaturizer
+    import pandas as pd
+    _, ex = build(tmp_path)
+    kb = ex.kb
+    base = PairFeaturizer(kb)
+    ann = kb.annotations.copy()
+    ann.loc[ann.index[0], ["frequency", "frequency_raw"]] = [0.0, "0/5"]
+    kb.annotations = ann
+    term, disease = ann.iloc[0]["hpo_id"], ann.iloc[0]["disease_id"]
+    assert term in PairFeaturizer(kb).profile(disease)                  # default: treated as present
+    assert term not in PairFeaturizer(kb, fix_zero=True).profile(disease)
+
+
+def test_demo_helpers_and_missing_order(tmp_path):
+    from rarexai.demo_core import parse_term_ids, search_terms
+    onto, ex = build(tmp_path)
+    assert search_terms(onto.names, "seiz")[0][0] == "HP:0000003"
+    assert search_terms(onto.names, "  ") == []
+    ok, bad = parse_term_ids("hp:0000003, HP:0000004;HP:9999999,HP:0000003", onto.names)
+    assert ok == ["HP:0000003", "HP:0000004"] and bad == ["HP:9999999"]
+    # missing symptoms are listed most frequent first (Phase 6: score-change order was no better than random)
+    for d in ex.explain(["HP:0000006"], [], n=2).diseases:
+        freqs = [m.frequency for m in d.missing]
+        assert freqs == sorted(freqs, reverse=True)
