@@ -33,6 +33,9 @@ so we adopt it and cite it; it is not claimed as our contribution.
 | 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ✅ Done |
 | 6 | Explanation evaluation | 10 to 12 | ✅ Done |
 | 7 | Experiments and demo app | 13 to 14 | ✅ Done |
+| 7b | Accuracy improvement (second use of the test split) | extra | ✅ Done |
+| 7c | Outside check on RareBench | extra | ✅ Done |
+| 7d | Why RAMEDIS is weak, generalization trade-off | extra | ✅ Done |
 | 8 | Paper and thesis | 15 to 16+ | ⏳ Next |
 
 ---
@@ -200,7 +203,7 @@ Full document: [docs/phase7-experiments-and-demo.md](docs/phase7-experiments-and
 - **Final test run (once, 2,073 patients, 373 papers):** LightGBM top-1 **35.9%**, top-5 **46.7%**, vs baseline
   19.0% / 36.2% (top-1 gain +16.9 points, interval +9.1 to +27.2). Intervals are wide.
 - Missing-symptom list now ordered by frequency (Phase 6: score order no better than random).
-- **RareBench outside check not done:** huggingface.co is blocked in this environment. Instructions in the document.
+- RareBench outside check: not possible at the time (huggingface.co blocked); done later in Phase 7c.
 
 ```bash
 python scripts/run_phase7.py --stage val      # fixes, ablations, error analysis (validation only)
@@ -303,7 +306,12 @@ python scripts/run_phase7b.py --stage val
 python scripts/run_phase7b.py --stage val2
 python scripts/run_phase7b.py --stage test
 
-# 10. Run the tests (should print "33 passed")
+# 10. Phase 7c and 7d: outside check on RareBench and the RAMEDIS investigation
+python scripts/download_rarebench.py
+python scripts/run_rarebench.py
+python scripts/run_generalization.py
+
+# 11. Run the tests (should print "33 passed")
 pytest -q
 ```
 

@@ -72,7 +72,7 @@ Why is the correct disease not first? (1,037 patients)
 
 The missing-expected-symptom list is now ordered by how common the symptom is in the disease (then rarity), not by score change. Phase 6 showed the score-based order was no better than random (precision@5 0.18 vs 0.18) and plain frequency was equal, so the simpler honest order is used. The score change is still stored in the JSON for anyone who wants it. Phase 5 worked examples are unchanged, because the model is unchanged.
 
-## 6. Outside check on RareBench: not done
+## 6. Outside check on RareBench: not done here (done later, see Phase 7c)
 
 RareBench's patient data is on huggingface.co. This cloud environment blocks that host; a request to allow it was added to the environment, but the download was then refused by the session's safety check, so I did not work around it. No numbers are reported. **To do it:** allow huggingface.co in the project's network settings and tell me, or download the five sets (RAMEDIS, MME, HMS, LIRICAL, PUMCH_ADM) yourself. Caution for later: some of these cases come from published papers that may also be in our data, so overlap must be checked first.
 
