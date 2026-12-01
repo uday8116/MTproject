@@ -56,8 +56,11 @@ class PairFeaturizer:
         # disease -> list of (term, frequency or None, reference)
         self.rows: dict[str, list[tuple[str, float | None, str]]] = {}
         freq_col = "frequency" if "frequency" in kb.annotations else None
+        self.raw_rows: dict[str, list[str | None]] = {}
         for d, g in kb.annotations.groupby("disease_id"):
             freqs = g[freq_col].tolist() if freq_col else [None] * len(g)
+            raw = g["frequency_raw"].tolist() if "frequency_raw" in g else [None] * len(g)
+            self.raw_rows[d] = [None if isinstance(x, float) and math.isnan(x) else x for x in raw]
             self.rows[d] = [(t, None if f is None or (isinstance(f, float) and math.isnan(f)) else float(f), r)
                             for t, f, r in zip(g["hpo_id"], freqs, g["reference"])]
 
@@ -73,6 +76,18 @@ class PairFeaturizer:
                 out[term] = freq
         return out
 
+    def frequency_texts(self, disease: str, hide_reference: str | None = None) -> dict[str, str | None]:
+        """Original frequency text (e.g. "3/7", "25%", "HP:0040281") of the row profile() uses."""
+        out: dict[str, str | None] = {}
+        best: dict[str, float | None] = {}
+        for (term, freq, ref), raw in zip(self.rows.get(disease, []), self.raw_rows.get(disease, [])):
+            if hide_reference is not None and ref == hide_reference:
+                continue
+            old = best.get(term)
+            if term not in best or (freq is not None and (old is None or freq > old)):
+                best[term], out[term] = freq, raw
+        return out
+
     def _closure(self, terms) -> set[str]:
         s: set[str] = set()
         for t in terms:
@@ -82,6 +97,16 @@ class PairFeaturizer:
     def _best_match(self, term: str, other_closure: set[str]) -> float:
         return max((self.ic.get(a, 0.0) for a in self.onto.ancestors(term) if a in other_closure),
                    default=0.0)
+
+    def covered(self, term: str, observed: list[str], p_closure: set[str]) -> bool:
+        """Does the patient already have this disease symptom?
+
+        Yes when the patient has the term itself, a more specific term below it
+        (the term is then in the patient's ancestor set), or its direct parent.
+        """
+        if term in p_closure:
+            return True
+        return any(p in observed for p in self.onto.parents.get(term, []))
 
     # ------------------------------------------------------------------
     def features(self, observed: list[str], excluded: list[str], disease: str,
@@ -115,9 +140,7 @@ class PairFeaturizer:
 
         # coverage of frequent disease symptoms
         def covered(term: str) -> bool:
-            if term in p_closure:  # patient has this term or something more specific
-                return True
-            return any(p in observed for p in self.onto.parents.get(term, []))  # patient has its direct parent
+            return self.covered(term, observed, p_closure)
 
         frequent = [t for t, f in prof.items() if f is not None and f >= FREQUENT]
         coverage = (np.mean([covered(t) for t in frequent]) if frequent else np.nan)
@@ -145,6 +168,7 @@ def candidates(kb: KnowledgeBase, observed: list[str], k: int,
                hide_reference: str | None = None) -> tuple[np.ndarray, np.ndarray]:
     """Top-k disease indices by the Phase 3 forward score, and all scores."""
     scores = kb.score_all(observed, hide_reference)
-    top = np.argpartition(-scores, k)[:k]
+    k = min(k, len(scores))
+    top = np.arange(len(scores)) if k == len(scores) else np.argpartition(-scores, k)[:k]
     top = top[np.argsort(-scores[top], kind="stable")]
     return top, scores

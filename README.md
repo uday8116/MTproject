@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 4 done, Phase 5 next)._
+_Last updated: 1 December 2026 (Phases 1 to 5 done, Phase 6 next)._
 
 ## Chosen novelty: Idea A
 
@@ -30,8 +30,8 @@ so we adopt it and cite it; it is not claimed as our contribution.
 | 2 | Wider novelty check, system design, feasibility check, code plan | 2 | ✅ Done |
 | 3 | Data setup: load, clean, leakage-free split, similarity baseline | 3 | ✅ Done |
 | 4 | Baseline models (two-way matching + LightGBM re-ranker) | 4 to 6 | ✅ Done |
-| 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ⏳ Next |
-| 6 | Explanation evaluation | 10 to 12 | Planned |
+| 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ✅ Done |
+| 6 | Explanation evaluation | 10 to 12 | ⏳ Next |
 | 7 | Experiments and demo app | 13 to 14 | Planned |
 | 8 | Paper and thesis | 15 to 16+ | Planned |
 
@@ -136,11 +136,36 @@ papers (1,037 patients, 165 papers). The test split is untouched.
   re-ranking can reach. The validation intervals are wide (165 papers).
 - The model that gets explained in Phase 5 is `models/lgbm_ranker.txt` (real train patients).
 
-## Phase 5: Explainable classifier (weeks 7 to 9, planned)
+## Phase 5: Explainable classifier (done)
 
-- Explain the Phase 4 LightGBM re-ranker.
-- M7a: symptom-level Shapley values for every top-5 disease (exact up to 10 symptoms, sampled above).
-- M7b: missing expected symptoms (frequency at least 50%), marked "checked and absent" when the doctor recorded it.
+Full document: [docs/phase5-explainable-classifier.md](docs/phase5-explainable-classifier.md) ·
+worked examples: [docs/phase5-worked-examples.md](docs/phase5-worked-examples.md)
+
+Built M7 (`src/rarexai/explain.py`). For any patient it returns the Phase 4 model's **top 5 diseases**,
+and for each disease:
+
+- **Supporting / opposing symptoms**: Shapley values with the patient's own recorded symptoms as the
+  players (exact up to 8 symptoms, 100 random orders above that). They add up exactly to
+  (score with all symptoms) - (score with none).
+- **Why each symptom matches**: found with the HPO tree (same term, the disease lists a broader or more
+  specific term, or only a shared parent), with the frequency evidence ("reported in 4 of 6 patients").
+- **Unexplained symptoms**: patient symptoms the disease has nothing close to.
+- **Missing expected symptoms**: symptoms reported in at least half of the disease's patients that the
+  patient lacks, ranked by score change, marked "checked and absent" when the doctor recorded it.
+
+```bash
+python scripts/explain_patient.py --case PMID_23086397_Patient_4
+python scripts/explain_patient.py --terms HP:0001250,HP:0001263,HP:0000252 --excluded HP:0001252
+python scripts/run_phase5.py          # worked examples + sanity checks, about 10 minutes
+```
+
+Checks on 100 validation patients: values add up exactly (largest error 0.0000); exact patients take
+about 0.2 s, sampled ones about 3 s (up to a minute with 30 symptoms); sampled values are close to
+exact ones (median Spearman 0.95) but the strongest symptom differs for 17% of patients.
+
+What the examples showed: the explanations are faithful to the model, and they expose model quirks
+(adding a typical symptom can lower the score; 1.15% of annotations have frequency 0 but are treated
+as present). **This phase does not measure explanation quality; Phase 6 does.**
 
 ## Phase 6: Explanation evaluation (weeks 10 to 12, planned)
 
@@ -182,7 +207,11 @@ python scripts/show_one_case.py PMID_23086397_Patient_4
 #    (several minutes on 4 CPU cores the first time; later runs reuse data/cache/)
 python scripts/run_phase4.py
 
-# 6. Run the tests (should print "13 passed")
+# 6. Phase 5: explain a patient, and run the worked examples and checks
+python scripts/explain_patient.py --case PMID_23086397_Patient_4
+python scripts/run_phase5.py
+
+# 7. Run the tests (should print "21 passed")
 pytest -q
 ```
 
@@ -192,7 +221,7 @@ the versions used are written to `results/data_summary.csv`.
 ## Repository layout
 
 ```
-docs/                  Phase 1 to 4 documents (Markdown)
+docs/                  Phase 1 to 5 documents (Markdown)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
@@ -201,12 +230,15 @@ src/rarexai/
   features.py          M5  14 readable (patient, disease) features
   rerank.py            M6  two-way symptom matching and LightGBM LambdaRank re-ranker
   metrics.py           top-k, MRR, bootstrap intervals over papers
+  explain.py           M7  Shapley values, HPO-tree matching, missing symptoms, plain-English text
 scripts/
   download_data.py     download HPO files and Phenopacket-store
   prepare_data.py      run M1, M2, M4 and write results/ (Phase 3)
   run_phase4.py        features, training, validation evaluation (Phase 4)
+  explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
+  run_phase5.py        worked examples and sanity checks (Phase 5)
   show_one_case.py     print one patient's symptoms and top-5 diseases
-tests/                 13 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py)
+tests/                 21 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py)
 models/lgbm_ranker.txt trained LightGBM re-ranker (Phase 4)
 results/               Phase 3 and 4 outputs (cleaning log, data summary, split, baseline and model results)
 prototypes/            Phase 2 feasibility script
@@ -225,6 +257,8 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_vs_baseline.csv` | paired gain of each model over the Phase 3 baseline |
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
+| `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `phase5_sanity.csv`, `phase5_sanity_summary.csv` | adding-up, exact-vs-sampled and timing checks on 100 validation patients |
 
 ## Data sources and licences
 

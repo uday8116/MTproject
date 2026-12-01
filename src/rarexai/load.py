@@ -192,6 +192,7 @@ def load_annotations(hpoa_path: str | Path, onto: Ontology,
         "hpo_id": df["hpo_id"],
         "negated": df["qualifier"].fillna("").eq("NOT"),
         "frequency": df["frequency"].map(parse_frequency),
+        "frequency_raw": df["frequency"],   # original text, e.g. "3/7": shows how many patients it rests on
         "reference": df["reference"].fillna(""),
     }).reset_index(drop=True)
     log.add("annotations: clean rows kept", len(out))

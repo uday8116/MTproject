@@ -1,0 +1,13 @@
+check,value
+patients checked,100.0
+patients explained with exact Shapley (8 or fewer symptoms),64.0
+patients explained with sampled Shapley (9 or more symptoms),36.0
+largest adding-up error over all patients and diseases,0.0
+"median seconds per patient, exact",0.2098
+"median seconds per patient, sampled",3.0016
+max seconds per patient,63.2089
+exact vs sampled: patients compared,52.0
+exact vs sampled: median largest difference of one symptom's value,0.2048
+exact vs sampled: median Spearman correlation,0.9476
+exact vs sampled: share of patients with the same top symptom,0.8269
+sampled: median of the largest standard error,0.1097
