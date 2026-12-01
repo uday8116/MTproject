@@ -1,0 +1,4 @@
+setting,n_cases,top1,top5,top10,MRR
+"normal (leaky), all cases",10345,0.4874,0.6677,0.7211,0.5848
+"leave-one-paper-out, all cases",10345,0.1667,0.3184,0.3731,0.2467
+"leave-one-paper-out, test split only",2073,0.1896,0.3618,0.4149,0.2807

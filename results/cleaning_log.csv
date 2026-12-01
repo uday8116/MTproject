@@ -1,0 +1,13 @@
+step,count
+annotations: clean rows kept,268903
+annotations: diseases kept,12866
+"annotations: dropped, obsolete HPO term with no replacement",0
+"annotations: dropped, term not under Phenotypic abnormality",2
+annotations: rows in file,286651
+annotations: rows with aspect P (phenotypic abnormality),268905
+cases: distinct diseases kept,778
+cases: distinct publications kept,1729
+"cases: dropped, disease has no HPO annotations",29
+"cases: dropped, no observed phenotype terms",3
+cases: kept,10345
+cases: phenopacket files found,10377

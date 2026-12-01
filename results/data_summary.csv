@@ -1,0 +1,18 @@
+item,value
+HPO version (hp.obo),hp/releases/2026-09-01
+Annotation version (phenotype.hpoa),2026-09-02
+Phenopacket-store release folder,0.1.27
+Phenotype terms in HPO,19145
+Diseases in knowledge base,12866
+Clean patient cases,10345
+Diseases among cases,778
+Publications among cases,1729
+Median observed terms per case,7.0
+Median excluded terms per case,7.0
+Cases with at least one excluded term,9000
+Cases in train split,7235
+Cases in val split,1037
+Cases in test split,2073
+Publications in train split,1191
+Publications in val split,165
+Publications in test split,373

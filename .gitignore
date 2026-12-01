@@ -1,0 +1,27 @@
+# Downloaded datasets (re-create with: python scripts/download_data.py)
+data/*
+!data/.gitkeep
+*.zip
+*.obo
+*.hpoa
+phenopackets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+*.key
+credentials*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
