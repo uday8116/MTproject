@@ -1,0 +1,31 @@
+data,n,comparison,metric,diff,ci
+all four sets,1122,final_model minus phase4_model,top1,-0.0062,-0.021 to +0.007
+all four sets,1122,final_model minus phase4_model,top5,-0.025,-0.037 to -0.014
+all four sets,1122,final_model minus phase3_baseline,top1,0.041,+0.020 to +0.061
+all four sets,1122,final_model minus phase3_baseline,top5,-0.0223,-0.050 to +0.003
+all four sets,1122,phase4_model minus phase3_baseline,top1,0.0472,+0.027 to +0.069
+all four sets,1122,phase4_model minus phase3_baseline,top5,0.0027,-0.023 to +0.027
+HMS,88,final_model minus phase4_model,top1,-0.0568,-0.103 to -0.011
+HMS,88,final_model minus phase4_model,top5,-0.0568,-0.125 to +0.000
+HMS,88,final_model minus phase3_baseline,top1,-0.0227,-0.080 to +0.045
+HMS,88,final_model minus phase3_baseline,top5,-0.0341,-0.114 to +0.045
+HMS,88,phase4_model minus phase3_baseline,top1,0.0341,-0.011 to +0.091
+HMS,88,phase4_model minus phase3_baseline,top5,0.0227,-0.034 to +0.080
+LIRICAL,370,final_model minus phase4_model,top1,0.0189,-0.011 to +0.049
+LIRICAL,370,final_model minus phase4_model,top5,-0.0027,-0.016 to +0.011
+LIRICAL,370,final_model minus phase3_baseline,top1,0.1027,+0.059 to +0.146
+LIRICAL,370,final_model minus phase3_baseline,top5,0.0216,-0.005 to +0.049
+LIRICAL,370,phase4_model minus phase3_baseline,top1,0.0838,+0.043 to +0.127
+LIRICAL,370,phase4_model minus phase3_baseline,top5,0.0243,-0.003 to +0.051
+MME,40,final_model minus phase4_model,top1,0.05,+0.000 to +0.125
+MME,40,final_model minus phase4_model,top5,0.025,+0.000 to +0.075
+MME,40,final_model minus phase3_baseline,top1,0.25,+0.125 to +0.400
+MME,40,final_model minus phase3_baseline,top5,0.125,+0.025 to +0.250
+MME,40,phase4_model minus phase3_baseline,top1,0.2,+0.075 to +0.325
+MME,40,phase4_model minus phase3_baseline,top5,0.1,+0.025 to +0.200
+RAMEDIS,624,final_model minus phase4_model,top1,-0.0176,-0.034 to -0.002
+RAMEDIS,624,final_model minus phase4_model,top5,-0.0369,-0.055 to -0.019
+RAMEDIS,624,final_model minus phase3_baseline,top1,0.0,-0.024 to +0.026
+RAMEDIS,624,final_model minus phase3_baseline,top5,-0.0561,-0.098 to -0.018
+RAMEDIS,624,phase4_model minus phase3_baseline,top1,0.0176,-0.008 to +0.045
+RAMEDIS,624,phase4_model minus phase3_baseline,top5,-0.0192,-0.059 to +0.018

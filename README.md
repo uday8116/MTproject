@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 7 and 7b done, Phase 8 next)._
+_Last updated: 1 December 2026 (Phases 1 to 7, 7b and 7c done, Phase 8 next)._
 
 ## Chosen novelty: Idea A
 
@@ -227,6 +227,21 @@ python scripts/run_phase7b.py --stage test     # second test use (refuses to run
 python scripts/run_phase6.py --final           # explanation checks on the new model
 ```
 
+## Phase 7c: Outside check on RareBench (done)
+
+Full document: [docs/phase7c-rarebench.md](docs/phase7c-rarebench.md)
+
+- 1,122 patients from four public RareBench sets (HMS, LIRICAL, MME, RAMEDIS), nothing tuned. No paper ids, so
+  source papers cannot be hidden: numbers are **not comparable** with the strict test and may be optimistic.
+- Learned models beat the baseline for top-1 (+4 to +5 points pooled), not clearly for top-5.
+- **The Phase 7b model is not better than the Phase 4 model here** (top-1 the same, top-5 -2.5 points); the
+  Phase 7b gain did not carry over, mainly because of the 624 RAMEDIS patients. Report both models.
+
+```bash
+python scripts/download_rarebench.py
+python scripts/run_rarebench.py
+```
+
 ## Phase 8: Paper and thesis (weeks 15 to 16+, planned)
 
 - Thesis chapters and a paper draft from the results tables.
@@ -302,6 +317,7 @@ scripts/
   explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
   run_phase5.py        worked examples and sanity checks (Phase 5)
   run_phase6.py        explanation-quality evaluation on validation patients (Phase 6)
+  run_rarebench.py     outside check on RareBench (Phase 7c); download_rarebench.py fetches the data
   run_phase7b.py       accuracy improvement: new features, ablation steps, second test use (Phase 7b)
   run_phase7.py        model fixes, ablations, error analysis, final test run (Phase 7)
 app/demo.py            Streamlit demo
@@ -326,6 +342,7 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 | `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `rarebench_*.csv` | Outside check on RareBench (Phase 7c) |
 | `phase7b_*.csv` | Phase 7b results: steps A to H on validation, tuning, error summary, the second test use (`phase7b_test_metrics.csv`) |
 | `phase6_*_final.csv` | Phase 6 checks repeated with the Phase 7b model |
 | `phase7_*.csv` | Phase 7 results: model versions, ablations, error analysis, the final test run (`phase7_test_metrics.csv`) |
