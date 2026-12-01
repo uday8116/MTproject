@@ -1,0 +1,150 @@
+"""M5: readable features for one (patient, candidate disease) pair.
+
+The Phase 3 baseline only asked one question: "are the patient's symptoms
+found in the disease?" (forward match). It cannot tell apart diseases that
+contain all of the patient's symptoms, so 39% of patients had tied scores.
+
+The features below add the missing questions:
+
+* reverse match: are the disease's own symptoms found in the patient?
+* frequent-symptom coverage: does the patient have the symptoms most
+  people with this disease have?
+* excluded conflicts: did the doctor say a symptom is ABSENT that this
+  disease usually has?
+
+Every feature has a plain meaning, which matters later for explanations.
+All features respect leave-one-paper-out: annotation rows citing the hidden
+paper are ignored, exactly as in ``KnowledgeBase.score_all``.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from .retrieve import KnowledgeBase
+
+UNKNOWN_FREQUENCY = 0.5   # used when phenotype.hpoa gives no frequency
+FREQUENT = 0.5            # "frequent" = seen in at least half of patients
+VERY_FREQUENT = 0.8
+
+FEATURE_NAMES = [
+    "fwd_ic",               # mean best-match IC, patient -> disease (Phase 3 score)
+    "rev_ic",               # frequency-weighted mean best-match IC, disease -> patient
+    "sym_ic",               # average of the two directions
+    "retrieval_rank_log",   # log(1 + rank in the Phase 3 retrieval)
+    "frac_exact",           # share of patient terms annotated exactly for the disease
+    "frac_well_matched",    # share of patient terms matched at >= 80% of their own IC
+    "max_match_ic",         # best single symptom match
+    "min_match_ic",         # worst single symptom match
+    "coverage_frequent",    # share of the disease's frequent (>= 50%) symptoms the patient has
+    "n_missing_very_frequent",  # disease symptoms seen in >= 80% of patients but not in this one
+    "excluded_conflict_n",       # patient's excluded symptoms the disease has
+    "excluded_conflict_weight",  # same, weighted by how frequent they are in the disease
+    "n_patient_terms",
+    "n_excluded_terms",
+]
+
+
+class PairFeaturizer:
+    """Computes FEATURE_NAMES for (patient, disease) pairs."""
+
+    def __init__(self, kb: KnowledgeBase):
+        self.kb = kb
+        self.onto = kb.onto
+        self.ic = {t: float(kb.ic[i]) for t, i in kb.term_index.items()}
+        # disease -> list of (term, frequency or None, reference)
+        self.rows: dict[str, list[tuple[str, float | None, str]]] = {}
+        freq_col = "frequency" if "frequency" in kb.annotations else None
+        for d, g in kb.annotations.groupby("disease_id"):
+            freqs = g[freq_col].tolist() if freq_col else [None] * len(g)
+            self.rows[d] = [(t, None if f is None or (isinstance(f, float) and math.isnan(f)) else float(f), r)
+                            for t, f, r in zip(g["hpo_id"], freqs, g["reference"])]
+
+    # ------------------------------------------------------------------
+    def profile(self, disease: str, hide_reference: str | None = None) -> dict[str, float | None]:
+        """Disease symptoms -> frequency (highest if listed twice), minus hidden rows."""
+        out: dict[str, float | None] = {}
+        for term, freq, ref in self.rows.get(disease, []):
+            if hide_reference is not None and ref == hide_reference:
+                continue
+            old = out.get(term)
+            if term not in out or (freq is not None and (old is None or freq > old)):
+                out[term] = freq
+        return out
+
+    def _closure(self, terms) -> set[str]:
+        s: set[str] = set()
+        for t in terms:
+            s |= self.onto.ancestors(t)
+        return s
+
+    def _best_match(self, term: str, other_closure: set[str]) -> float:
+        return max((self.ic.get(a, 0.0) for a in self.onto.ancestors(term) if a in other_closure),
+                   default=0.0)
+
+    # ------------------------------------------------------------------
+    def features(self, observed: list[str], excluded: list[str], disease: str,
+                 hide_reference: str | None = None, retrieval_rank: float = 1.0,
+                 patient_closure: set[str] | None = None) -> np.ndarray:
+        prof = self.profile(disease, hide_reference)
+        n_obs = len(observed)
+        if not prof or not n_obs:
+            v = np.zeros(len(FEATURE_NAMES), dtype=np.float32)
+            v[FEATURE_NAMES.index("retrieval_rank_log")] = math.log1p(retrieval_rank)
+            v[FEATURE_NAMES.index("n_patient_terms")] = n_obs
+            v[FEATURE_NAMES.index("n_excluded_terms")] = len(excluded)
+            v[FEATURE_NAMES.index("coverage_frequent")] = np.nan
+            return v
+
+        d_closure = self._closure(prof)
+        p_closure = patient_closure if patient_closure is not None else self._closure(observed)
+
+        # forward: each patient symptom vs the disease
+        fwd = [self._best_match(t, d_closure) for t in observed]
+        own = [self.ic.get(t, 0.0) for t in observed]
+        frac_well = np.mean([f >= 0.8 * o if o > 0 else True for f, o in zip(fwd, own)])
+
+        # reverse: each disease symptom vs the patient, weighted by frequency
+        num = den = 0.0
+        for term, freq in prof.items():
+            w = UNKNOWN_FREQUENCY if freq is None else max(freq, 0.01)
+            num += w * self._best_match(term, p_closure)
+            den += w
+        rev = num / den
+
+        # coverage of frequent disease symptoms
+        def covered(term: str) -> bool:
+            if term in p_closure:  # patient has this term or something more specific
+                return True
+            return any(p in observed for p in self.onto.parents.get(term, []))  # patient has its direct parent
+
+        frequent = [t for t, f in prof.items() if f is not None and f >= FREQUENT]
+        coverage = (np.mean([covered(t) for t in frequent]) if frequent else np.nan)
+        missing_vf = sum(1 for t, f in prof.items()
+                         if f is not None and f >= VERY_FREQUENT and not covered(t))
+
+        # conflicts: excluded symptom that the disease has (exactly or more specifically)
+        conflict_n, conflict_w = 0, 0.0
+        for e in excluded:
+            hits = [f for t, f in prof.items() if e in self.onto.ancestors(t)]
+            if hits:
+                conflict_n += 1
+                conflict_w += max(UNKNOWN_FREQUENCY if f is None else f for f in hits)
+
+        fwd_ic = float(np.mean(fwd))
+        return np.array([
+            fwd_ic, rev, (fwd_ic + rev) / 2, math.log1p(retrieval_rank),
+            sum(t in prof for t in observed) / n_obs, frac_well,
+            max(fwd), min(fwd), coverage, missing_vf,
+            conflict_n, conflict_w, n_obs, len(excluded),
+        ], dtype=np.float32)
+
+
+def candidates(kb: KnowledgeBase, observed: list[str], k: int,
+               hide_reference: str | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Top-k disease indices by the Phase 3 forward score, and all scores."""
+    scores = kb.score_all(observed, hide_reference)
+    top = np.argpartition(-scores, k)[:k]
+    top = top[np.argsort(-scores[top], kind="stable")]
+    return top, scores

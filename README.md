@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 3 done, Phase 4 next)._
+_Last updated: 1 December 2026 (Phases 1 to 4 done, Phase 5 next)._
 
 ## Chosen novelty: Idea A
 
@@ -29,8 +29,8 @@ so we adopt it and cite it; it is not claimed as our contribution.
 | 1 | Problem understanding, literature survey, gaps, novelty ideas, datasets | 1 | ✅ Done |
 | 2 | Wider novelty check, system design, feasibility check, code plan | 2 | ✅ Done |
 | 3 | Data setup: load, clean, leakage-free split, similarity baseline | 3 | ✅ Done |
-| 4 | Baseline models (learned re-ranker) | 4 to 6 | ⏳ Next |
-| 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | Planned |
+| 4 | Baseline models (two-way matching + LightGBM re-ranker) | 4 to 6 | ✅ Done |
+| 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ⏳ Next |
 | 6 | Explanation evaluation | 10 to 12 | Planned |
 | 7 | Experiments and demo app | 13 to 14 | Planned |
 | 8 | Paper and thesis | 15 to 16+ | Planned |
@@ -111,15 +111,34 @@ The fair baseline (16.7% top-1, 31.8% top-5) is the number Phase 4 must beat.
 Note: the Phase 2 feasibility numbers (75.8% / 33.0%) were too optimistic because of tie handling;
 39% of patients have tied scores.
 
-## Phase 4: Baseline models (weeks 4 to 6, next)
+## Phase 4: Baseline models (done)
 
-- M3: simulate training patients from **train-split annotations only**.
-- M5: pair features, including the reverse direction (are the disease's main symptoms in the patient?)
-  and excluded symptoms (to break ties).
-- M6: train a LightGBM ranker; compare with the Phase 3 baseline under LOPO on the validation split.
+Full document: [docs/phase4-baseline-models.md](docs/phase4-baseline-models.md)
+
+Built M3 (patient simulator), M5 (14 readable pair features) and M6 (two rankers) that re-order the top 100
+candidates from the Phase 3 retrieval. All numbers below are leave-one-paper-out on the **validation**
+papers (1,037 patients, 165 papers). The test split is untouched.
+
+| Model | Top-1 | Top-5 | Top-10 | MRR |
+| --- | --- | --- | --- | --- |
+| Phase 3 baseline (forward match) | 12.6% | 32.0% | 41.6% | 0.227 |
+| Symptom matching, two-way (no learning) | 18.0% | 38.2% | 46.7% | 0.274 |
+| Symptom matching, tuned on train (a = 0.9, b = 0) | 17.7% | 36.1% | 45.1% | 0.261 |
+| **LightGBM, real train patients** | **29.3%** | **49.8%** | 54.7% | 0.381 |
+| LightGBM, simulated patients only | 12.9% | 25.7% | 33.0% | 0.198 |
+| LightGBM, real + simulated | 29.7% | 47.8% | 54.2% | 0.379 |
+
+- LightGBM beats the baseline clearly: +16.7 points top-1 (95% interval +9.6 to +22.1), +17.7 top-5
+  (+10.5 to +21.7), resampling whole papers. Three training seeds give top-1 of 29.3%, 30.7%, 30.6%.
+- The no-learning formula helps less, and the two-way version is not clearly better than the baseline.
+- Simulated patients alone did not help (a guess why is in the document; it is untested).
+- The correct disease is inside the top 100 candidates for 65.2% of validation patients, which caps what
+  re-ranking can reach. The validation intervals are wide (165 papers).
+- The model that gets explained in Phase 5 is `models/lgbm_ranker.txt` (real train patients).
 
 ## Phase 5: Explainable classifier (weeks 7 to 9, planned)
 
+- Explain the Phase 4 LightGBM re-ranker.
 - M7a: symptom-level Shapley values for every top-5 disease (exact up to 10 symptoms, sampled above).
 - M7b: missing expected symptoms (frequency at least 50%), marked "checked and absent" when the doctor recorded it.
 
@@ -159,7 +178,11 @@ python scripts/prepare_data.py
 # 4. Look at one patient (optional)
 python scripts/show_one_case.py PMID_23086397_Patient_4
 
-# 5. Run the tests (should print "6 passed")
+# 5. Phase 4: build features, train the rankers, evaluate on validation papers
+#    (several minutes on 4 CPU cores the first time; later runs reuse data/cache/)
+python scripts/run_phase4.py
+
+# 6. Run the tests (should print "13 passed")
 pytest -q
 ```
 
@@ -169,17 +192,23 @@ the versions used are written to `results/data_summary.csv`.
 ## Repository layout
 
 ```
-docs/                  Phase 1, 2 and 3 documents (Markdown)
+docs/                  Phase 1 to 4 documents (Markdown)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
   retrieve.py          M4  information-content similarity; leave-one-paper-out scoring
+  simulate.py          M3  simulated training patients from disease annotations
+  features.py          M5  14 readable (patient, disease) features
+  rerank.py            M6  two-way symptom matching and LightGBM LambdaRank re-ranker
+  metrics.py           top-k, MRR, bootstrap intervals over papers
 scripts/
   download_data.py     download HPO files and Phenopacket-store
-  prepare_data.py      run M1, M2, M4 and write results/
+  prepare_data.py      run M1, M2, M4 and write results/ (Phase 3)
+  run_phase4.py        features, training, validation evaluation (Phase 4)
   show_one_case.py     print one patient's symptoms and top-5 diseases
-tests/test_core.py     6 unit tests on a tiny hand-made ontology
-results/               Phase 3 outputs (cleaning log, data summary, split, baseline ranks and metrics)
+tests/                 13 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py)
+models/lgbm_ranker.txt trained LightGBM re-ranker (Phase 4)
+results/               Phase 3 and 4 outputs (cleaning log, data summary, split, baseline and model results)
 prototypes/            Phase 2 feasibility script
 data/                  downloaded data goes here (ignored by Git)
 ```
@@ -192,6 +221,10 @@ data/                  downloaded data goes here (ignored by Git)
 | `publication_split.csv` | which paper is in train / val / test |
 | `baseline_ranks.csv` | rank of the correct disease for every patient |
 | `baseline_metrics.csv` | top-1/5/10 accuracy and MRR, normal vs leave-one-paper-out |
+| `phase4_val_metrics.csv` | Phase 4 models on validation papers, with 95% intervals |
+| `phase4_val_vs_baseline.csv` | paired gain of each model over the Phase 3 baseline |
+| `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
+| `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 
 ## Data sources and licences
 

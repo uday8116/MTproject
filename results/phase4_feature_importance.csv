@@ -1,0 +1,15 @@
+feature,gain,share
+retrieval_rank_log,86419.3213,0.2756
+frac_exact,73005.0898,0.2328
+max_match_ic,22036.1416,0.0703
+frac_well_matched,21957.0417,0.07
+rev_ic,21720.0417,0.0693
+excluded_conflict_n,21473.0882,0.0685
+coverage_frequent,16144.7595,0.0515
+n_missing_very_frequent,15897.6448,0.0507
+n_excluded_terms,13665.1403,0.0436
+excluded_conflict_weight,8483.4413,0.0271
+sym_ic,5499.2151,0.0175
+n_patient_terms,3838.7524,0.0122
+min_match_ic,2081.8693,0.0066
+fwd_ic,1374.1371,0.0044
