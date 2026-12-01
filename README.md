@@ -5,7 +5,7 @@ suggests the **5 most likely rare genetic diseases**, and for each one explains 
 symptoms support it** and **which expected symptoms are missing**. The project also measures how good
 those explanations are.
 
-_Last updated: 1 December 2026 (Phases 1 to 5 done, Phase 6 next)._
+_Last updated: 1 December 2026 (Phases 1 to 6 done, Phase 7 next)._
 
 ## Chosen novelty: Idea A
 
@@ -31,8 +31,8 @@ so we adopt it and cite it; it is not claimed as our contribution.
 | 3 | Data setup: load, clean, leakage-free split, similarity baseline | 3 | ✅ Done |
 | 4 | Baseline models (two-way matching + LightGBM re-ranker) | 4 to 6 | ✅ Done |
 | 5 | Explainable classifier (symptom-level Shapley + missing symptoms) | 7 to 9 | ✅ Done |
-| 6 | Explanation evaluation | 10 to 12 | ⏳ Next |
-| 7 | Experiments and demo app | 13 to 14 | Planned |
+| 6 | Explanation evaluation | 10 to 12 | ✅ Done |
+| 7 | Experiments and demo app | 13 to 14 | ⏳ Next |
 | 8 | Paper and thesis | 15 to 16+ | Planned |
 
 ---
@@ -167,11 +167,26 @@ What the examples showed: the explanations are faithful to the model, and they e
 (adding a typical symptom can lower the score; 1.15% of annotations have frequency 0 but are treated
 as present). **This phase does not measure explanation quality; Phase 6 does.**
 
-## Phase 6: Explanation evaluation (weeks 10 to 12, planned)
+## Phase 6: Explanation evaluation (done)
 
-- Faithfulness (deletion and insertion), plausibility, readability, stability, and agreement of missing
-  symptoms with doctor-recorded excluded terms.
-- Compare with feature-level TreeSHAP and LIRICAL likelihood ratios.
+Full document: [docs/phase6-explanation-evaluation.md](docs/phase6-explanation-evaluation.md)
+
+Tested the Phase 5 explanations on 769 validation patients (146 papers, 4 to 20 symptoms; test split untouched)
+against occlusion, solo, a model-free similarity breakdown, symptom rarity and random.
+
+- **Faithful to the model:** removing Shapley's top-3 symptoms drops the score 2.50 (random: 1.07). Beats
+  random and rarity clearly; beats the model-free similarity breakdown only modestly; loses to simple
+  occlusion at k=1 and wins at k=2, 3. The tests are partly circular (same model queries).
+- **Signs are right:** removing the most "pulling down" symptom raises the score for 91% of patients (random symptom: 29%).
+- **Steady:** rank correlation 0.92 when one symptom is dropped (occlusion 0.79); with 9+ symptoms a second
+  random seed picks a different strongest symptom for 1 patient in 4.
+- **Negative result:** the ranking of missing expected symptoms is **no better than random** at matching
+  symptoms doctors recorded as absent (precision@5 0.18 vs 0.18).
+- Not done: human or doctor judgement, readability, LIRICAL comparison. TreeSHAP is reported at feature level only.
+
+```bash
+python scripts/run_phase6.py          # about 6 minutes on 4 cores; writes results/phase6_*.csv
+```
 
 ## Phase 7: Experiments and demo (weeks 13 to 14, planned)
 
@@ -211,7 +226,10 @@ python scripts/run_phase4.py
 python scripts/explain_patient.py --case PMID_23086397_Patient_4
 python scripts/run_phase5.py
 
-# 7. Run the tests (should print "21 passed")
+# 7. Phase 6: evaluate the explanations on validation patients (about 6 minutes)
+python scripts/run_phase6.py
+
+# 8. Run the tests (should print "28 passed")
 pytest -q
 ```
 
@@ -221,7 +239,7 @@ the versions used are written to `results/data_summary.csv`.
 ## Repository layout
 
 ```
-docs/                  Phase 1 to 5 documents (Markdown)
+docs/                  Phase 1 to 6 documents (Markdown)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
@@ -231,14 +249,16 @@ src/rarexai/
   rerank.py            M6  two-way symptom matching and LightGBM LambdaRank re-ranker
   metrics.py           top-k, MRR, bootstrap intervals over papers
   explain.py           M7  Shapley values, HPO-tree matching, missing symptoms, plain-English text
+  xeval.py             M8  explanation-quality tests (faithfulness, stability, missing symptoms)
 scripts/
   download_data.py     download HPO files and Phenopacket-store
   prepare_data.py      run M1, M2, M4 and write results/ (Phase 3)
   run_phase4.py        features, training, validation evaluation (Phase 4)
   explain_patient.py   explain the top-5 diseases for one patient (Phase 5)
   run_phase5.py        worked examples and sanity checks (Phase 5)
+  run_phase6.py        explanation-quality evaluation on validation patients (Phase 6)
   show_one_case.py     print one patient's symptoms and top-5 diseases
-tests/                 21 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py)
+tests/                 28 unit tests on a tiny hand-made ontology (test_core.py, test_phase4.py, test_phase5.py, test_phase6.py)
 models/lgbm_ranker.txt trained LightGBM re-ranker (Phase 4)
 results/               Phase 3 and 4 outputs (cleaning log, data summary, split, baseline and model results)
 prototypes/            Phase 2 feasibility script
@@ -258,6 +278,7 @@ data/                  downloaded data goes here (ignored by Git)
 | `phase4_val_ranks.csv` | rank of the correct disease per validation patient and model |
 | `phase4_tuning_grid.csv`, `phase4_feature_importance.csv`, `phase4_seed_stability.csv` | tuning, what LightGBM relies on, seed check |
 | `phase5_examples.json` | the four worked examples as data (every explanation field) |
+| `phase6_*.csv` | Phase 6 results: faithfulness, Shapley vs others, opposing-symptom check, stability, missing symptoms, shuffled-model check, TreeSHAP features; `phase6_per_patient.csv` has one row per patient |
 | `phase5_sanity.csv`, `phase5_sanity_summary.csv` | adding-up, exact-vs-sampled and timing checks on 100 validation patients |
 
 ## Data sources and licences

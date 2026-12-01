@@ -156,6 +156,57 @@ def frequency_words(raw: str | None, names: dict[str, str]) -> str:
 
 
 # --------------------------------------------------------------------------
+# One patient as a "game": a cache of model scores for every subset of symptoms
+# --------------------------------------------------------------------------
+class PatientGame:
+    """Model scores of chosen diseases for any subset of one patient's symptoms.
+
+    Subsets are bit masks over ``self.observed`` (bit i = symptom i present).
+    Every explanation method and every test in Phase 6 reads its numbers from
+    this one cache, so all of them use exactly the same definition of
+    "the patient without these symptoms".
+    """
+
+    def __init__(self, explainer: "Explainer", observed: list[str], excluded: list[str],
+                 targets: list[int], hide_reference: str | None):
+        self.explainer = explainer
+        self.observed = sorted(set(observed))
+        self.excluded = [e for e in excluded if e not in self.observed]
+        self.targets = list(targets)
+        self.hide = hide_reference
+        self.m = len(self.observed)
+        self.full = (1 << self.m) - 1
+        self.cache: dict[int, np.ndarray] = {}
+
+    def value(self, mask: int) -> np.ndarray:
+        if mask not in self.cache:
+            subset = [self.observed[i] for i in range(self.m) if mask >> i & 1]
+            self.cache[mask] = self.explainer._scores_for(subset, self.excluded, self.targets, self.hide)
+        return self.cache[mask]
+
+    def sub_value(self, players: list[int]):
+        """Value function over a subset of the players (local bit j = players[j])."""
+        def value(local_mask: int) -> np.ndarray:
+            mask = 0
+            for j, i in enumerate(players):
+                if local_mask >> j & 1:
+                    mask |= 1 << i
+            return self.value(mask)
+        return value
+
+    def shapley(self, players: list[int] | None = None, exact_limit: int = N_EXACT,
+                permutations: int = N_PERMUTATIONS, seed: int = 0):
+        """Shapley values of the players. Returns (phi, standard_error, method)."""
+        players = list(range(self.m)) if players is None else list(players)
+        value = self.sub_value(players)
+        n = len(players)
+        if n <= exact_limit:
+            return shapley_exact(value, n), np.zeros((n, len(self.targets))), "exact"
+        phi, se = shapley_sampled(value, n, permutations, np.random.default_rng(seed))
+        return phi, se, f"sampled from {permutations} random orders"
+
+
+# --------------------------------------------------------------------------
 # The explainer
 # --------------------------------------------------------------------------
 class Explainer:
@@ -198,6 +249,10 @@ class Explainer:
         order = np.argsort(-model_scores, kind="stable")[:n]
         return [(int(top[i]), float(model_scores[i])) for i in order]
 
+    def game(self, observed: list[str], excluded: list[str], targets: list[int],
+             hide_reference: str | None = None) -> PatientGame:
+        return PatientGame(self, observed, excluded, targets, hide_reference)
+
     # -- HPO-tree matching -------------------------------------------------
     def describe_match(self, term: str, profile: dict[str, float | None]) -> dict:
         """Which disease symptom best explains this patient symptom, and how."""
@@ -230,24 +285,9 @@ class Explainer:
         excluded = [e for e in (excluded or []) if e not in observed]
         observed = sorted(set(observed))
         top = self.top_diseases(observed, excluded, n, hide_reference)
-        targets = [d for d, _ in top]
-        m = len(observed)
-
-        cache: dict[int, np.ndarray] = {}
-
-        def value(mask: int) -> np.ndarray:
-            if mask not in cache:
-                subset = [observed[i] for i in range(m) if mask >> i & 1]
-                cache[mask] = self._scores_for(subset, excluded, targets, hide_reference)
-            return cache[mask]
-
-        if m <= exact_limit:
-            phi, se, method = shapley_exact(value, m), np.zeros((m, len(targets))), "exact"
-        else:
-            rng = np.random.default_rng(self.seed)
-            phi, se = shapley_sampled(value, m, N_PERMUTATIONS, rng)
-            method = f"sampled from {N_PERMUTATIONS} random orders"
-        empty = value(0)
+        game = self.game(observed, excluded, [d for d, _ in top], hide_reference)
+        phi, se, method = game.shapley(exact_limit=exact_limit, seed=self.seed)
+        empty = game.value(0)
 
         diseases = []
         for j, (d_idx, score) in enumerate(top):

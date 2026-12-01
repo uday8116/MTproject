@@ -1,0 +1,13 @@
+measure,method,n_patients,mean,ci_low,ci_high
+"sampled patients: rank correlation, seed 0 vs seed 1",shapley,326,0.8731027245308144,0.8386330737200288,0.8907714379950799
+"sampled patients: same strongest symptom, seed 0 vs seed 1",shapley,326,0.754601226993865,0.7140286092845225,0.8421463815789473
+drop one random symptom: rank correlation of the rest,shapley,769,0.9227749074923739,0.9137380749426464,0.9317970888945573
+drop one random symptom: same strongest symptom,shapley,661,0.8502269288956127,0.817296686746988,0.8866717662633349
+drop one random symptom: rank correlation of the rest,occlusion,769,0.785806479348685,0.754083003349084,0.8043595163296854
+drop one random symptom: same strongest symptom,occlusion,668,0.7559880239520959,0.7158842407299214,0.8050737845787751
+drop one random symptom: rank correlation of the rest,solo,769,1.0,1.0,1.0
+drop one random symptom: same strongest symptom,solo,658,1.0,1.0,1.0
+drop one random symptom: rank correlation of the rest,ic,769,1.0,1.0,1.0
+drop one random symptom: same strongest symptom,ic,675,1.0,1.0,1.0
+drop one random symptom: rank correlation of the rest,match_ic,769,1.0,1.0,1.0
+drop one random symptom: same strongest symptom,match_ic,676,1.0,1.0,1.0
