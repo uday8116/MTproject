@@ -33,6 +33,7 @@ const NAV = [
   { path: '/models', label: 'Model laboratory', icon: BrainCircuit },
   { path: '/experiments', label: 'Experiments', icon: FlaskConical },
   { path: '/documentation', label: 'Documentation', icon: BookOpen },
+  { path: '/guide', label: 'How to use', icon: Info },
 ];
 
 function formatNumber(value) {
@@ -605,6 +606,36 @@ function Documentation() {
   </>;
 }
 
+function Guide() {
+  const parts = [
+    ['Overview', 'The front page. Four number tiles show what is loaded: 12,866 diseases, 20,482 symptom terms, the model status (Ready = the trained model is loaded) and 10,345 real patients used for building and testing. “Research snapshot” shows the held-out test result read from our results files (Top-1 40.6%, Top-5 50.5% vs baseline 19.0% and 36.2%). The green dot and “Refresh status” show whether the local API answers.'],
+    ['Phenotype workbench: input box', 'Type a symptom (for example “seiz”) and pick it from the list. Each symptom gets a status: Confirmed present, Suspected present (both count as the patient having it), Confirmed absent (the doctor checked and it is not there) or Unknown (ignored). “Load example HPO terms” adds Seizure, Hypotonia and Global developmental delay. “Clear all” empties the list; the X removes one.'],
+    ['Phenotype workbench: settings', 'Ranking method: “LightGBM re-ranker” is our trained model (use this). “Information-content baseline” is the simple similarity formula we compare against. Maximum results: how many diseases to list (3, 5, 10, 20). Evidence and Shapley values are shown in full for up to 5.'],
+    ['Phenotype workbench: result cards', 'Each card is one candidate disease, best first. “Ranking score” is the model score; it is not a probability. “Direct HPO matches” counts your symptoms the disease lists exactly. “View evidence” opens the plain-English summary, one Shapley value per symptom (positive supports the disease, negative pulls it down) and the expected symptoms that are missing. “View disease details” opens the Disease explorer. CSV/JSON download the ranking.'],
+    ['Explainability laboratory', 'Under the cards. Symptom evidence: pick a disease to see, per symptom, how it matched (exact, or related through the HPO tree) and its Shapley value; the values add up to the score minus the score with no symptoms. Same-case model comparison: runs our model and the baseline on the same symptoms. What-if sensitivity: removes one symptom and re-ranks, to show how much that symptom mattered.'],
+    ['Disease explorer', 'Search a disease by name or id (for example “Rett” or ORPHA:778) and see every symptom the HPO knowledge base lists for it. These are knowledge annotations, not a patient.'],
+    ['Model laboratory', 'Shows the loaded model (with a fingerprint) and bar charts of Top-1 / Top-5 on the held-out test patients for the baseline, the first model and the final model, each with a 95% interval.'],
+    ['Experiments', 'What was evaluated: the 10,345 real patients, the 2,073 held-out test patients, the RareBench outside check (1,122), the testing rules and what is not measured.'],
+    ['Documentation', 'How to start the API and the website, the API list and the safety limits.'],
+  ];
+  const example = [
+    'Input: Seizure (confirmed present), Hypotonia (confirmed present), Global developmental delay (suspected present).',
+    'Output #1: Developmental and epileptic encephalopathy 33 (OMIM:616409), score 0.1938. #2 White-Sutton syndrome −0.7382. #3 Developmental and epileptic encephalopathy 57 −0.8733. #4 Epileptic encephalopathy, early infantile, 32 −1.0065. #5 Neurodevelopmental disorder with spastic quadriplegia … −1.0331.',
+    'Why #1: Seizure +2.5073, Hypotonia +1.6181, Global developmental delay +1.5716. Their sum 5.6970 plus the no-symptom score −5.5032 equals 0.1938.',
+    'Missing for #1: Typical absence seizure, Epileptic encephalopathy, Incoordination, Hypsarrhythmia, Unsteady gait (each reported in 1 of 1 patient).',
+    'What-if: removing Seizure makes White-Sutton syndrome the leader and pushes the old leader to #4 (score change −1.6940).',
+  ];
+  return <>
+    <SectionIntro eyebrow="GUIDE / 05" title="How to use this website" description="What every page and button does, in plain English, with one real example recorded from this app."/>
+    <div className="guardrails">{parts.map(([t, d]) => <div className="guardrail" key={t}><Check size={17}/><div><strong>{t}</strong><p>{d}</p></div></div>)}</div>
+    <Panel title="Worked example" subtitle="Real output from this app (load the example terms and press Run to repeat it)">
+      <div className="guardrails">{example.map((t) => <div className="guardrail" key={t}><Check size={17}/><div><p>{t}</p></div></div>)}</div>
+      <p className="fineprint">The full illustrated guide (with screenshots) is docs/UI_User_Guide.docx in the project.</p>
+    </Panel>
+    <ResearchWarning compact/>
+  </>;
+}
+
 export default function App() {
   const backend = useBackend();
   return <DashboardLayout backend={backend}><Routes>
@@ -614,6 +645,7 @@ export default function App() {
     <Route path="/models" element={<ModelLab backend={backend}/>}/>
     <Route path="/experiments" element={<Experiments/>}/>
     <Route path="/documentation" element={<Documentation/>}/>
+    <Route path="/guide" element={<Guide/>}/>
     <Route path="*" element={<div className="not-found"><EmptyState icon={Compass} title="Page not found" description="Choose a workspace page from the navigation."/><NavLink className="button primary" to="/">Back to overview <ArrowLeft size={16}/></NavLink></div>}/>
   </Routes></DashboardLayout>;
 }

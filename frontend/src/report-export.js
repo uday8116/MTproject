@@ -16,11 +16,11 @@ function safeCsvValue(value) {
 export function rankingCsv(report) {
   const columns = [
     'rank', 'disease_id', 'disease_name', 'ranking_score',
-    'matched_hpo_ids', 'retrieval_similarity', 'method', 'research_warning',
+    'matched_hpo_ids', 'method', 'research_warning',
   ];
   const rows = (report?.results || []).map((r, i) => [
     i + 1, r.disease_id, r.disease_name, r.score,
-    (r.matched_hpo || []).join(';'), r.retrieval_similarity ?? '',
+    (r.matched_hpo || []).join(';'),
     report.method, EXPORT_DISCLAIMER,
   ]);
   return [columns.map(safeCsvValue).join(','), ...rows.map((row) => row.map(safeCsvValue).join(','))].join('\r\n') + '\r\n';
@@ -28,7 +28,7 @@ export function rankingCsv(report) {
 
 export function rankingJson(report) {
   return JSON.stringify({
-    source: 'RareGenXAI local research dashboard',
+    source: 'MTproject local research dashboard',
     kind: 'ranked_disease_candidates_not_diagnosis',
     warning: EXPORT_DISCLAIMER,
     method: report.method,
@@ -48,7 +48,7 @@ export function downloadRanking(report, format = 'csv') {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'raregenxai-ranking-' + report.method + '.' + format;
+  link.download = 'mtproject-ranking-' + report.method + '.' + format;
   link.style.display = 'none';
   document.body.appendChild(link);
   try {
