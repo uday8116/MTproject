@@ -7,6 +7,8 @@ those explanations are.
 
 _Last updated: 1 December 2026 (Phases 1 to 7, 7b, 7c and 7d done, Phase 8 next)._
 
+**Reports (Word):** [Phase 1 project report (DRAFT, placeholders for name, SRN and guide)](docs/reports/Phase1_Project_Report_DRAFT.docx) · [preview PDF](docs/reports/Phase1_Project_Report_DRAFT_preview.pdf) · [Project progress summary](docs/reports/Project_Progress_Summary.docx)
+
 ## Chosen novelty: Idea A
 
 An **ontology-aware explainable classifier**:
@@ -322,6 +324,7 @@ the versions used are written to `results/data_summary.csv`.
 
 ```
 docs/                  Phase 1 to 7b documents (Markdown)
+docs/reports/          Phase 1 report draft and progress summary (Word)
 src/rarexai/
   load.py              M1  read hp.obo, phenotype.hpoa, phenopackets; map old HPO IDs; log drops
   split.py             M2  split by publication; remove annotations citing given papers
