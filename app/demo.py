@@ -13,7 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rarexai.demo_core import load_explainer, parse_term_ids  # noqa: E402
+from rarexai.demo_core import load_explainer  # noqa: E402
 from rarexai.explain import _how  # noqa: E402
 
 st.set_page_config(page_title="RareGenXAI · Rare disease explainer", page_icon="🧬", layout="wide")
@@ -105,6 +105,12 @@ def symptom_labels() -> dict:
     return dict(sorted(out.items(), key=lambda kv: (len(kv[0]), kv[0].lower())))
 
 
+@st.cache_data(show_spinner=False)
+def disease_options() -> list:
+    kb = explainer.kb
+    return sorted(f"{kb.disease_names.get(d, d)} ({d})" for d in kb.diseases)
+
+
 def pick_add(kind, term):
     add(kind, term)
     st.session_state.pick = None
@@ -135,15 +141,16 @@ with st.sidebar:
                  help="Fictional example: seizure, hypotonia, global developmental delay"):
         for t in ("HP:0001250", "HP:0001252", "HP:0001263"):
             add("terms", t)
-    with st.expander("Paste HPO ids"):
-        pasted = st.text_area("Comma separated", placeholder="HP:0001250, HP:0001263",
-                              label_visibility="collapsed")
-        if st.button("Add ids") and pasted:
-            ok, bad = parse_term_ids(pasted, onto.names)
-            for t in ok:
-                add("terms", t)
-            if bad:
-                st.error("Unknown ids: " + ", ".join(bad))
+    with st.expander("Add by HPO id"):
+        id_labels = {f"{t} · {n}": t for n, t in symptom_labels().items() if "→" not in n}
+        chosen = st.multiselect("HPO ids", list(id_labels), key="idpick",
+                                placeholder="Type an id such as HP:0001250 or a name",
+                                label_visibility="collapsed")
+        if st.button("Add ids") and chosen:
+            for c in chosen:
+                add("terms", id_labels[c])
+            st.session_state.idpick = []
+            st.rerun()
     st.markdown('<div class="sec">SELECTED</div>', unsafe_allow_html=True)
     if not S.terms and not S.absent:
         st.caption("Nothing yet. Use + for a symptom the patient has and − for one the doctor found absent.")
@@ -253,14 +260,10 @@ with tab_dis:
     st.markdown('<div class="eyebrow">KNOWLEDGE BASE</div><h2 style="margin:0 0 10px;color:#fff">Disease explorer</h2>',
                 unsafe_allow_html=True)
     kb = explainer.kb
-    dq = st.text_input("Search a disease by name or id", placeholder="e.g. Rett, OMIM:312750")
-    words = [w for w in dq.lower().split() if w]
-    hits = [d for d in kb.diseases if words and all(w in (kb.disease_names.get(d, "") + " " + d).lower()
-                                                     for w in words)][:25]
-    if words and not hits:
-        st.caption("No disease matches that search.")
-    if hits:
-        pick = st.selectbox("Matches", hits, format_func=lambda d: f"{kb.disease_names.get(d, d)} ({d})")
+    pick_d = st.selectbox("Search a disease by name or id", disease_options(), index=None, key="dpick",
+                          placeholder="Start typing, e.g. Rett or OMIM:312750")
+    if pick_d:
+        pick = pick_d.rsplit("(", 1)[1].rstrip(")")
         g = kb.annotations[kb.annotations["disease_id"] == pick]
         st.caption(f"{g['hpo_id'].nunique()} annotated symptoms (from the HPO annotation file).")
         g = g.assign(symptom=g["hpo_id"].map(lambda t: onto.names.get(t, t)))
