@@ -1,8 +1,9 @@
-"""Small demo: type or pick symptoms, get the top-5 diseases with explanations.
+"""Demo: add symptoms, get the top-5 diseases with explanations (redesigned UI).
 
 Run:  streamlit run app/demo.py
 Research prototype only. Not for medical use.
 """
+import html
 import sys
 from pathlib import Path
 
@@ -10,12 +11,60 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from rarexai.demo_core import load_explainer, parse_term_ids, search_terms  # noqa: E402
-from rarexai.explain import render_text  # noqa: E402
+from rarexai.explain import _how  # noqa: E402
 
-st.set_page_config(page_title="Rare disease explainer", layout="wide")
-st.title("Explainable rare disease suggestions")
-st.warning("Research prototype. It is not a medical device and must not be used to diagnose anyone. "
-           "On unseen patients the correct disease is ranked first only about 4 times in 10.")
+st.set_page_config(page_title="RareGenXAI · Rare disease explainer", page_icon="🧬", layout="wide")
+
+CSS = """
+<style>
+:root{--surface:#111b2b;--surface2:#142135;--edge:#263548;--text:#eaf0f7;--muted:#96a4b8;
+--mint:#52e5c5;--mint2:#21bfa4;--amber:#eecb83;--red:#f08a8a}
+.stApp{background:radial-gradient(ellipse 50% 25% at 94% 0%,#14233669,transparent 70%),#080f1b}
+[data-testid="stSidebar"]{background:#0c1523;border-right:1px solid #1f2b3d}
+header[data-testid="stHeader"]{background:transparent}
+.block-container{padding-top:2rem;max-width:1200px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.brand-mark{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;font-size:22px;
+ background:linear-gradient(145deg,#244f50,#17332e);border:1px solid #3b796e}
+.brand b{font-size:21px;color:#fff;letter-spacing:-.6px}.brand b span{color:var(--mint)}
+.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:4px}
+.hero h1{font-size:2.5rem;line-height:1.1;margin:0 0 .5rem;padding:0;color:#fff}
+.hero h1 em{color:var(--mint);font-style:normal}
+.hero p{color:var(--muted);max-width:720px;margin:0 0 1rem}
+.notice{background:#2a2412;border:1px solid #5b4d22;color:var(--amber);border-radius:12px;
+ padding:10px 14px;font-size:13px;margin-bottom:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chip{border-radius:999px;padding:3px 11px;font-size:12px;border:1px solid var(--edge);background:var(--surface2)}
+.chip.p{border-color:#2f7d70;color:var(--mint)}.chip.a{border-color:#7a4545;color:var(--red)}
+.card{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:18px 20px 14px;margin-bottom:6px}
+.card.top{border-color:#2f7d70;box-shadow:0 0 0 1px #2f7d7044,0 8px 30px #0bd6b110}
+.card-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.rank{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-weight:800;
+ background:#123b3a;color:var(--mint);border:1px solid #2f7d70}
+.card h3{margin:0;font-size:18px;color:#fff;line-height:1.3}
+.did{color:var(--muted);font-size:12px;margin-top:2px}
+.score{text-align:right;white-space:nowrap}.score b{font-size:22px;color:var(--mint)}
+.score small{display:block;color:var(--muted);font-size:11px}
+.badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:2px 9px;border-radius:999px;background:#123b3a;color:var(--mint);font-weight:600}
+.badge.neg{background:#3a1d1d;color:var(--red)}.badge.amb{background:#2a2412;color:var(--amber)}
+.sec{color:#8aa0b8;font-size:11px;font-weight:800;letter-spacing:1.6px;margin:14px 0 6px}
+.row{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.2fr 64px;gap:12px;align-items:center;margin:7px 0}
+.row .t{font-size:14px;color:var(--text)}.row .why{color:var(--muted);font-size:12px;margin-top:1px}
+.bar{height:8px;border-radius:99px;background:#1b2a3c;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.bar.pos i{background:linear-gradient(90deg,var(--mint2),var(--mint))}.bar.neg i{background:var(--red)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.val.pos{color:var(--mint)}.val.neg{color:var(--red)}
+.miss{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b2a3c;font-size:13px}
+.miss span{color:var(--muted)}
+.foot{color:var(--muted);font-size:12px;margin-top:1.5rem}
+.empty{border:1px dashed var(--edge);border-radius:16px;padding:44px 20px;text-align:center;color:var(--muted)}
+.empty div{font-size:34px;margin-bottom:6px}
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
+e = html.escape
 
 
 @st.cache_resource(show_spinner="Loading ontology, disease knowledge and model ...")
@@ -26,39 +75,125 @@ def get():
 explainer, onto = get()
 if "terms" not in st.session_state:
     st.session_state.terms, st.session_state.absent = [], []
+S = st.session_state
 
-left, right = st.columns([1, 2])
-with left:
-    st.subheader("1. Add symptoms")
-    q = st.text_input("Search a symptom by name (for example: seizure)")
-    for term, name in search_terms(onto.names, q):
-        c1, c2 = st.columns(2)
-        c1.write(f"{name} ({term})")
-        if c2.button("present", key=f"p{term}"):
-            st.session_state.terms = list(dict.fromkeys(st.session_state.terms + [term]))
-        if c2.button("absent", key=f"a{term}"):
-            st.session_state.absent = list(dict.fromkeys(st.session_state.absent + [term]))
-    pasted = st.text_input("Or paste HPO ids (comma separated)")
-    if st.button("Add pasted ids") and pasted:
-        ok, bad = parse_term_ids(pasted, onto.names)
-        st.session_state.terms = list(dict.fromkeys(st.session_state.terms + ok))
-        if bad:
-            st.error("Unknown ids: " + ", ".join(bad))
-    st.write("**Present:** " + (", ".join(onto.names[t] for t in st.session_state.terms) or "none yet"))
-    st.write("**Doctor says absent:** " + (", ".join(onto.names[t] for t in st.session_state.absent) or "none"))
-    if st.button("Clear all"):
-        st.session_state.terms, st.session_state.absent = [], []
-        st.rerun()
 
-with right:
-    st.subheader("2. Top 5 diseases and why")
-    if not st.session_state.terms:
-        st.info("Add at least one symptom.")
-    else:
-        if len(st.session_state.terms) > 12:
-            st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
-        with st.spinner("Explaining ..."):
-            result = explainer.explain(st.session_state.terms, st.session_state.absent)
-        st.code(render_text(result, onto.names), language=None)
-        st.caption("'Supports' and 'pulls down' are Shapley values of the model score; they add up exactly. "
-                   "They describe what the model did, not medical truth.")
+def add(kind, term):
+    other = "absent" if kind == "terms" else "terms"
+    S[other] = [t for t in S[other] if t != term]
+    S[kind] = list(dict.fromkeys(S[kind] + [term]))
+
+
+def remove(term):
+    S.terms = [t for t in S.terms if t != term]
+    S.absent = [t for t in S.absent if t != term]
+
+
+# ---------------------------------------------------------------- sidebar: input
+with st.sidebar:
+    st.markdown('<div class="brand"><div class="brand-mark">🧬</div><b>RareGen<span>XAI</span></b></div>'
+                '<div class="eyebrow">PATIENT SYMPTOMS</div>', unsafe_allow_html=True)
+    q = st.text_input("Search a symptom", placeholder="e.g. seizure, short stature",
+                      help="Search the Human Phenotype Ontology (HPO) by name.")
+    for term, name in search_terms(onto.names, q, limit=8):
+        c0, c1, c2 = st.columns([5, 1.3, 1.3])
+        c0.markdown(f"<span style='font-size:13px'>{e(name)}</span>", unsafe_allow_html=True)
+        c1.button("＋", key=f"p{term}", help="Patient has it", on_click=add, args=("terms", term))
+        c2.button("－", key=f"a{term}", help="Doctor checked: absent", on_click=add, args=("absent", term))
+    if q and not search_terms(onto.names, q, limit=1):
+        st.caption("No symptom matches that search.")
+    with st.expander("Paste HPO ids"):
+        pasted = st.text_area("Comma separated", placeholder="HP:0001250, HP:0001263",
+                              label_visibility="collapsed")
+        if st.button("Add ids") and pasted:
+            ok, bad = parse_term_ids(pasted, onto.names)
+            for t in ok:
+                add("terms", t)
+            if bad:
+                st.error("Unknown ids: " + ", ".join(bad))
+    st.markdown('<div class="sec">SELECTED</div>', unsafe_allow_html=True)
+    if not S.terms and not S.absent:
+        st.caption("Nothing yet. Use ＋ for a symptom the patient has and － for one the doctor found absent.")
+    for kind, label in (("terms", "present"), ("absent", "absent")):
+        for t in S[kind]:
+            c0, c1 = st.columns([6, 1])
+            cls = "p" if kind == "terms" else "a"
+            c0.markdown(f'<span class="chip {cls}">{e(onto.names[t])} · {label}</span>', unsafe_allow_html=True)
+            c1.button("✕", key=f"r{kind}{t}", on_click=remove, args=(t,), help="Remove")
+    if S.terms or S.absent:
+        st.button("Clear all", on_click=lambda: (S.update(terms=[], absent=[])), use_container_width=True)
+
+# ---------------------------------------------------------------- main
+st.markdown(
+    '<div class="hero"><div class="eyebrow">EXPLAINABLE RARE DISEASE RANKING</div>'
+    '<h1>Rare diseases.<br><em>Clearer evidence.</em></h1>'
+    '<p>Enter a patient’s symptoms as HPO terms. The model suggests the five most likely rare genetic '
+    'diseases and shows which symptoms support each one and which expected symptoms are missing.</p></div>'
+    '<div class="notice">Research prototype. Not a medical device; do not use it to diagnose anyone or enter '
+    'identifiable patient data. On unseen patients the correct disease is ranked first only about 4 times in 10.</div>',
+    unsafe_allow_html=True)
+
+if not S.terms:
+    st.markdown('<div class="empty"><div>🔍</div><b>Add at least one symptom</b><br>'
+                'Use the panel on the left to search and add symptoms.</div>', unsafe_allow_html=True)
+    st.stop()
+
+chips = "".join(f'<span class="chip p">{e(onto.names[t])}</span>' for t in S.terms)
+chips += "".join(f'<span class="chip a">not {e(onto.names[t])}</span>' for t in S.absent)
+st.markdown(f'<div class="eyebrow">ANALYSIS INPUT</div><div class="chips">{chips}</div>', unsafe_allow_html=True)
+if len(S.terms) > 12:
+    st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
+with st.spinner("Explaining ..."):
+    result = explainer.explain(S.terms, S.absent)
+
+st.markdown('<div class="eyebrow" style="margin-top:14px">ANALYSIS OUTPUT</div>'
+            '<h2 style="margin:0 0 10px;color:#fff">Top 5 candidate diseases</h2>', unsafe_allow_html=True)
+
+
+def contrib_rows(items, sign):
+    if not items:
+        return ""
+    mx = max(abs(c.value) for c in items) or 1.0
+    out = ""
+    for c in items:
+        w = max(4, round(100 * abs(c.value) / mx))
+        out += (f'<div class="row"><div><div class="t">{e(c.name)}</div><div class="why">{e(_how(c))}</div></div>'
+                f'<div class="bar {sign}"><i style="width:{w}%"></i></div>'
+                f'<div class="val {sign}">{c.value:+.2f}</div></div>')
+    return out
+
+
+for d in result.diseases[:5]:
+    badges = f'<span class="badge">{len(d.supporting)} supporting</span>'
+    if d.opposing:
+        badges += f'<span class="badge neg">{len(d.opposing)} pull down</span>'
+    if d.unexplained:
+        badges += f'<span class="badge amb">{len(d.unexplained)} unexplained</span>'
+    if d.missing:
+        badges += f'<span class="badge amb">{len(d.missing)} expected missing</span>'
+    body = ""
+    if d.supporting:
+        body += '<div class="sec">SYMPTOMS THAT SUPPORT IT</div>' + contrib_rows(d.supporting[:5], "pos")
+    if d.opposing:
+        body += '<div class="sec">SYMPTOMS THAT PULL THE SCORE DOWN</div>' + contrib_rows(d.opposing[:5], "neg")
+    if d.unexplained:
+        body += '<div class="sec">NOT EXPLAINED BY THIS DISEASE</div>' + "".join(
+            f'<div class="miss"><div>{e(c.name)}</div><span>{e(_how(c))}</span></div>' for c in d.unexplained[:5])
+    if d.missing:
+        body += '<div class="sec">EXPECTED SYMPTOMS THAT ARE MISSING (MOST COMMON FIRST)</div>' + "".join(
+            f'<div class="miss"><div>{e(s.name)}</div><span>{e(s.frequency_text)} · '
+            f'{"doctor checked: absent" if s.status == "checked and absent" else "not recorded"}</span></div>'
+            for s in d.missing[:5])
+    st.markdown(
+        f'<div class="card {"top" if d.rank == 1 else ""}"><div class="card-head">'
+        f'<div style="display:flex;gap:12px"><div class="rank">{d.rank}</div><div><h3>{e(d.disease_name)}</h3>'
+        f'<div class="did">{e(d.disease_id)}</div></div></div>'
+        f'<div class="score"><b>{d.score:.2f}</b><small>model score</small></div></div>'
+        f'<div class="badges">{badges}</div>'
+        f'<div class="did" style="margin-top:8px">Score without any symptoms: {d.score_without_symptoms:.2f}. '
+        f'The values below add up to the difference ({e(d.method)}).</div>{body}</div>',
+        unsafe_allow_html=True)
+
+st.markdown('<div class="foot">“Supports” and “pulls down” are Shapley values of the model score; they add up '
+            'exactly. They describe what the model did, not medical truth. Scores are not probabilities.</div>',
+            unsafe_allow_html=True)
