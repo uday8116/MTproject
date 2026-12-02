@@ -3,7 +3,10 @@
 Run:  streamlit run app/demo.py
 Research prototype only. Not for medical use.
 """
+import csv
 import html
+import io
+import json
 import sys
 from pathlib import Path
 
@@ -98,10 +101,14 @@ with st.sidebar:
     for term, name in search_terms(onto.names, q, limit=8):
         c0, c1, c2 = st.columns([5, 1.3, 1.3])
         c0.markdown(f"<span style='font-size:13px'>{e(name)}</span>", unsafe_allow_html=True)
-        c1.button("＋", key=f"p{term}", help="Patient has it", on_click=add, args=("terms", term))
-        c2.button("－", key=f"a{term}", help="Doctor checked: absent", on_click=add, args=("absent", term))
+        c1.button("+", key=f"p{term}", help="Patient has it", on_click=add, args=("terms", term))
+        c2.button("−", key=f"a{term}", help="Doctor checked: absent", on_click=add, args=("absent", term))
     if q and not search_terms(onto.names, q, limit=1):
         st.caption("No symptom matches that search.")
+    if st.button("Load example symptoms", use_container_width=True,
+                 help="Fictional example: seizure, hypotonia, global developmental delay"):
+        for t in ("HP:0001250", "HP:0001252", "HP:0001263"):
+            add("terms", t)
     with st.expander("Paste HPO ids"):
         pasted = st.text_area("Comma separated", placeholder="HP:0001250, HP:0001263",
                               label_visibility="collapsed")
@@ -113,7 +120,7 @@ with st.sidebar:
                 st.error("Unknown ids: " + ", ".join(bad))
     st.markdown('<div class="sec">SELECTED</div>', unsafe_allow_html=True)
     if not S.terms and not S.absent:
-        st.caption("Nothing yet. Use ＋ for a symptom the patient has and － for one the doctor found absent.")
+        st.caption("Nothing yet. Use + for a symptom the patient has and − for one the doctor found absent.")
     for kind, label in (("terms", "present"), ("absent", "absent")):
         for t in S[kind]:
             c0, c1 = st.columns([6, 1])
@@ -133,67 +140,119 @@ st.markdown(
     'identifiable patient data. On unseen patients the correct disease is ranked first only about 4 times in 10.</div>',
     unsafe_allow_html=True)
 
-if not S.terms:
-    st.markdown('<div class="empty"><div>🔍</div><b>Add at least one symptom</b><br>'
-                'Use the panel on the left to search and add symptoms.</div>', unsafe_allow_html=True)
-    st.stop()
+tab_dx, tab_dis, tab_about = st.tabs(["Diagnose", "Disease explorer", "About and limits"])
 
-chips = "".join(f'<span class="chip p">{e(onto.names[t])}</span>' for t in S.terms)
-chips += "".join(f'<span class="chip a">not {e(onto.names[t])}</span>' for t in S.absent)
-st.markdown(f'<div class="eyebrow">ANALYSIS INPUT</div><div class="chips">{chips}</div>', unsafe_allow_html=True)
-if len(S.terms) > 12:
-    st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
-with st.spinner("Explaining ..."):
-    result = explainer.explain(S.terms, S.absent)
+with tab_dx:
+    if not S.terms:
+        st.markdown('<div class="empty"><div>🔍</div><b>Add at least one symptom</b><br>'
+                    'Use the panel on the left to search and add symptoms.</div>', unsafe_allow_html=True)
+    else:
 
-st.markdown('<div class="eyebrow" style="margin-top:14px">ANALYSIS OUTPUT</div>'
-            '<h2 style="margin:0 0 10px;color:#fff">Top 5 candidate diseases</h2>', unsafe_allow_html=True)
+        chips = "".join(f'<span class="chip p">{e(onto.names[t])}</span>' for t in S.terms)
+        chips += "".join(f'<span class="chip a">not {e(onto.names[t])}</span>' for t in S.absent)
+        st.markdown(f'<div class="eyebrow">ANALYSIS INPUT</div><div class="chips">{chips}</div>', unsafe_allow_html=True)
+        if len(S.terms) > 12:
+            st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
+        with st.spinner("Explaining ..."):
+            result = explainer.explain(S.terms, S.absent)
 
-
-def contrib_rows(items, sign):
-    if not items:
-        return ""
-    mx = max(abs(c.value) for c in items) or 1.0
-    out = ""
-    for c in items:
-        w = max(4, round(100 * abs(c.value) / mx))
-        out += (f'<div class="row"><div><div class="t">{e(c.name)}</div><div class="why">{e(_how(c))}</div></div>'
-                f'<div class="bar {sign}"><i style="width:{w}%"></i></div>'
-                f'<div class="val {sign}">{c.value:+.2f}</div></div>')
-    return out
+        st.markdown('<div class="eyebrow" style="margin-top:14px">ANALYSIS OUTPUT</div>'
+                    '<h2 style="margin:0 0 10px;color:#fff">Top 5 candidate diseases</h2>', unsafe_allow_html=True)
 
 
-for d in result.diseases[:5]:
-    badges = f'<span class="badge">{len(d.supporting)} supporting</span>'
-    if d.opposing:
-        badges += f'<span class="badge neg">{len(d.opposing)} pull down</span>'
-    if d.unexplained:
-        badges += f'<span class="badge amb">{len(d.unexplained)} unexplained</span>'
-    if d.missing:
-        badges += f'<span class="badge amb">{len(d.missing)} expected missing</span>'
-    body = ""
-    if d.supporting:
-        body += '<div class="sec">SYMPTOMS THAT SUPPORT IT</div>' + contrib_rows(d.supporting[:5], "pos")
-    if d.opposing:
-        body += '<div class="sec">SYMPTOMS THAT PULL THE SCORE DOWN</div>' + contrib_rows(d.opposing[:5], "neg")
-    if d.unexplained:
-        body += '<div class="sec">NOT EXPLAINED BY THIS DISEASE</div>' + "".join(
-            f'<div class="miss"><div>{e(c.name)}</div><span>{e(_how(c))}</span></div>' for c in d.unexplained[:5])
-    if d.missing:
-        body += '<div class="sec">EXPECTED SYMPTOMS THAT ARE MISSING (MOST COMMON FIRST)</div>' + "".join(
-            f'<div class="miss"><div>{e(s.name)}</div><span>{e(s.frequency_text)} · '
-            f'{"doctor checked: absent" if s.status == "checked and absent" else "not recorded"}</span></div>'
-            for s in d.missing[:5])
-    st.markdown(
-        f'<div class="card {"top" if d.rank == 1 else ""}"><div class="card-head">'
-        f'<div style="display:flex;gap:12px"><div class="rank">{d.rank}</div><div><h3>{e(d.disease_name)}</h3>'
-        f'<div class="did">{e(d.disease_id)}</div></div></div>'
-        f'<div class="score"><b>{d.score:.2f}</b><small>model score</small></div></div>'
-        f'<div class="badges">{badges}</div>'
-        f'<div class="did" style="margin-top:8px">Score without any symptoms: {d.score_without_symptoms:.2f}. '
-        f'The values below add up to the difference ({e(d.method)}).</div>{body}</div>',
-        unsafe_allow_html=True)
+        def contrib_rows(items, sign):
+            if not items:
+                return ""
+            mx = max(abs(c.value) for c in items) or 1.0
+            out = ""
+            for c in items:
+                w = max(4, round(100 * abs(c.value) / mx))
+                out += (f'<div class="row"><div><div class="t">{e(c.name)}</div><div class="why">{e(_how(c))}</div></div>'
+                        f'<div class="bar {sign}"><i style="width:{w}%"></i></div>'
+                        f'<div class="val {sign}">{c.value:+.2f}</div></div>')
+            return out
 
-st.markdown('<div class="foot">“Supports” and “pulls down” are Shapley values of the model score; they add up '
-            'exactly. They describe what the model did, not medical truth. Scores are not probabilities.</div>',
-            unsafe_allow_html=True)
+
+        for d in result.diseases[:5]:
+            badges = f'<span class="badge">{len(d.supporting)} supporting</span>'
+            if d.opposing:
+                badges += f'<span class="badge neg">{len(d.opposing)} pull down</span>'
+            if d.unexplained:
+                badges += f'<span class="badge amb">{len(d.unexplained)} unexplained</span>'
+            if d.missing:
+                badges += f'<span class="badge amb">{len(d.missing)} expected missing</span>'
+            body = ""
+            if d.supporting:
+                body += '<div class="sec">SYMPTOMS THAT SUPPORT IT</div>' + contrib_rows(d.supporting[:5], "pos")
+            if d.opposing:
+                body += '<div class="sec">SYMPTOMS THAT PULL THE SCORE DOWN</div>' + contrib_rows(d.opposing[:5], "neg")
+            if d.unexplained:
+                body += '<div class="sec">NOT EXPLAINED BY THIS DISEASE</div>' + "".join(
+                    f'<div class="miss"><div>{e(c.name)}</div><span>{e(_how(c))}</span></div>' for c in d.unexplained[:5])
+            if d.missing:
+                body += '<div class="sec">EXPECTED SYMPTOMS THAT ARE MISSING (MOST COMMON FIRST)</div>' + "".join(
+                    f'<div class="miss"><div>{e(s.name)}</div><span>{e(s.frequency_text)} · '
+                    f'{"doctor checked: absent" if s.status == "checked and absent" else "not recorded"}</span></div>'
+                    for s in d.missing[:5])
+            st.markdown(
+                f'<div class="card {"top" if d.rank == 1 else ""}"><div class="card-head">'
+                f'<div style="display:flex;gap:12px"><div class="rank">{d.rank}</div><div><h3>{e(d.disease_name)}</h3>'
+                f'<div class="did">{e(d.disease_id)}</div></div></div>'
+                f'<div class="score"><b>{d.score:.2f}</b><small>model score</small></div></div>'
+                f'<div class="badges">{badges}</div>'
+                f'<div class="did" style="margin-top:8px">Score without any symptoms: {d.score_without_symptoms:.2f}. '
+                f'The values below add up to the difference ({e(d.method)}).</div>{body}</div>',
+                unsafe_allow_html=True)
+
+        rows = [[d.rank, d.disease_id, d.disease_name, round(d.score, 4),
+                 "; ".join(f"{c.name} ({c.value:+.3f})" for c in d.supporting),
+                 "; ".join(f"{c.name} ({c.value:+.3f})" for c in d.opposing),
+                 "; ".join(s.name for s in d.missing)] for d in result.diseases[:5]]
+        header = ["rank", "disease_id", "disease_name", "model_score", "supporting_symptoms",
+                  "opposing_symptoms", "missing_expected_symptoms"]
+        buf = io.StringIO()
+        w = csv.writer(buf)
+        w.writerow(header)
+        for r in rows:  # neutralise spreadsheet formulas in text cells
+            w.writerow([("'" + str(x)) if isinstance(x, str) and x[:1] in "=+-@" else x for x in r])
+        c1, c2, _ = st.columns([1, 1, 3])
+        c1.download_button("Download CSV", buf.getvalue(), "top5_candidates.csv", "text/csv")
+        c2.download_button("Download JSON", json.dumps(result.to_dict(), indent=2), "top5_candidates.json",
+                           "application/json")
+        st.markdown('<div class="foot">“Supports” and “pulls down” are Shapley values of the model score; they add up '
+                    'exactly. They describe what the model did, not medical truth. Scores are not probabilities.</div>',
+                    unsafe_allow_html=True)
+
+with tab_dis:
+    st.markdown('<div class="eyebrow">KNOWLEDGE BASE</div><h2 style="margin:0 0 10px;color:#fff">Disease explorer</h2>',
+                unsafe_allow_html=True)
+    kb = explainer.kb
+    dq = st.text_input("Search a disease by name or id", placeholder="e.g. Rett, OMIM:312750")
+    words = [w for w in dq.lower().split() if w]
+    hits = [d for d in kb.diseases if words and all(w in (kb.disease_names.get(d, "") + " " + d).lower()
+                                                     for w in words)][:25]
+    if words and not hits:
+        st.caption("No disease matches that search.")
+    if hits:
+        pick = st.selectbox("Matches", hits, format_func=lambda d: f"{kb.disease_names.get(d, d)} ({d})")
+        g = kb.annotations[kb.annotations["disease_id"] == pick]
+        st.caption(f"{g['hpo_id'].nunique()} annotated symptoms (from the HPO annotation file).")
+        g = g.assign(symptom=g["hpo_id"].map(lambda t: onto.names.get(t, t)))
+        st.dataframe(g[["hpo_id", "symptom"]].drop_duplicates("hpo_id"),
+                     use_container_width=True, hide_index=True)
+
+with tab_about:
+    st.markdown("""
+**What this is.** An M.Tech research prototype. It ranks rare genetic diseases from HPO symptoms with a LightGBM
+re-ranker and explains each ranking with symptom-level Shapley values.
+
+**How to read an explanation**
+- *Supports / pulls down*: how much each recorded symptom moved the model score. The values add up exactly to
+  (score with all symptoms) minus (score with none).
+- *Not explained*: symptoms the disease has nothing close to in the HPO tree.
+- *Expected symptoms missing*: symptoms reported in at least half of the disease's patients that this patient lacks.
+
+**Limits.** Scores are not probabilities. The model is not clinically validated; on held-out papers the correct
+disease is ranked first about 4 times in 10 (see the project README for the exact numbers and intervals).
+Explanations describe the model, not the biology. Do not enter identifiable patient data.
+""")
