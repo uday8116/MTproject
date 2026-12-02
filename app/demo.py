@@ -13,7 +13,7 @@ from pathlib import Path
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from rarexai.demo_core import load_explainer, parse_term_ids, search_terms  # noqa: E402
+from rarexai.demo_core import load_explainer, parse_term_ids  # noqa: E402
 from rarexai.explain import _how  # noqa: E402
 
 st.set_page_config(page_title="RareGenXAI · Rare disease explainer", page_icon="🧬", layout="wide")
@@ -87,6 +87,29 @@ def add(kind, term):
     S[kind] = list(dict.fromkeys(S[kind] + [term]))
 
 
+@st.cache_data(show_spinner=False)
+def symptom_labels() -> dict:
+    """Autocomplete entries: every HPO symptom name, plus its synonyms (shown as 'synonym → name')."""
+    import re
+    out, cur = {}, None
+    for line in (Path(__file__).resolve().parents[1] / "data" / "hp.obo").read_text().splitlines():
+        if line.startswith("id: HP:"):
+            cur = line[4:].strip()
+        elif line.startswith("synonym:") and cur in onto.names:
+            m = re.match(r'synonym: "(.+?)"', line)
+            if m and m.group(1).lower() != onto.names[cur].lower():
+                out[f"{m.group(1)}  →  {onto.names[cur]}"] = cur
+    for t, n in onto.names.items():
+        if t.startswith("HP:"):
+            out[n] = t
+    return dict(sorted(out.items(), key=lambda kv: (len(kv[0]), kv[0].lower())))
+
+
+def pick_add(kind, term):
+    add(kind, term)
+    st.session_state.pick = None
+
+
 def remove(term):
     S.terms = [t for t in S.terms if t != term]
     S.absent = [t for t in S.absent if t != term]
@@ -96,15 +119,18 @@ def remove(term):
 with st.sidebar:
     st.markdown('<div class="brand"><div class="brand-mark">🧬</div><b>RareGen<span>XAI</span></b></div>'
                 '<div class="eyebrow">PATIENT SYMPTOMS</div>', unsafe_allow_html=True)
-    q = st.text_input("Search a symptom", placeholder="e.g. seizure, short stature",
-                      help="Search the Human Phenotype Ontology (HPO) by name.")
-    for term, name in search_terms(onto.names, q, limit=8):
-        c0, c1, c2 = st.columns([5, 1.3, 1.3])
-        c0.markdown(f"<span style='font-size:13px'>{e(name)}</span>", unsafe_allow_html=True)
-        c1.button("+", key=f"p{term}", help="Patient has it", on_click=add, args=("terms", term))
-        c2.button("−", key=f"a{term}", help="Doctor checked: absent", on_click=add, args=("absent", term))
-    if q and not search_terms(onto.names, q, limit=1):
-        st.caption("No symptom matches that search.")
+    labels = symptom_labels()
+    pick = st.selectbox("Search a symptom", list(labels), index=None, key="pick",
+                        placeholder="Start typing, e.g. seiz…",
+                        help="Suggestions come from HPO symptom names and synonyms and filter as you type.")
+    if pick:
+        term = labels[pick]
+        st.markdown(f"<span style='font-size:13px'>{e(onto.names[term])} <span style='color:#96a4b8'>({term})</span></span>",
+                    unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        c1.button("+ Present", key="addp", use_container_width=True, on_click=pick_add, args=("terms", term))
+        c2.button("− Absent", key="adda", use_container_width=True, on_click=pick_add, args=("absent", term),
+                  help="Doctor checked: absent")
     if st.button("Load example symptoms", use_container_width=True,
                  help="Fictional example: seizure, hypotonia, global developmental delay"):
         for t in ("HP:0001250", "HP:0001252", "HP:0001263"):
