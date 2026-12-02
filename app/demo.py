@@ -25,50 +25,59 @@ CSS = """
 .stApp{background:radial-gradient(ellipse 50% 25% at 94% 0%,#14233669,transparent 70%),#080f1b}
 [data-testid="stSidebar"]{background:#0c1523;border-right:1px solid #1f2b3d}
 header[data-testid="stHeader"]{background:transparent}
-.block-container{padding-top:2rem;max-width:1200px}
+.block-container{padding-top:2rem;max-width:1280px}
+html,body,.stApp,.stApp p,.stApp li,.stApp label,.stApp input,.stApp textarea,.stApp button,.stMarkdown,[data-baseweb="select"]{font-size:17px!important;line-height:1.55}
+.stApp h2{font-size:2rem!important}
+[data-testid="stSidebar"]{min-width:370px!important;width:370px!important}
+[data-testid="stSidebar"] .stButton button{min-height:2.7rem}
+[data-testid="stMetricValue"]{font-size:2.3rem!important}
+[data-testid="stDataFrame"]{font-size:16px}
+[data-baseweb="tab"]{font-size:17px!important;padding:10px 16px!important}
+.card{padding:22px 24px 16px;margin-bottom:14px}
+.row{margin:10px 0}.miss{padding:9px 0}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.brand-mark{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;font-size:22px;
+.brand-mark{height:42px;width:42px;display:grid;place-items:center;border-radius:13px;font-size:25px;
  background:linear-gradient(145deg,#244f50,#17332e);border:1px solid #3b796e}
-.brand b{font-size:21px;color:#fff;letter-spacing:-.6px}.brand b span{color:var(--mint)}
-.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:4px}
-.hero h1{font-size:2.5rem;line-height:1.1;margin:0 0 .5rem;padding:0;color:#fff}
+.brand b{font-size:24px;color:#fff;letter-spacing:-.6px}.brand b span{color:var(--mint)}
+.eyebrow{color:var(--mint);font-size:13px;font-weight:800;letter-spacing:2px;margin-bottom:4px}
+.hero h1{font-size:3rem;line-height:1.1;margin:0 0 .5rem;padding:0;color:#fff}
 .hero h1 em{color:var(--mint);font-style:normal}
 .hero p{color:var(--muted);max-width:720px;margin:0 0 1rem}
 .notice{background:#2a2412;border:1px solid #5b4d22;color:var(--amber);border-radius:12px;
- padding:10px 14px;font-size:13px;margin-bottom:1.2rem}
+ padding:10px 14px;font-size:15px;margin-bottom:1.2rem}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
-.chip{border-radius:999px;padding:3px 11px;font-size:12px;border:1px solid var(--edge);background:var(--surface2)}
+.chip{border-radius:999px;padding:3px 11px;font-size:14px;border:1px solid var(--edge);background:var(--surface2)}
 .chip.p{border-color:#2f7d70;color:var(--mint)}.chip.a{border-color:#7a4545;color:var(--red)}
 .card{background:var(--surface);border:1px solid var(--edge);border-radius:16px;padding:18px 20px 14px;margin-bottom:6px}
 .card.top{border-color:#2f7d70;box-shadow:0 0 0 1px #2f7d7044,0 8px 30px #0bd6b110}
 .card-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
 .rank{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-weight:800;
  background:#123b3a;color:var(--mint);border:1px solid #2f7d70}
-.card h3{margin:0;font-size:18px;color:#fff;line-height:1.3}
-.did{color:var(--muted);font-size:12px;margin-top:2px}
-.score{text-align:right;white-space:nowrap}.score b{font-size:22px;color:var(--mint)}
-.score small{display:block;color:var(--muted);font-size:11px}
+.card h3{margin:0;font-size:21px;color:#fff;line-height:1.3}
+.did{color:var(--muted);font-size:14px;margin-top:2px}
+.score{text-align:right;white-space:nowrap}.score b{font-size:25px;color:var(--mint)}
+.score small{display:block;color:var(--muted);font-size:13px}
 .badges{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
-.badge{font-size:11px;padding:2px 9px;border-radius:999px;background:#123b3a;color:var(--mint);font-weight:600}
+.badge{font-size:13px;padding:2px 9px;border-radius:999px;background:#123b3a;color:var(--mint);font-weight:600}
 .badge.neg{background:#3a1d1d;color:var(--red)}.badge.amb{background:#2a2412;color:var(--amber)}
-.sec{color:#8aa0b8;font-size:11px;font-weight:800;letter-spacing:1.6px;margin:14px 0 6px}
+.sec{color:#8aa0b8;font-size:13px;font-weight:800;letter-spacing:1.6px;margin:14px 0 6px}
 .row{display:grid;grid-template-columns:minmax(150px,1.1fr) 1.2fr 64px;gap:12px;align-items:center;margin:7px 0}
-.row .t{font-size:14px;color:var(--text)}.row .why{color:var(--muted);font-size:12px;margin-top:1px}
+.row .t{font-size:16px;color:var(--text)}.row .why{color:var(--muted);font-size:14px;margin-top:1px}
 .bar{height:8px;border-radius:99px;background:#1b2a3c;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px}
 .bar.pos i{background:linear-gradient(90deg,var(--mint2),var(--mint))}.bar.neg i{background:var(--red)}
-.val{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
 .val.pos{color:var(--mint)}.val.neg{color:var(--red)}
-.miss{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b2a3c;font-size:13px}
+.miss{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b2a3c;font-size:15px}
 .miss span{color:var(--muted)}
-.foot{color:var(--muted);font-size:12px;margin-top:1.5rem}
+.foot{color:var(--muted);font-size:14px;margin-top:1.5rem}
 .empty{border:1px dashed var(--edge);border-radius:16px;padding:44px 20px;text-align:center;color:var(--muted)}
-.empty div{font-size:34px;margin-bottom:6px}
+.empty div{font-size:37px;margin-bottom:6px}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
-.how div{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;font-size:14px}
-.how b{display:block;color:var(--mint);font-size:12px;letter-spacing:1.5px;margin-bottom:4px}
-.plain{background:var(--surface2);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px}
-.caution{color:var(--amber);font-size:12px;margin-top:8px}
+.how div{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;font-size:16px}
+.how b{display:block;color:var(--mint);font-size:14px;letter-spacing:1.5px;margin-bottom:4px}
+.plain{background:var(--surface2);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:15px}
+.caution{color:var(--amber);font-size:14px;margin-top:8px}
 @media(max-width:800px){.how{grid-template-columns:1fr}}
 </style>
 """
@@ -86,8 +95,11 @@ LIGHT = """<style>
 .notice{background:#fbf1d6;border-color:#e3cd82;color:#6f5410!important}.notice *{color:#6f5410!important}
 .stButton button,.stDownloadButton button,[data-testid="stFileUploader"] section,[data-testid="stFileUploader"] button{background:#fff!important;border:1px solid #d3dde9!important;color:#16202e!important}
 [data-baseweb="select"]>div,[data-baseweb="select"] div[class],[data-baseweb="input"],[data-baseweb="base-input"],[data-testid="stExpander"] details{background:#fff!important;border-color:#d3dde9!important}
-[data-baseweb="select"] *,[data-baseweb="base-input"] *{color:#16202e!important}
+[data-baseweb="select"] *,[data-baseweb="base-input"] *{color:#16202e!important;background-color:#fff!important}
 [data-testid="stMetricValue"],[data-testid="stMetricLabel"],[data-testid="stCaptionContainer"]{color:#16202e!important}
+[data-testid="stSelectbox"] div,[data-testid="stMultiSelect"] div,[data-testid="stTextInput"] div{background-color:#fff!important;color:#16202e!important}
+[data-testid="stTabs"] button[kind],[data-baseweb="tab-list"] div{background-color:transparent!important}
+input::placeholder,textarea::placeholder{color:#5c6b7e!important;opacity:1!important;-webkit-text-fill-color:#5c6b7e!important}
 .bar{background:#e3eaf3}.miss{border-color:#e3eaf3}.chip{background:#eef3f9}.empty,.how{background:#fff}
 </style>"""
 if st.session_state.get("light"):
@@ -187,7 +199,7 @@ with st.sidebar:
                         help="Suggestions come from HPO symptom names and synonyms and filter as you type.")
     if pick:
         term = labels[pick]
-        st.markdown(f"<span style='font-size:13px'>{e(onto.names[term])} <span style='color:#96a4b8'>({term})</span></span>",
+        st.markdown(f"<span style='font-size:15px'>{e(onto.names[term])} <span style='color:#96a4b8'>({term})</span></span>",
                     unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         c1.button("+ Present", key="addp", use_container_width=True, on_click=pick_add, args=("terms", term))
