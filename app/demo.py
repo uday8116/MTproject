@@ -64,10 +64,34 @@ header[data-testid="stHeader"]{background:transparent}
 .foot{color:var(--muted);font-size:12px;margin-top:1.5rem}
 .empty{border:1px dashed var(--edge);border-radius:16px;padding:44px 20px;text-align:center;color:var(--muted)}
 .empty div{font-size:34px;margin-bottom:6px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.how div{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:14px 16px;font-size:14px}
+.how b{display:block;color:var(--mint);font-size:12px;letter-spacing:1.5px;margin-bottom:4px}
+.plain{background:var(--surface2);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:13px}
+.caution{color:var(--amber);font-size:12px;margin-top:8px}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
 e = html.escape
+LIGHT = """<style>
+:root{--surface:#fff;--surface2:#eef3f9;--edge:#d3dde9;--text:#16202e;--muted:#5c6b7e;--mint:#0b8f78;--mint2:#0fa58a;--amber:#8a6a12;--red:#c0392b}
+.stApp{background:#f4f7fb!important}
+[data-testid="stSidebar"]{background:#fff!important;border-right:1px solid #d3dde9}
+.stApp,.stApp p,.stApp label,.stApp li,.stApp h1,.stApp h2,.stApp h3,.card h3,.brand b,.hero h1,.row .t,.stMarkdown{color:#16202e!important}
+.hero h1 em,.eyebrow,.score b,.brand b span{color:#0b8f78!important}
+.hero p,.did,.why,.score small,.foot,.miss span,.sec{color:#5c6b7e!important}
+.rank,.badge{background:#dff5ef;color:#0b6e5c}.card.top{border-color:#0b8f78}
+.badge.neg{background:#fde8e6;color:#c0392b}.badge.amb{background:#fbf1d6;color:#8a6a12}
+.notice{background:#fbf1d6;border-color:#e3cd82;color:#6f5410!important}.notice *{color:#6f5410!important}
+.stButton button,.stDownloadButton button,[data-testid="stFileUploader"] section,[data-testid="stFileUploader"] button{background:#fff!important;border:1px solid #d3dde9!important;color:#16202e!important}
+[data-baseweb="select"]>div,[data-baseweb="select"] div[class],[data-baseweb="input"],[data-baseweb="base-input"],[data-testid="stExpander"] details{background:#fff!important;border-color:#d3dde9!important}
+[data-baseweb="select"] *,[data-baseweb="base-input"] *{color:#16202e!important}
+[data-testid="stMetricValue"],[data-testid="stMetricLabel"],[data-testid="stCaptionContainer"]{color:#16202e!important}
+.bar{background:#e3eaf3}.miss{border-color:#e3eaf3}.chip{background:#eef3f9}.empty,.how{background:#fff}
+</style>"""
+if st.session_state.get("light"):
+    st.markdown(LIGHT, unsafe_allow_html=True)
 
 
 @st.cache_resource(show_spinner="Loading ontology, disease knowledge and model ...")
@@ -81,7 +105,23 @@ if "terms" not in st.session_state:
 S = st.session_state
 
 
+def snap():
+    S.setdefault("hist", []).append((list(S.terms), list(S.absent)))
+    S.hist = S.hist[-30:]
+
+
+def undo():
+    if S.get("hist"):
+        S.terms, S.absent = S.hist.pop()
+
+
+def clear_all():
+    snap()
+    S.update(terms=[], absent=[])
+
+
 def add(kind, term):
+    snap()
     other = "absent" if kind == "terms" else "terms"
     S[other] = [t for t in S[other] if t != term]
     S[kind] = list(dict.fromkeys(S[kind] + [term]))
@@ -111,12 +151,27 @@ def disease_options() -> list:
     return sorted(f"{kb.disease_names.get(d, d)} ({d})" for d in kb.diseases)
 
 
+def plain_sentence(d, n_symptoms) -> str:
+    """One plain-English sentence per disease, built only from the explanation fields."""
+    if d.supporting:
+        best = d.supporting[0].name
+        txt = (f"{d.disease_name} is ranked #{d.rank}. {len(d.supporting)} of the {n_symptoms} symptoms "
+               f"count in its favour, mostly “{best}”.")
+    else:
+        txt = f"{d.disease_name} is ranked #{d.rank}, but none of the entered symptoms clearly supports it."
+    if d.missing:
+        txt += " Symptoms usually seen in this disease that are not recorded: " + ", ".join(
+            m.name for m in d.missing[:3]) + "."
+    return txt
+
+
 def pick_add(kind, term):
     add(kind, term)
     st.session_state.pick = None
 
 
 def remove(term):
+    snap()
     S.terms = [t for t in S.terms if t != term]
     S.absent = [t for t in S.absent if t != term]
 
@@ -125,6 +180,7 @@ def remove(term):
 with st.sidebar:
     st.markdown('<div class="brand"><div class="brand-mark">🧬</div><b>RareGen<span>XAI</span></b></div>'
                 '<div class="eyebrow">PATIENT SYMPTOMS</div>', unsafe_allow_html=True)
+    st.toggle("Light mode", key="light", help="Switch between the dark and light look")
     labels = symptom_labels()
     pick = st.selectbox("Search a symptom", list(labels), index=None, key="pick",
                         placeholder="Start typing, e.g. seiz…",
@@ -161,7 +217,23 @@ with st.sidebar:
             c0.markdown(f'<span class="chip {cls}">{e(onto.names[t])} · {label}</span>', unsafe_allow_html=True)
             c1.button("✕", key=f"r{kind}{t}", on_click=remove, args=(t,), help="Remove")
     if S.terms or S.absent:
-        st.button("Clear all", on_click=lambda: (S.update(terms=[], absent=[])), use_container_width=True)
+        c1, c2 = st.columns(2)
+        c1.button("Undo", on_click=undo, disabled=not S.get("hist"), use_container_width=True,
+                  help="Undo the last change to the symptom list")
+        c2.button("Clear all", on_click=clear_all, use_container_width=True)
+    with st.expander("Save or load a case"):
+        st.download_button("Save this case (JSON)", json.dumps({"present": S.terms, "absent": S.absent}),
+                           "case.json", "application/json", disabled=not S.terms, use_container_width=True)
+        up = st.file_uploader("Load a saved case", type="json", label_visibility="collapsed")
+        if up is not None and st.button("Load this file", use_container_width=True):
+            try:
+                data = json.loads(up.getvalue())
+                ok = lambda L: [t for t in L if isinstance(t, str) and t in onto.names]
+                snap()
+                S.terms, S.absent = ok(data.get("present", [])), ok(data.get("absent", []))
+                st.rerun()
+            except Exception:
+                st.error("That file is not a case saved by this app.")
 
 # ---------------------------------------------------------------- main
 st.markdown(
@@ -173,21 +245,33 @@ st.markdown(
     'identifiable patient data. On unseen patients the correct disease is ranked first only about 4 times in 10.</div>',
     unsafe_allow_html=True)
 
-tab_dx, tab_dis, tab_about = st.tabs(["Diagnose", "Disease explorer", "About and limits"])
+result = None
+if S.terms:
+    if len(S.terms) > 12:
+        st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
+    with st.spinner("Explaining ..."):
+        try:
+            result = explainer.explain(S.terms, S.absent)
+        except Exception as exc:  # keep the page usable
+            st.error(f"Could not rank these symptoms ({exc}). Try removing the last symptom you added.")
+
+tab_dx, tab_cmp, tab_dis, tab_eval, tab_about = st.tabs(
+    ["Diagnose", "Compare", "Disease explorer", "Evaluation", "About and limits"])
 
 with tab_dx:
     if not S.terms:
-        st.markdown('<div class="empty"><div>🔍</div><b>Add at least one symptom</b><br>'
-                    'Use the panel on the left to search and add symptoms.</div>', unsafe_allow_html=True)
-    else:
+        st.markdown('<div class="empty"><div>🔍</div><b>Add at least one symptom to start</b></div>'
+                    '<div class="how"><div><b>STEP 1</b>Search a symptom in the left panel and press <i>+ Present</i> '
+                    '(or <i>− Absent</i> if the doctor checked and it is not there). Or press <i>Load example symptoms</i>.</div>'
+                    '<div><b>STEP 2</b>The model lists the 5 most likely rare diseases, best first.</div>'
+                    '<div><b>STEP 3</b>Each card shows which symptoms support the disease and which common symptoms are '
+                    'missing. Use the Compare tab to put two diseases side by side.</div></div>',
+                    unsafe_allow_html=True)
+    elif result is not None:
 
         chips = "".join(f'<span class="chip p">{e(onto.names[t])}</span>' for t in S.terms)
         chips += "".join(f'<span class="chip a">not {e(onto.names[t])}</span>' for t in S.absent)
         st.markdown(f'<div class="eyebrow">ANALYSIS INPUT</div><div class="chips">{chips}</div>', unsafe_allow_html=True)
-        if len(S.terms) > 12:
-            st.caption("More than 12 symptoms: values are estimated from random orders and may take a while.")
-        with st.spinner("Explaining ..."):
-            result = explainer.explain(S.terms, S.absent)
 
         st.markdown('<div class="eyebrow" style="margin-top:14px">ANALYSIS OUTPUT</div>'
                     '<h2 style="margin:0 0 10px;color:#fff">Top 5 candidate diseases</h2>', unsafe_allow_html=True)
@@ -227,6 +311,10 @@ with tab_dx:
                     f'<div class="miss"><div>{e(s.name)}</div><span>{e(s.frequency_text)} · '
                     f'{"doctor checked: absent" if s.status == "checked and absent" else "not recorded"}</span></div>'
                     for s in d.missing[:5])
+            caution = ("Only %d symptom%s entered, so this ranking is weak; add more if you can. "
+                       % (len(S.terms), "" if len(S.terms) == 1 else "s") if len(S.terms) < 3 else "")
+            caution += "Scores rank diseases; they are not probabilities."
+            body += f'<div class="plain">{e(plain_sentence(d, len(S.terms)))}</div><div class="caution">⚠ {e(caution)}</div>'
             st.markdown(
                 f'<div class="card {"top" if d.rank == 1 else ""}"><div class="card-head">'
                 f'<div style="display:flex;gap:12px"><div class="rank">{d.rank}</div><div><h3>{e(d.disease_name)}</h3>'
@@ -284,4 +372,54 @@ re-ranker and explains each ranking with symptom-level Shapley values.
 **Limits.** Scores are not probabilities. The model is not clinically validated; on held-out papers the correct
 disease is ranked first about 4 times in 10 (see the project README for the exact numbers and intervals).
 Explanations describe the model, not the biology. Do not enter identifiable patient data.
+""")
+
+with tab_cmp:
+    st.markdown('<div class="eyebrow">SIDE BY SIDE</div><h2 style="margin:0 0 10px">Compare two diseases</h2>',
+                unsafe_allow_html=True)
+    if result is None:
+        st.info("Add symptoms first. Then pick two of the top 5 diseases here to compare their evidence.")
+    else:
+        opts = {f"{d.rank}. {d.disease_name}": d for d in result.diseases[:5]}
+        names = list(opts)
+        c1, c2 = st.columns(2)
+        a = c1.selectbox("First disease", names, index=0)
+        b = c2.selectbox("Second disease", names, index=min(1, len(names) - 1))
+        for col, key in ((c1, a), (c2, b)):
+            d = opts[key]
+            sup = contrib_rows(d.supporting[:5], "pos") or "<div class='did'>None</div>"
+            opp = contrib_rows(d.opposing[:5], "neg")
+            mis = "".join(f'<div class="miss"><div>{e(m.name)}</div><span>{e(m.frequency_text)}</span></div>'
+                          for m in d.missing[:5]) or "<div class='did'>None</div>"
+            col.markdown(
+                f'<div class="card"><h3>{e(d.disease_name)}</h3><div class="did">{e(d.disease_id)} · score {d.score:.2f}</div>'
+                f'<div class="sec">SUPPORTING SYMPTOMS</div>{sup}'
+                + (f'<div class="sec">PULLING THE SCORE DOWN</div>{opp}' if opp else "")
+                + f'<div class="sec">EXPECTED BUT MISSING</div>{mis}</div>', unsafe_allow_html=True)
+
+with tab_eval:
+    import pandas as pd
+    st.markdown('<div class="eyebrow">HOW WELL DOES IT WORK?</div><h2 style="margin:0 0 10px">Evaluation results</h2>',
+                unsafe_allow_html=True)
+    try:
+        m = pd.read_csv(Path(__file__).resolve().parents[1] / "results" / "phase7b_test_metrics.csv").set_index("step")
+        base, final = m.loc["Phase 3 baseline"], m.loc["New model, step C (second test use)"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Top-1, our model", f"{final.top1:.1%}", f"{100*(final.top1 - base.top1):+.1f} points vs baseline")
+        c2.metric("Top-5, our model", f"{final.top5:.1%}", f"{100*(final.top5 - base.top5):+.1f} points vs baseline")
+        c3.metric("Top-1, baseline", f"{base.top1:.1%}")
+        c4.metric("Top-5, baseline", f"{base.top5:.1%}")
+        st.caption("Top-1: the correct disease is ranked first. Top-5: it is among the first five. "
+                   "Tested on 2,073 patients from 373 papers the model never saw (leave-one-paper-out).")
+        st.dataframe(m.reset_index()[["step", "top1", "top1_ci", "top5", "top5_ci", "MRR"]],
+                     use_container_width=True, hide_index=True)
+    except Exception:
+        st.warning("Result file results/phase7b_test_metrics.csv was not found.")
+    st.markdown("""
+**Read these numbers carefully.** The 95% intervals are wide, because the test set has only 373 papers.
+The test split was used twice (once for the first model, once after the accuracy improvement), and both results are
+reported. On the outside RareBench check the improved model was not better than the first one, so the gain may not
+carry over to other kinds of patients. Details are in the project README and the phase documents.
+
+**This is a research tool, not a medical device.** It must not be used to diagnose, treat or decide care for anyone.
 """)
